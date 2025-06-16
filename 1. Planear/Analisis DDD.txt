@@ -1,0 +1,7 @@
+Objetos Alto Valor:
+
+Transacccion: Trazabilidad, Proyecto
+
+Maestros: Organizacion, Investigador, Coordinador, Niveles TRL, Geografia
+
+Entidades Significativas:

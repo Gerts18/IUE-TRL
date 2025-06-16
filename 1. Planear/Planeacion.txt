@@ -1,0 +1,43 @@
+Planeacion
+
+1. Nombre Tecnico:
+	IUETRL
+	
+2. Nombre Comercial:
+	Sistema de Trazabilidad de Madurez Tecnologica
+
+3. Look And Feel:
+	Negro, Blanco, Azul, Naranja, Verde
+
+4. Mision (actual):
+	Ser una plataforma transaccional que permite realizar la gestion y la trazabilidad de proyectos tecnologicos a partir de la medicion de su nivel de madurez tecnologica.
+
+5. Vision (futuro):
+	Sera una plataforma referente a nivel internacional para la medicion del nivel de madurez tecnologica y medir su viabilidad desde el punto de vista comercial es institucional
+	
+6. Proposito (verbo infinitivo):
+	Brindar una solucion tecnologica que le permita a las empresas, investigadores y partes interesadas, realizar la trazabilidad de un proyecto y evaluar su nivel de madurez tecnologica. 
+	
+7. Descripcion:
+	Solucion tecnologica web progresiva multiplataforma, con manejo de persistencia de informacion en modelos no relacionales, un backend en nodejs con un modelo de api gateway tipo REST y GraphQL, con certificados digitales (SSL) hosteado en la nube (Azure, AWS, GCP), que permita acceder desde un cliente web a los procesos relacionados con el registro de usuarios, registro de proyectos, trazabilidad del nivel de avance del proyecto.
+	
+8. Escenario Actual:
+
+9. Escenario Futuro:
+
+10. Alcance:
+
+11. Actores:
+	Coordinador/Consultor
+	Investigador
+
+12. Objetos Alto Nivel
+	Principal: 
+		Trazabilidad
+	Secundario:
+		Geografia
+		Usuario
+		Organizacion
+		Proyecto
+		Nivel
+	
