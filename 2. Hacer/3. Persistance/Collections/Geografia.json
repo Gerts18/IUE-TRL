@@ -1,0 +1,26 @@
+[
+    {
+        "Pais": "Mexico",
+        "Ciudad": "Morelia",
+        "Estado": "Michoacan",
+        "Region": "Altozano"
+    },
+    {
+        "Pais": "Mexico",
+        "Ciudad": "Morelia",
+        "Estado": "Michoacan",
+        "Region": "La Mesa"
+    },
+    {
+        "Pais": "Mexico",
+        "Ciudad": "Chilchota",
+        "Estado": "Michoacan",
+        "Region": "El Barrio"
+    },
+    {
+        "Pais": "Mexico",
+        "Ciudad": "Huauchinango",
+        "Estado": "Puebla",
+        "Region": "Huauchinango"
+    }
+]
