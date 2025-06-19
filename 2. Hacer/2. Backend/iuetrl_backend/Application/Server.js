@@ -7,6 +7,7 @@ const swaggerUi = require('swagger-ui-express');
 const cors = require('cors');
 const SwaggerSpecificationIUETRL = require('../Swagger/Swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/ApiGeografia');
+const ApiOrganizacion = require('../Presentation/ApiOrganizacion')
 
 var app = express();
 
@@ -16,7 +17,7 @@ app.use(bodyParser.json());
 
 app.use('/api-doc', swaggerUi.serve, swaggerUi.setup(SwaggerSpecificationIUETRL));
 
-app.use(ApiGeografia);
+app.use(ApiGeografia, ApiOrganizacion);
 
 const PORT = process.env.PORT || 8067;
 
