@@ -156,7 +156,7 @@ class InfrastructureOrganizacion {
                 {$set: {"Activo": false}},
                 {returnDocument : "after"}
             );
-            console.log("Organización desactivada (borrado lógico):", resultado.value);
+            console.log("Organización desactivada (borrado lógico):", resultado);
         } catch (err) {
             console.error("Error al desactivar la organización:", err.message);
         } finally {
