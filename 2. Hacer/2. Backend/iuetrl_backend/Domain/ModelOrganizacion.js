@@ -12,7 +12,8 @@ class ModelOrganizacion {
         nit,
         direccionMatriz,
         ciudad,
-        region
+        region,
+        activo
     ) {
         this._id = _id;
         this.empresa = empresa;
@@ -25,6 +26,7 @@ class ModelOrganizacion {
         this.direccionMatriz = direccionMatriz;
         this.ciudad = ciudad;
         this.region = region;
+        this.activo = activo;
     }
 }
 

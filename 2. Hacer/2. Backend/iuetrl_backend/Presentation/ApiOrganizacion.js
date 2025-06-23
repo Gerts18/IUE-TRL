@@ -3,6 +3,8 @@
 const express  = require('express');
 
 const {ModelOrganizacion} = require('../Domain/ModelOrganizacion')
+const { InfrastructureOrganizacion } = require('../Infrastructure/InfrastructureOrganizacion');
+
 
 var router = express.Router();
 
@@ -16,29 +18,272 @@ var router = express.Router();
  *     summary: Get ModelOrganizacion
  *     responses:
  *       200:
- *         description: A single item of ModelOrganizacion
+ *         description: All items from ModelOrganizacion
  */
 
+
 router.get('/getorganizacion', async(req, res)  => {
-    var _id = "12";
-    var empresa = "Soluciones Digitales S.A.S.";
-    var sede = "Sede Principal Medellín";
-    var direccionSede = "Calle 50 #70-20";
-    var area = "Tecnología e Innovación";
-    var tipoEmpresa = "Empresa Privada";
-    var descripcionTipo = "Entidad con ánimo de lucro dedicada a soluciones tecnológicas.";
-    var nit = "900987654-3";
-    var direccionMatriz = "Av. El Poblado #123, Medellín";
-    var ciudad = "Medellín";
-    var region = "Antioquia";
+    
+    const infraestructura = new InfrastructureOrganizacion(); 
+
     try {
-        const modeloorganizacion = new ModelOrganizacion(_id, empresa, sede, direccionSede, area, tipoEmpresa, descripcionTipo,
-            nit, direccionMatriz, ciudad, region
-        );
-        res.status(200).json(modeloorganizacion);
+        
+        const organizaciones = await infraestructura.consultarOrganizaciones();
+
+        if (organizaciones.length > 0) {
+            res.status(200).json(organizaciones);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron organizaciones' });
+        }
+
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
+
+
+/**
+ * @swagger
+ * /getorganizacion/{empresa}:
+ *   get:
+ *     tags:
+ *       - Organizacion
+ *     summary: Get organization by company name
+ *     parameters:
+ *       - in: path
+ *         name: empresa
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Exact name of the company
+ *     responses:
+ *       200:
+ *         description: List of organizations found with the given company name
+ *       400:
+ *         description: No records found for the specified company
+ */
+
+router.get('/getorganizacion/:empresa', async(req, res) =>{
+
+    const infraestructura = new InfrastructureOrganizacion();
+    const empresa = req.params.empresa;
+
+    try{
+        const organizacion = await infraestructura.consultarOrganizacionNombreEmpresa(empresa);
+
+        if (organizacion.length > 0) {
+            res.status(200).json(organizacion);
+        } else {
+            res.status(404).json({mensaje : 'No se encontro organizacion para la empresa dada'});
+        }
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+});
+
+/**
+ * @swagger
+ * /postorganizacion:
+ *   post:
+ *     tags:
+ *       - Organizacion
+ *     summary: Register a new organization
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               Empresa:
+ *                 type: string
+ *               Sede:
+ *                 type: string
+ *               DireccionSede:
+ *                 type: string
+ *               Area:
+ *                 type: string
+ *               TipoEmpresa:
+ *                 type: string
+ *               DescripcionTipo:
+ *                 type: string
+ *               NIT:
+ *                 type: string
+ *               DireccionMatriz:
+ *                 type: string
+ *               Ciudad:
+ *                 type: string
+ *               Region:
+ *                 type: string
+ *             example:
+ *               Empresa: "Soluciones Digitales S.A.S."
+ *               Sede: "Sede Principal Medellín"
+ *               DireccionSede: "Calle 50 #70-20"
+ *               Area: "Tecnología e Innovación"
+ *               TipoEmpresa: "Empresa Privada"
+ *               DescripcionTipo: "Entidad con ánimo de lucro dedicada a soluciones tecnológicas"
+ *               NIT: "900987654-3"
+ *               DireccionMatriz: "Av. El Poblado #123, Medellín"
+ *               Ciudad: "Medellín"
+ *               Region: "Antioquia"
+ *     responses:
+ *       200:
+ *         description: Organization created successfully. The field "Activo" is automatically set to true.
+ *       500:
+ *         description: Server error
+ */
+
+
+
+router.post('/postorganizacion', async (req, res) => {
+    
+    const datos = req.body;
+    const infraestructura = new InfrastructureOrganizacion();
+
+    try {
+        const resultado = await infraestructura.ingresarOrganizacion(datos);
+
+        if (resultado && resultado.insertedId) {
+            res.status(201).json({
+                mensaje: 'Organización registrada exitosamente',
+                idInsertado: resultado.insertedId
+            });
+        } else {
+            res.status(400).json({ mensaje: 'No se pudo registrar la organización' });
+        }
+
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /updateorganizacion/{id}:
+ *   put:
+ *     tags:
+ *       - Organizacion
+ *     summary: Update an existing organization by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: The MongoDB ObjectId of the organization to update
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               Empresa:
+ *                 type: string
+ *               Sede:
+ *                 type: string
+ *               DireccionSede:
+ *                 type: string
+ *               Area:
+ *                 type: string
+ *               TipoEmpresa:
+ *                 type: string
+ *               DescripcionTipo:
+ *                 type: string
+ *               NIT:
+ *                 type: string
+ *               DireccionMatriz:
+ *                 type: string
+ *               Ciudad:
+ *                 type: string
+ *               Region:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Organization successfully updated
+ *       404:
+ *         description: Organization not found
+ *       500:
+ *         description: Server error
+ */
+
+
+router.put('/updateorganizacion/:id', async (req, res) => {
+   
+    const datos = req.body;
+    const { id } = req.params;
+
+    const infraestructura = new InfrastructureOrganizacion();
+
+    try {
+        const resultado = await infraestructura.modificarOrganizacion(id, datos);
+        console.log(resultado);
+
+         if (resultado) {
+            res.status(200).json({
+                mensaje: 'Organización actualizada correctamente.',
+                organizacion: resultado
+            });
+        } else {
+            res.status(404).json({ mensaje: 'Organización no encontrada.' });
+        }
+
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+    
+});
+
+/**
+ * @swagger
+ * /deleteorganizacion/{id}:
+ *   put:
+ *     tags:
+ *       - Organizacion
+ *     summary: Delete an active organization by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: The MongoDB ObjectId of the organization to update
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Organization successfully deleted. The field "Activo" is now set to false.
+ *       404:
+ *         description: Organization not found.
+ *       500:
+ *         description: Server error.
+ */
+
+router.put('/deleteorganizacion/:id', async (req, res) => {
+   
+    const {id} = req.params;
+
+    const infraestructura = new InfrastructureOrganizacion();
+
+    try {
+
+        const resultado = await infraestructura.eliminarOrganizacion(id);
+
+        if (resultado) {
+            res.status(200).json({
+                mensaje: 'Organización eliminada correctamente.',
+                organizacion: resultado
+            });
+        } else {
+            res.status(404).json({ mensaje: 'Organización no encontrada.' });
+        }
+
+    } catch (err){
+        res.status(500).json({error: err.message});
+    }
+
+});
+
+
+
+
 
 module.exports = router;
