@@ -1,0 +1,249 @@
+const express = require('express');
+const { InfrastructureNivelTLR } = require('../Infrastructure/InfrastructureNivelTLR');
+
+const router = express.Router();
+
+/**
+ * @swagger
+ * /getniveltlr:
+ *   get:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Get all active NivelTLR
+ *     responses:
+ *       200:
+ *         description: All active NivelTLR
+ */
+router.get('/getniveltlr', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const niveles = await infraestructura.consultarNiveles();
+        if (niveles.length > 0) {
+            res.status(200).json(niveles);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron niveles' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /getniveltlr/{id}:
+ *   get:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Get NivelTLR by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the NivelTLR
+ *     responses:
+ *       200:
+ *         description: NivelTLR found
+ *       404:
+ *         description: NivelTLR not found
+ */
+router.get('/getniveltlr/:id', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const nivel = await infraestructura.consultarNivelPorId(req.params.id);
+        if (nivel) {
+            res.status(200).json(nivel);
+        } else {
+            res.status(404).json({ mensaje: 'Nivel no encontrado' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /postniveltlr:
+ *   post:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Register a new NivelTLR
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               NombreNivel:
+ *                 type: string
+ *               Descripcion:
+ *                 type: string
+ *               TipoEntorno:
+ *                 type: string
+ *               TipoNivel:
+ *                 type: string
+ *             example:
+ *               NombreNivel: "TLR 1"
+ *               Descripcion: "Principios básicos observados"
+ *               TipoEntorno: "Laboratorio"
+ *               TipoNivel: "Invención"
+ *     responses:
+ *       201:
+ *         description: NivelTLR creado exitosamente
+ *       500:
+ *         description: Error del servidor
+ */
+router.post('/postniveltlr', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const resultado = await infraestructura.ingresarNivelTLR(req.body);
+        if (resultado && resultado.insertedId) {
+            res.status(201).json({
+                mensaje: 'NivelTLR registrado exitosamente',
+                idInsertado: resultado.insertedId
+            });
+        } else {
+            res.status(400).json({ mensaje: 'No se pudo registrar el nivel' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /updateniveltlr/{id}:
+ *   put:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Update NivelTLR by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the NivelTLR
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               NombreNivel:
+ *                 type: string
+ *               Descripcion:
+ *                 type: string
+ *               TipoEntorno:
+ *                 type: string
+ *               TipoNivel:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: NivelTLR actualizado correctamente
+ *       404:
+ *         description: NivelTLR no encontrado
+ *       500:
+ *         description: Error del servidor
+ */
+router.put('/updateniveltlr/:id', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const resultado = await infraestructura.modificarNivelTLR(req.params.id, req.body);
+        if (resultado) {
+            res.status(200).json({
+                mensaje: 'NivelTLR actualizado correctamente.',
+                nivel: resultado.insertedId
+            });
+        } else {
+            res.status(404).json({ mensaje: 'NivelTLR no encontrado.' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /deactivateniveltlr/{id}:
+ *   put:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Deactivate (logical delete) NivelTLR by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the NivelTLR
+ *     responses:
+ *       200:
+ *         description: NivelTLR desactivado correctamente
+ *       404:
+ *         description: NivelTLR no encontrado
+ *       500:
+ *         description: Error del servidor
+ */
+router.put('/deactivateniveltlr/:id', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const resultado = await infraestructura.eliminarNivelTLR(req.params.id);
+        if (resultado) {
+            res.status(200).json({
+                mensaje: 'NivelTLR desactivado correctamente.',
+                nivel: resultado
+            });
+        } else {
+            res.status(404).json({ mensaje: 'NivelTLR no encontrado.' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
+ * /activateniveltlr/{id}:
+ *   put:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Activate NivelTLR by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the NivelTLR
+ *     responses:
+ *       200:
+ *         description: NivelTLR activado correctamente
+ *       404:
+ *         description: NivelTLR no encontrado
+ *       500:
+ *         description: Error del servidor
+ */
+router.put('/activateniveltlr/:id', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const resultado = await infraestructura.activarNivelTLR(req.params.id);
+        if (resultado) {
+            res.status(200).json({
+                mensaje: 'NivelTLR activado correctamente.',
+                nivel: resultado
+            });
+        } else {
+            res.status(404).json({ mensaje: 'NivelTLR no encontrado.' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
+
+module.exports = router;
