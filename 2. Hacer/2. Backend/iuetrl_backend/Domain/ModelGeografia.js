@@ -7,11 +7,13 @@ class ModelGeografia{
 				pais,
 				estado,
 				ciudad,
-				region){
+				region,
+				activo){
 		this._id = _id;
 		this.estado = estado;
 		this.ciudad = ciudad;
 		this.region = region;
+		this.activo	= activo;
 	}
 }
 
