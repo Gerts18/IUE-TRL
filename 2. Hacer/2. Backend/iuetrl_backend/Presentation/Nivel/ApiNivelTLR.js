@@ -76,19 +76,19 @@ router.get('/getniveltlr/:id', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               NombreNivel:
+ *               nivel:
  *                 type: string
- *               Descripcion:
+ *               descripcion:
  *                 type: string
- *               TipoEntorno:
+ *               tipoEntorno:
  *                 type: string
- *               TipoNivel:
+ *               tipoNivel:
  *                 type: string
  *             example:
- *               NombreNivel: "TLR 1"
- *               Descripcion: "Principios básicos observados"
- *               TipoEntorno: "Laboratorio"
- *               TipoNivel: "Invención"
+ *               nivel: "TLR 1"
+ *               descripcion: "Principios básicos observados"
+ *               tipoEntorno: "Laboratorio"
+ *               tipoNivel: "Invención"
  *     responses:
  *       201:
  *         description: NivelTLR creado exitosamente
@@ -133,13 +133,13 @@ router.post('/postniveltlr', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               NombreNivel:
+ *               nivel:
  *                 type: string
- *               Descripcion:
+ *               descripcion:
  *                 type: string
- *               TipoEntorno:
+ *               tipoEntorno:
  *                 type: string
- *               TipoNivel:
+ *               tipoNivel:
  *                 type: string
  *     responses:
  *       200:

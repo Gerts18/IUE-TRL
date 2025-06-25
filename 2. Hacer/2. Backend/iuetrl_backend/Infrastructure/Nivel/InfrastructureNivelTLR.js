@@ -17,10 +17,10 @@ class InfrastructureNivelTLR {
             const documentos = await col.find({ "activo": true }).toArray();
             resultados = documentos.map(doc => new ModelNivelTLR(
                 doc._id,
-                doc.NombreNivel,
-                doc.Descripcion,
-                doc.TipoEntorno,
-                doc.TipoNivel,
+                doc.nivel,
+                doc.descripcion,
+                doc.tipoEntorno,
+                doc.tipoNivel,
                 doc.activo
             ));
         } catch (err) {
@@ -41,10 +41,10 @@ class InfrastructureNivelTLR {
             if (doc) {
                 resultado = new ModelNivelTLR(
                     doc._id,
-                    doc.NombreNivel,
-                    doc.Descripcion,
-                    doc.TipoEntorno,
-                    doc.TipoNivel,
+                    doc.nivel,
+                    doc.descripcion,
+                    doc.tipoEntorno,
+                    doc.tipoNivel,
                     doc.activo
                 );
             }
@@ -63,11 +63,11 @@ class InfrastructureNivelTLR {
         let resultado = null;
         try {
             resultado = await col.insertOne({
-                "NombreNivel": cuerpo.NombreNivel,
-                "Descripcion": cuerpo.Descripcion,
-                "TipoEntorno": cuerpo.TipoEntorno,
-                "TipoNivel": cuerpo.TipoNivel,
-                "activo": true // Siempre true por defecto
+                "nivel": cuerpo.nivel,
+                "descripcion": cuerpo.descripcion,
+                "tipoEntorno": cuerpo.tipoEntorno,
+                "tipoNivel": cuerpo.tipoNivel,
+                "activo": true
             });
         } catch (err) {
             console.error("Error insertando nivel:", err.message);
@@ -83,7 +83,7 @@ class InfrastructureNivelTLR {
         const col = db.collection(collectionName);
 
         const camposActualizables = [
-            "NombreNivel", "Descripcion", "TipoEntorno", "TipoNivel"
+            "nivel", "descripcion", "tipoEntorno", "tipoNivel"
         ];
         const datosActualizar = {};
         for (let campo of camposActualizables) {

@@ -3,17 +3,17 @@
 class ModelNivelTLR {
     constructor(
         _id,
-        NombreNivel,
-        Descripcion,
-        TipoEntorno,
-        TipoNivel,
+        nivel,
+        descripcion,
+        tipoEntorno,
+        tipoNivel,
         activo
     ) {
         this._id = _id;
-        this.NombreNivel = NombreNivel;
-        this.Descripcion = Descripcion;
-        this.TipoEntorno = TipoEntorno;
-        this.TipoNivel = TipoNivel;
+        this.nivel = nivel;
+        this.descripcion = descripcion;
+        this.tipoEntorno = tipoEntorno;
+        this.tipoNivel = tipoNivel;
         this.activo = activo;
     }
 }
