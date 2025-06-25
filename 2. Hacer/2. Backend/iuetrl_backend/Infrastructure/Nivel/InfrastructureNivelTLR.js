@@ -1,5 +1,5 @@
 const { MongoClient, ObjectId } = require('mongodb');
-const { ModelNivelTLR } = require('../Domain/ModelNivelTLR');
+const { ModelNivelTLR } = require('../Domain/Nivel/ModelNivelTLR');
 
 const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
 const dbName = "dbaIUETRL";

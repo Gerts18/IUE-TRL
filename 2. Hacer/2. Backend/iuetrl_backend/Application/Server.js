@@ -13,8 +13,8 @@ const { createProxyMiddleware } = require('http-proxy-middleware'); */
 
 const SwaggerSpecificationIUETRL = require('../Swagger/Swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
-const ApiOrganizacion = require('../Presentation/ApiOrganizacion');
-const ApiNivelTLR = require('../Presentation/ApiNivelTLR'); 
+const ApiOrganizacion = require('../Presentation/Organizacion/ApiOrganizacion');
+const ApiNivelTLR = require('../Presentation/Nivel/ApiNivelTLR'); 
 
 var app = express();
 

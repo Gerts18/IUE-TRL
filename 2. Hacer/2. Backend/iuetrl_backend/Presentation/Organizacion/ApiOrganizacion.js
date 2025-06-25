@@ -2,7 +2,7 @@
 
 const express  = require('express');
 
-const {ModelOrganizacion} = require('../Domain/ModelOrganizacion')
+const {ModelOrganizacion} = require('../../Domain/Organizacion/ModelOrganizacion')
 const { InfrastructureOrganizacion } = require('../Infrastructure/InfrastructureOrganizacion');
 
 
