@@ -1,5 +1,5 @@
 const express = require('express');
-const { InfrastructureNivelTLR } = require('../Infrastructure/InfrastructureNivelTLR');
+const { InfrastructureNivelTLR } = require('../../Infrastructure/Nivel/InfrastructureNivelTLR');
 
 const router = express.Router();
 

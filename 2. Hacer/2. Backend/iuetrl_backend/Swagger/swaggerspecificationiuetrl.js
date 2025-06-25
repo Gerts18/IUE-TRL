@@ -12,7 +12,10 @@ const options = {
             description: 'Backend IUE TRL Project'
         }
     },
-    apis: [path.join(__dirname, '../Presentation/*.js')], 
+    apis: [
+        path.join(__dirname, '../Presentation/**/*.js'),
+        path.join(__dirname, '../Presentation/*.js')
+    ], 
 };
 
 const swaggerSpec = swaggerJSDoc(options);

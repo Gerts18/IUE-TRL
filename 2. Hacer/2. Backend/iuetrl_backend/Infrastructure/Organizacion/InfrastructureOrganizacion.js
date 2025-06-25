@@ -1,6 +1,6 @@
 
 const { MongoClient, ObjectId } = require('mongodb');
-const { ModelOrganizacion, modelorganizacion } = require('../Domain/Organizacion/ModelOrganizacion');
+const { ModelOrganizacion, modelorganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
 
 const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
 const dbName = "dbaIUETRL";

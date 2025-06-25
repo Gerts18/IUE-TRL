@@ -11,7 +11,7 @@ const cors = require('cors');
 const https = require('https');
 const { createProxyMiddleware } = require('http-proxy-middleware'); */
 
-const SwaggerSpecificationIUETRL = require('../Swagger/Swaggerspecificationiuetrl');
+const SwaggerSpecificationIUETRL = require('../Swagger/swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
 const ApiOrganizacion = require('../Presentation/Organizacion/ApiOrganizacion');
 const ApiNivelTLR = require('../Presentation/Nivel/ApiNivelTLR'); 
@@ -25,8 +25,6 @@ app.use(bodyParser.json());
 app.use('/api-doc', swaggerUi.serve, swaggerUi.setup(SwaggerSpecificationIUETRL));
 
 app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR); 
-
-app.use(ApiOrganizacion);
 
 const PORT = process.env.PORT || 8067;
 

@@ -2,8 +2,7 @@
 
 const express  = require('express');
 
-const {ModelOrganizacion} = require('../../Domain/Organizacion/ModelOrganizacion')
-const { InfrastructureOrganizacion } = require('../Infrastructure/InfrastructureOrganizacion');
+const { InfrastructureOrganizacion } = require('../../Infrastructure/Organizacion/InfrastructureOrganizacion');
 
 
 var router = express.Router();
