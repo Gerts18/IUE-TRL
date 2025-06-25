@@ -1,6 +1,8 @@
-const express = require('express');
-const { ModelParticipante } = require('../Domain/ModelParticipante');
-const infra = require('../Infrastructure/InfrastructureParticipante');
+const express = require("express");
+const {
+  ModelParticipante,
+} = require("../../Domain/Participante/ModelParticipante");
+const infra = require("../../Infrastructure/Participante/InfrastructureParticipante");
 
 const router = express.Router();
 
@@ -15,41 +17,41 @@ const router = express.Router();
  *       200:
  *         description: Example ModelParticipante
  */
-router.get('/getParticipante', async (req, res) => {
-	const _id = "1";
-	const nombres = "Laura";
-	const apellidos = "Gómez";
-	const identificacion = "123456789";
-	const usuario = "laura.gomez";
-	const clave = "claveSegura123";
-	const correo = "laura.gomez@email.com";
-	const telefono = "3214567890";
-	const tipousuario = "Investigador";
-	const institucion = "Universidad Nacional";
-	const especialidad = "Biotecnología";
-	const empresa = null;
-	const activo = true;
+router.get("/getParticipante", async (req, res) => {
+  const _id = "1";
+  const nombres = "Laura";
+  const apellidos = "Gómez";
+  const identificacion = "123456789";
+  const usuario = "laura.gomez";
+  const clave = "claveSegura123";
+  const correo = "laura.gomez@email.com";
+  const telefono = "3214567890";
+  const tipousuario = "Investigador";
+  const institucion = "Universidad Nacional";
+  const especialidad = "Biotecnología";
+  const empresa = null;
+  const activo = true;
 
-	try {
-		const modelParticipante = new ModelParticipante(
-			_id,
-			nombres,
-			apellidos,
-			identificacion,
-			usuario,
-			clave,
-			correo,
-			telefono,
-			tipousuario,
-			institucion,
-			especialidad,
-			empresa,
-			activo
-		);
-		res.status(200).json(modelParticipante);
-	} catch (err) {
-		res.status(500).json({ error: err.message });
-	}
+  try {
+    const modelParticipante = new ModelParticipante(
+      _id,
+      nombres,
+      apellidos,
+      identificacion,
+      usuario,
+      clave,
+      correo,
+      telefono,
+      tipousuario,
+      institucion,
+      especialidad,
+      empresa,
+      activo
+    );
+    res.status(200).json(modelParticipante);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 /**
@@ -63,9 +65,9 @@ router.get('/getParticipante', async (req, res) => {
  *       200:
  *         description: A list of participants
  */
-router.get('/getParticipantes', async (req, res) => {
-	const data = await infra.consultarParticipante();
-	res.json(data);
+router.get("/getParticipantes", async (req, res) => {
+  const data = await infra.consultarParticipante();
+  res.json(data);
 });
 
 /**
@@ -86,9 +88,9 @@ router.get('/getParticipantes', async (req, res) => {
  *       200:
  *         description: A single participant
  */
-router.get('/getParticipante/:id', async (req, res) => {
-	const data = await infra.consultarParticipanteId(req.params.id);
-	res.json(data);
+router.get("/getParticipante/:id", async (req, res) => {
+  const data = await infra.consultarParticipanteId(req.params.id);
+  res.json(data);
 });
 
 /**
@@ -109,9 +111,9 @@ router.get('/getParticipante/:id', async (req, res) => {
  *       200:
  *         description: A single participant
  */
-router.get('/getParticipante/nombre/:nombre', async (req, res) => {
-	const data = await infra.consultarParticipanteNombre(req.params.nombre);
-	res.json(data);
+router.get("/getParticipante/nombre/:nombre", async (req, res) => {
+  const data = await infra.consultarParticipanteNombre(req.params.nombre);
+  res.json(data);
 });
 
 /**
@@ -171,9 +173,9 @@ router.get('/getParticipante/nombre/:nombre', async (req, res) => {
  *       500:
  *         description: Server error while inserting the participant
  */
-router.post('/newParticipante', async (req, res) => {
-	const data = await infra.insertarParticipante(req.body);
-	res.json(data);
+router.post("/newParticipante", async (req, res) => {
+  const data = await infra.insertarParticipante(req.body);
+  res.json(data);
 });
 
 /**
@@ -240,9 +242,9 @@ router.post('/newParticipante', async (req, res) => {
  *       500:
  *         description: Server error while updating the participant
  */
-router.put('/updateParticipante/:id', async (req, res) => {
-	const data = await infra.actualizarParticipante(req.params.id, req.body);
-	res.json(data);
+router.put("/updateParticipante/:id", async (req, res) => {
+  const data = await infra.actualizarParticipante(req.params.id, req.body);
+  res.json(data);
 });
 
 /**
@@ -268,9 +270,9 @@ router.put('/updateParticipante/:id', async (req, res) => {
  *       500:
  *         description: Server error
  */
-router.put('/deleteParticipante/:id', async (req, res) => {
-	const data = await infra.eliminarParticipante(req.params.id);
-	res.json(data);
+router.put("/deleteParticipante/:id", async (req, res) => {
+  const data = await infra.eliminarParticipante(req.params.id);
+  res.json(data);
 });
 
 module.exports = router;
