@@ -20,8 +20,8 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 const SwaggerSpecificationIUETRL = require('../Swagger/swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
 const ApiOrganizacion = require('../Presentation/Organizacion/ApiOrganizacion');
+const ApiInvestigacion = require('../Presentation/Investigacion/ApiInvestigacion');
 const ApiNivelTLR = require('../Presentation/Nivel/ApiNivelTLR'); 
-
 
 var app = express();
 
@@ -40,6 +40,9 @@ app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR);
 
 
 app.use(ApiOrganizacion);
+
+
+app.use(ApiInvestigacion);
 
 const PORT = process.env.PORT || 8067;
 
