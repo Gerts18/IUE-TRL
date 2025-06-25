@@ -6,9 +6,12 @@ const bodyParser = require('body-parser');
 const swaggerUi = require('swagger-ui-express');
 const cors = require('cors');
 
-const fs = require('fs');
+/**
+ * const fs = require('fs');
 const https = require('https');
 const { createProxyMiddleware } = require('http-proxy-middleware');
+ */
+
 
 const SwaggerSpecificationIUETRL = require('../Swagger/Swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
