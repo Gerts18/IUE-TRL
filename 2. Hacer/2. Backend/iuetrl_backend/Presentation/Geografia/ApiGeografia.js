@@ -1,6 +1,6 @@
 const express = require('express');
-const { ModelGeografia } = require('../Domain/ModelGeografia');
-const { InfrastructureGeografia } = require('../Infrastructure/InfrastructureGeografia');
+const { ModelGeografia } = require('../../Domain/Geografia/ModelGeografia');
+const { InfrastructureGeografia } = require('../../Infrastructure/Geografia/InfrastructureGeografia');
 
 const router = express.Router();
 const infraestructura = new InfrastructureGeografia();
