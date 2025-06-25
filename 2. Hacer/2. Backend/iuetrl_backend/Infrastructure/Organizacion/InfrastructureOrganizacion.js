@@ -167,6 +167,28 @@ class InfrastructureOrganizacion {
     }
 
 
+       async activarNivelOrganizacion(id) {
+        const client = new MongoClient(uri);
+        const db = client.db(dbName);
+        const col = db.collection(collectionName);
+
+        let resultado = null;
+        try {
+            resultado = await col.findOneAndUpdate(
+                { _id: new ObjectId(id), "Activo": false },
+                { $set: { "Activo": true } },
+                { returnDocument: "after" }
+            );
+        } catch (err) {
+            console.error("Error activando nivel:", err.message);
+        } finally {
+            await client.close();
+        }
+        return resultado;
+    }
+
+
+
 }
 
 module.exports = {InfrastructureOrganizacion};

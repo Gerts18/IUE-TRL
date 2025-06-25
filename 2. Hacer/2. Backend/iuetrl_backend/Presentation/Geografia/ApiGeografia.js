@@ -1,5 +1,3 @@
-// Aqui va la logica de la API 
-
 // ApiGeografia.js
 
 const express = require('express');
@@ -32,5 +30,6 @@ router.get('/getgeografia', async (req, res) => {
 		res.status(500).json({ error: err.message });
 	}
 });
+
 
 module.exports = router;
