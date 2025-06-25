@@ -128,7 +128,7 @@ class InfrastructureOrganizacion {
                 { $set: datosActualizar },
                 { returnDocument: "after" }
             );
-            console.log("Resultado de actualización:", resultado);
+            console.log("Resultado de actualización:", resultado);  
         } catch (err) {
             console.error("Error al modificar la organizacion: ", err.message);
         } finally {
