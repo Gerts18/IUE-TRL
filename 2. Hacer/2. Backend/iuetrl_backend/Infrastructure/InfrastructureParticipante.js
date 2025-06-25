@@ -16,7 +16,7 @@ async function consultarParticipante(){
     let results = [];
     try {
         results = await col.find({activo: true}).toArray();
-        console.log('Documentos encontrados:', results.length);
+        console.log('Participante encontrados:', results.length);
 
     } catch (error) {
         console.error(error);
@@ -63,31 +63,34 @@ async function consultarParticipanteNombre(nombre){
 
 }
 
-//insertar
-async function insertarParticipante(newParticipante){
-    const client = new MongoClient(uri); 
-    const db = client.db(dbName); 
-    const col = db.collection(collectionName); 
+//insartar
+async function insertarParticipante(newParticipante) {
+    const client = new MongoClient(uri);
+    const db = client.db(dbName);
+    const col = db.collection(collectionName);
     let results = [];
+
     try {
         results = await col.insertOne({
-            "nombre" : newParticipante.nombre,
-            "correo" : newParticipante.correo,
-            "telefono" : newParticipante.telefono,
-            "tipo_usuario_nombre" : newParticipante.tipo_usuario_nombre,
-            "institucion" : newParticipante.institucion,
-            "especialidad" : newParticipante.especialidad,
-            "empresa" : newParticipante.empresa,
-            "activo": true
-         });
-
+            nombres: newParticipante.nombres,
+            apellidos: newParticipante.apellidos,
+            identificacion: newParticipante.identificacion,
+            usuario: newParticipante.usuario,
+            clave: newParticipante.clave,
+            correo: newParticipante.correo,
+            telefono: newParticipante.telefono,
+            tipousuario: newParticipante.tipousuario,
+            institucion: newParticipante.institucion,
+            especialidad: newParticipante.especialidad,
+            empresa: newParticipante.empresa,
+            activo: true  
+        });
     } catch (error) {
-        console.error(error);
+        console.error("Error al insertar participante:", error.message);
     } finally {
         await client.close();
     }
-    	return results;
-
+    return results;
 }
 
 //actualizar
@@ -98,21 +101,24 @@ async function actualizarParticipante(id,actualizarParticipante){
     let results = [];
     try {
         results = await col.findOneAndUpdate(
-            {"_id": new ObjectId(id)},
+            {"_id":  new ObjectId(id) },
             {"$set":
                 {
-                "nombre" : actualizarParticipante.nombre,
-                "correo" : actualizarParticipante.correo,
-                "telefono" : actualizarParticipante.telefono,
-                "tipo_usuario_nombre" : actualizarParticipante.tipo_usuario_nombre,
-                "institucion" : actualizarParticipante.institucion,
-                "especialidad" : actualizarParticipante.especialidad,
-                "empresa" : actualizarParticipante.empresa
+                    "nombres": actualizarParticipante.nombres,
+                    "apellidos": actualizarParticipante.apellidos,
+                    "identificacion": actualizarParticipante.identificacion,
+                    "usuario": actualizarParticipante.usuario,
+                    "clave": actualizarParticipante.clave,
+                    "correo": actualizarParticipante.correo,
+                    "telefono": actualizarParticipante.telefono,
+                    "tipousuario": actualizarParticipante.tipousuario,
+                    "institucion": actualizarParticipante.institucion,
+                    "especialidad": actualizarParticipante.especialidad,
+                    "empresa": actualizarParticipante.empresa,
+                    "activo":  true
                 }
             }
         );
-        
-
     } catch (error) {
         console.error(error);
     } finally {
@@ -146,3 +152,10 @@ async function eliminarParticipante(id){
     	return results;
 
 }
+module.exports = {
+    consultarParticipanteNombre,
+   consultarParticipanteId,
+   insertarParticipante,
+   actualizarParticipante,
+   eliminarParticipante
+};

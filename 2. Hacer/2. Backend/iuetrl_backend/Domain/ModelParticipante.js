@@ -1,25 +1,35 @@
 // Domain/ModelParticipante.js
- 
-class ModelParticipante{
-    constructor(
-				_id, 
-				nombre, 
-				correo, 
-				telefono, 
-				tipo_usuario_nombre, 
-				institucion, 
-				especialidad,
-				empresa,
-				activo = true){
+
+class ModelParticipante {
+	constructor(
+		_id,
+		nombres,
+		apellidos,
+		identificacion,
+		usuario,
+		clave,
+		correo,
+		telefono,
+		tipousuario,
+		institucion,
+		especialidad,
+		empresa,
+		activo = true
+	) {
 		this._id = _id;
-		this.nombre = nombre;
+		this.nombres = nombres;
+		this.apellidos = apellidos;
+		this.identificacion = identificacion;
+		this.usuario = usuario;
+		this.clave = clave;
 		this.correo = correo;
 		this.telefono = telefono;
-		this.tipo_usuario_nombre = tipo_usuario_nombre;
+		this.tipousuario = tipousuario ;
 		this.institucion = institucion;
 		this.especialidad = especialidad;
-    	this.empresa = empresa;
+		this.empresa = empresa;
 		this.activo = activo;
-    }
+	}
 }
-module.exports = {ModelParticipante};
+
+module.exports = { ModelParticipante };

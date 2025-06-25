@@ -1,26 +1,52 @@
-// ApiParticipante.js
-
 const express = require('express');
 const { ModelParticipante } = require('../Domain/ModelParticipante');
-var router = express.Router();
 const infra = require('../Infrastructure/InfrastructureParticipante');
 
+const router = express.Router();
 
-
-// GET ejemplo de ModelParticipante (estático)
+/**
+ * @swagger
+ * /getParticipante:
+ *   get:
+ *     tags:
+ *       - Participante
+ *     summary: Get a sample participant (static example)
+ *     responses:
+ *       200:
+ *         description: Example ModelParticipante
+ */
 router.get('/getParticipante', async (req, res) => {
-    const _id = "1";
-    const nombre = "Antonio";
-    const correo = "antonio@gmail.com";
-    const telefono = "1234567890";
-    const tipo_usuario_nombre = "Estudiante";
-    const institucion = "IUE";
-    const especialidad = "Sistemas";
-    const empresa = "OpenAI";
+	const _id = "1";
+	const nombres = "Laura";
+	const apellidos = "Gómez";
+	const identificacion = "123456789";
+	const usuario = "laura.gomez";
+	const clave = "claveSegura123";
+	const correo = "laura.gomez@email.com";
+	const telefono = "3214567890";
+	const tipousuario = "Investigador";
+	const institucion = "Universidad Nacional";
+	const especialidad = "Biotecnología";
+	const empresa = null;
+	const activo = true;
 
-	try {		
-        const modelParticipante = new ModelParticipante(_id, nombre, correo, telefono, tipo_usuario_nombre, institucion, especialidad, empresa);
-        res.status(200).json(modelParticipante);
+	try {
+		const modelParticipante = new ModelParticipante(
+			_id,
+			nombres,
+			apellidos,
+			identificacion,
+			usuario,
+			clave,
+			correo,
+			telefono,
+			tipousuario,
+			institucion,
+			especialidad,
+			empresa,
+			activo
+		);
+		res.status(200).json(modelParticipante);
 	} catch (err) {
 		res.status(500).json({ error: err.message });
 	}
@@ -28,20 +54,19 @@ router.get('/getParticipante', async (req, res) => {
 
 /**
  * @swagger
- * /getParticipantes
+ * /getParticipantes:
  *   get:
  *     tags:
  *       - Participante
- *     summary: Get ModelParticipante
+ *     summary: Get all active participants
  *     responses:
  *       200:
- *         description: A single item of ModelParticipante
+ *         description: A list of participants
  */
-// GET todos los participantes activos
 router.get('/getParticipantes', async (req, res) => {
 	const data = await infra.consultarParticipante();
 	res.json(data);
-})
+});
 
 /**
  * @swagger
@@ -49,24 +74,22 @@ router.get('/getParticipantes', async (req, res) => {
  *   get:
  *     tags:
  *       - Participante
- *     summary: Get ModelParticipante by ID
+ *     summary: Get a participant by ID
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
- *         description: id of the participante
+ *         description: MongoDB ObjectId of the participant
  *         schema:
  *           type: string
  *     responses:
  *       200:
- *         description: A single participant object
+ *         description: A single participant
  */
-// GET por ID 
 router.get('/getParticipante/:id', async (req, res) => {
 	const data = await infra.consultarParticipanteId(req.params.id);
 	res.json(data);
 });
-
 
 /**
  * @swagger
@@ -74,19 +97,18 @@ router.get('/getParticipante/:id', async (req, res) => {
  *   get:
  *     tags:
  *       - Participante
- *     summary: Get ModelParticipante by name
+ *     summary: Get a participant by name
  *     parameters:
  *       - in: path
  *         name: nombre
  *         required: true
- *         description: name of the participante
+ *         description: Name of the participant
  *         schema:
  *           type: string
  *     responses:
  *       200:
- *         description: A single participant object
+ *         description: A single participant
  */
-// GET por nombre 
 router.get('/getParticipante/nombre/:nombre', async (req, res) => {
 	const data = await infra.consultarParticipanteNombre(req.params.nombre);
 	res.json(data);
@@ -99,6 +121,7 @@ router.get('/getParticipante/nombre/:nombre', async (req, res) => {
  *     tags:
  *       - Participante
  *     summary: Insert a new participant
+ *     description: Creates a new participant with complete personal and institutional data
  *     requestBody:
  *       required: true
  *       content:
@@ -106,32 +129,48 @@ router.get('/getParticipante/nombre/:nombre', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               nombre:
+ *               nombres:
  *                 type: string
- *                 example: Juan Pérez
+ *                 example: Juan
+ *               apellidos:
+ *                 type: string
+ *                 example: Pérez
+ *               identificacion:
+ *                 type: string
+ *                 example: 123456789
+ *               usuario:
+ *                 type: string
+ *                 example: juan.perez
+ *               clave:
+ *                 type: string
+ *                 example: securePassword123
  *               correo:
  *                 type: string
  *                 example: juan@gmail.com
  *               telefono:
  *                 type: string
  *                 example: 5551234567
- *               tipo_usuario_nombre:
+ *               tipousuario:
  *                 type: string
- *                 example: Student
+ *                 example: Consultant
  *               institucion:
  *                 type: string
- *                 example: IUE
+ *                 example: National University
  *               especialidad:
  *                 type: string
- *                 example: Computer Systems
+ *                 example: Biotechnology
  *               empresa:
  *                 type: string
  *                 example: OpenAI
+ *               activo:
+ *                 type: boolean
+ *                 example: true
  *     responses:
  *       200:
  *         description: Participant successfully inserted
+ *       500:
+ *         description: Server error while inserting the participant
  */
-// POST insertar nuevo participante
 router.post('/newParticipante', async (req, res) => {
 	const data = await infra.insertarParticipante(req.body);
 	res.json(data);
@@ -144,11 +183,12 @@ router.post('/newParticipante', async (req, res) => {
  *     tags:
  *       - Participante
  *     summary: Update a participant by ID
+ *     description: Updates an existing participant using their ID
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
- *         description: The ID of the participant to update
+ *         description: The MongoDB ObjectId of the participant
  *         schema:
  *           type: string
  *     requestBody:
@@ -158,18 +198,30 @@ router.post('/newParticipante', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               nombre:
+ *               nombres:
  *                 type: string
- *                 example: Juan Pérez
+ *                 example: Juan
+ *               apellidos:
+ *                 type: string
+ *                 example: Pérez
+ *               identificacion:
+ *                 type: string
+ *                 example: 123456789
+ *               usuario:
+ *                 type: string
+ *                 example: juan.perez
+ *               clave:
+ *                 type: string
+ *                 example: securePassword123
  *               correo:
  *                 type: string
  *                 example: juan@example.com
  *               telefono:
  *                 type: string
  *                 example: 1234567890
- *               tipo_usuario_nombre:
+ *               tipousuario:
  *                 type: string
- *                 example: Student
+ *                 example: Consultant
  *               institucion:
  *                 type: string
  *                 example: Technological Institute
@@ -179,14 +231,15 @@ router.post('/newParticipante', async (req, res) => {
  *               empresa:
  *                 type: string
  *                 example: OpenAI
+ *               activo:
+ *                 type: boolean
+ *                 example: true
  *     responses:
  *       200:
  *         description: Participant successfully updated
  *       500:
- *         description: Error updating participant
+ *         description: Server error while updating the participant
  */
-
-// PUT actualizar participante
 router.put('/updateParticipante/:id', async (req, res) => {
 	const data = await infra.actualizarParticipante(req.params.id, req.body);
 	res.json(data);
@@ -198,27 +251,26 @@ router.put('/updateParticipante/:id', async (req, res) => {
  *   put:
  *     tags:
  *       - Participante
- *     summary: Delete an active participante by ID
+ *     summary: Delete a participant by ID (logical delete)
+ *     description: Performs a logical delete by setting "activo" to false
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
- *         description: The MongoDB ObjectId of the Participante to update
+ *         description: The MongoDB ObjectId of the participant
  *         schema:
  *           type: string
  *     responses:
  *       200:
- *         description: Participante successfully deleted. The field "Activo" is now set to false.
+ *         description: Participant logically deleted
  *       404:
- *         description: Organization not found.
+ *         description: Participant not found
  *       500:
- *         description: Server error.
+ *         description: Server error
  */
-// PUT para eliminación lógica (activo = false)
 router.put('/deleteParticipante/:id', async (req, res) => {
 	const data = await infra.eliminarParticipante(req.params.id);
 	res.json(data);
 });
-
 
 module.exports = router;
