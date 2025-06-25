@@ -1,46 +1,33 @@
-// ApiOrganizacion.js
-
 const express  = require('express');
-
-const {ModelOrganizacion} = require('../../Domain/Organizacion/ModelOrganizacion')
+const { ModelOrganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
 const { InfrastructureOrganizacion } = require('../../Infrastructure/Organizacion/InfrastructureOrganizacion');
-
 
 var router = express.Router();
 
-// GET
 /**
  * @swagger
  * /getorganizacion/:
  *   get:
  *     tags:
  *       - Organizacion
- *     summary: Get ModelOrganizacion
+ *     summary: Get modelorganizacion
  *     responses:
  *       200:
- *         description: All items from ModelOrganizacion
+ *         description: All items from modelorganizacion
  */
-
-
 router.get('/getorganizacion', async(req, res)  => {
-    
     const infraestructura = new InfrastructureOrganizacion(); 
-
     try {
-        
         const organizaciones = await infraestructura.consultarOrganizaciones();
-
         if (organizaciones.length > 0) {
             res.status(200).json(organizaciones);
         } else {
             res.status(404).json({ mensaje: 'No se encontraron organizaciones' });
         }
-
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
-
 
 /**
  * @swagger
@@ -62,22 +49,18 @@ router.get('/getorganizacion', async(req, res)  => {
  *       400:
  *         description: No records found for the specified company
  */
-
 router.get('/getorganizacion/:empresa', async(req, res) =>{
-
     const infraestructura = new InfrastructureOrganizacion();
     const empresa = req.params.empresa;
-
-    try{
+    try {
         const organizacion = await infraestructura.consultarOrganizacionNombreEmpresa(empresa);
-
         if (organizacion.length > 0) {
             res.status(200).json(organizacion);
         } else {
-            res.status(404).json({mensaje : 'No se encontro organizacion para la empresa dada'});
+            res.status(404).json({ mensaje : 'No se encontro organizacion para la empresa dada' });
         }
     } catch (err) {
-        res.status(500).json({error: err.message});
+        res.status(500).json({ error: err.message });
     }
 });
 
@@ -95,54 +78,48 @@ router.get('/getorganizacion/:empresa', async(req, res) =>{
  *           schema:
  *             type: object
  *             properties:
- *               Empresa:
+ *               empresa:
  *                 type: string
- *               Sede:
+ *               sede:
  *                 type: string
- *               DireccionSede:
+ *               direccionsede:
  *                 type: string
- *               Area:
+ *               area:
  *                 type: string
- *               TipoEmpresa:
+ *               tipoempresa:
  *                 type: string
- *               DescripcionTipo:
+ *               descripciontipo:
  *                 type: string
- *               NIT:
+ *               nit:
  *                 type: string
- *               DireccionMatriz:
+ *               direccionmatriz:
  *                 type: string
- *               Ciudad:
+ *               ciudad:
  *                 type: string
- *               Region:
+ *               region:
  *                 type: string
  *             example:
- *               Empresa: "Soluciones Digitales S.A.S."
- *               Sede: "Sede Principal Medellín"
- *               DireccionSede: "Calle 50 #70-20"
- *               Area: "Tecnología e Innovación"
- *               TipoEmpresa: "Empresa Privada"
- *               DescripcionTipo: "Entidad con ánimo de lucro dedicada a soluciones tecnológicas"
- *               NIT: "900987654-3"
- *               DireccionMatriz: "Av. El Poblado #123, Medellín"
- *               Ciudad: "Medellín"
- *               Region: "Antioquia"
+ *               empresa: "soluciones digitales s.a.s."
+ *               sede: "sede principal medellín"
+ *               direccionsede: "calle 50 #70-20"
+ *               area: "tecnología e innovación"
+ *               tipoempresa: "empresa privada"
+ *               descripciontipo: "entidad con ánimo de lucro dedicada a soluciones tecnológicas"
+ *               nit: "900987654-3"
+ *               direccionmatriz: "av. el poblado #123, medellín"
+ *               ciudad: "medellín"
+ *               region: "antioquia"
  *     responses:
  *       200:
- *         description: Organization created successfully. The field "Activo" is automatically set to true.
+ *         description: Organization created successfully. The field "activo" is automatically set to true.
  *       500:
  *         description: Server error
  */
-
-
-
 router.post('/postorganizacion', async (req, res) => {
-    
     const datos = req.body;
     const infraestructura = new InfrastructureOrganizacion();
-
     try {
         const resultado = await infraestructura.ingresarOrganizacion(datos);
-
         if (resultado && resultado.insertedId) {
             res.status(201).json({
                 mensaje: 'Organización registrada exitosamente',
@@ -151,7 +128,6 @@ router.post('/postorganizacion', async (req, res) => {
         } else {
             res.status(400).json({ mensaje: 'No se pudo registrar la organización' });
         }
-
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -178,25 +154,25 @@ router.post('/postorganizacion', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               Empresa:
+ *               empresa:
  *                 type: string
- *               Sede:
+ *               sede:
  *                 type: string
- *               DireccionSede:
+ *               direccionsede:
  *                 type: string
- *               Area:
+ *               area:
  *                 type: string
- *               TipoEmpresa:
+ *               tipoempresa:
  *                 type: string
- *               DescripcionTipo:
+ *               descripciontipo:
  *                 type: string
- *               NIT:
+ *               nit:
  *                 type: string
- *               DireccionMatriz:
+ *               direccionmatriz:
  *                 type: string
- *               Ciudad:
+ *               ciudad:
  *                 type: string
- *               Region:
+ *               region:
  *                 type: string
  *     responses:
  *       200:
@@ -206,20 +182,14 @@ router.post('/postorganizacion', async (req, res) => {
  *       500:
  *         description: Server error
  */
-
-
 router.put('/updateorganizacion/:id', async (req, res) => {
-   
     const datos = req.body;
     const { id } = req.params;
-
     const infraestructura = new InfrastructureOrganizacion();
 
     try {
         const resultado = await infraestructura.modificarOrganizacion(id, datos);
-        console.log(resultado);
-
-         if (resultado) {
+        if (resultado) {
             res.status(200).json({
                 mensaje: 'Organización actualizada correctamente.',
                 organizacion: resultado
@@ -227,11 +197,9 @@ router.put('/updateorganizacion/:id', async (req, res) => {
         } else {
             res.status(404).json({ mensaje: 'Organización no encontrada.' });
         }
-
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
-    
 });
 
 /**
@@ -245,28 +213,23 @@ router.put('/updateorganizacion/:id', async (req, res) => {
  *       - in: path
  *         name: id
  *         required: true
- *         description: The MongoDB ObjectId of the organization to update
+ *         description: The MongoDB ObjectId of the organization to delete (logical)
  *         schema:
  *           type: string
  *     responses:
  *       200:
- *         description: Organization successfully deleted. The field "Activo" is now set to false.
+ *         description: Organization successfully deleted. The field "activo" is now set to false.
  *       404:
  *         description: Organization not found.
  *       500:
  *         description: Server error.
  */
-
 router.put('/deleteorganizacion/:id', async (req, res) => {
-   
-    const {id} = req.params;
-
+    const { id } = req.params;
     const infraestructura = new InfrastructureOrganizacion();
 
     try {
-
         const resultado = await infraestructura.eliminarOrganizacion(id);
-
         if (resultado) {
             res.status(200).json({
                 mensaje: 'Organización eliminada correctamente.',
@@ -275,11 +238,9 @@ router.put('/deleteorganizacion/:id', async (req, res) => {
         } else {
             res.status(404).json({ mensaje: 'Organización no encontrada.' });
         }
-
-    } catch (err){
-        res.status(500).json({error: err.message});
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
-
 });
 
 /**
@@ -288,19 +249,19 @@ router.put('/deleteorganizacion/:id', async (req, res) => {
  *   put:
  *     tags:
  *       - Organizacion
- *     summary: Activate Organizacion by ID
+ *     summary: Activate organization by ID
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
  *         schema:
  *           type: string
- *         description: MongoDB ObjectId of the Organizacion
+ *         description: MongoDB ObjectId of the organization
  *     responses:
  *       200:
- *         description: Organizacion succesfully activated
+ *         description: Organization successfully activated
  *       404:
- *         description: Organizacion not found
+ *         description: Organization not found
  *       500:
  *         description: Server error.
  */
@@ -310,19 +271,15 @@ router.put('/activateorganizacion/:id', async (req, res) => {
         const resultado = await infraestructura.activarNivelOrganizacion(req.params.id);
         if (resultado) {
             res.status(200).json({
-                mensaje: 'Organizacion activada correctamente.',
+                mensaje: 'Organización activada correctamente.',
                 nivel: resultado
             });
         } else {
-            res.status(404).json({ mensaje: 'Organizacion no encontrada.' });
+            res.status(404).json({ mensaje: 'Organización no encontrada.' });
         }
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
-
-
-
-
 
 module.exports = router;
