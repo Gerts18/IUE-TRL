@@ -13,6 +13,7 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 const SwaggerSpecificationIUETRL = require('../Swagger/Swaggerspecificationiuetrl');
 const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
 const ApiOrganizacion = require('../Presentation/Organizacion/ApiOrganizacion');
+const ApiInvestigacion = require('../Presentation/Investigacion/ApiInvestigacion');
 
 var app = express();
 
@@ -25,6 +26,8 @@ app.use('/api-doc', swaggerUi.serve, swaggerUi.setup(SwaggerSpecificationIUETRL)
 app.use(ApiGeografia);
 
 app.use(ApiOrganizacion);
+
+app.use(ApiInvestigacion);
 
 const PORT = process.env.PORT || 8067;
 
