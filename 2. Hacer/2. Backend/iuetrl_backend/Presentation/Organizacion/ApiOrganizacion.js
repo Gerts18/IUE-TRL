@@ -2,7 +2,6 @@
 
 const express  = require('express');
 
-const {ModelOrganizacion} = require('../../Domain/Organizacion/ModelOrganizacion')
 const { InfrastructureOrganizacion } = require('../../Infrastructure/Organizacion/InfrastructureOrganizacion');
 
 
@@ -282,6 +281,7 @@ router.put('/deleteorganizacion/:id', async (req, res) => {
 
 });
 
+
 /**
  * @swagger
  * /activateorganizacion/{id}:
@@ -320,6 +320,7 @@ router.put('/activateorganizacion/:id', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
 
 
 

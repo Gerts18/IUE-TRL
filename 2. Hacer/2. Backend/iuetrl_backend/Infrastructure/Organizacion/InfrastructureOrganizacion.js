@@ -166,6 +166,7 @@ class InfrastructureOrganizacion {
         return resultado;
     }
 
+
        async activarNivelOrganizacion(id) {
         const client = new MongoClient(uri);
         const db = client.db(dbName);
@@ -185,6 +186,7 @@ class InfrastructureOrganizacion {
         }
         return resultado;
     }
+
 
 
 }
