@@ -1,5 +1,3 @@
-// swaggerspecificationiuetrl.js
-
 const path = require('path');
 const swaggerJSDoc = require('swagger-jsdoc');
 
