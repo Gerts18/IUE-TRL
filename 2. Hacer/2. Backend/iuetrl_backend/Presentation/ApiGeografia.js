@@ -24,6 +24,7 @@ router.get('/getgeografia', async (req, res) => {
 	var _id = "1";
 	var pais = "Mexico";
 	var	estado = "DF";
+	var	ciudad = "DF";	
 	var region = "ABC";
 	try {		
         const modelgeografia = new ModelGeografia(_id, pais, estado, ciudad, region);
