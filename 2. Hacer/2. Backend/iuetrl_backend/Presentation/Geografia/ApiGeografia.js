@@ -4,21 +4,19 @@
 
 const express = require('express');
 
-const { ModelGeografia } = require('../Domain/ModelGeografia');
+const { ModelGeografia } = require('../../Domain/Geografia/ModelGeografia');
 
 var router = express.Router();
 
 // GET
 /**
  * @swagger
- * /getgeografia/:
+ * /getgeografia:
  *   get:
- *     tags:
- *       - Geografia
- *     summary: Get ModelGeografia
+ *     summary: Get all ModelGeografia
  *     responses:
  *       200:
- *         description: A single item of ModelGeografia
+ *         description: List of ModelGeografia
  */
 router.get('/getgeografia', async (req, res) => {
 	var _id = "1";
