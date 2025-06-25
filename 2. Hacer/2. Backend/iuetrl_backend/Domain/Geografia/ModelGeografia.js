@@ -1,5 +1,5 @@
 
-// Domain/ModelGeografia.js
+// Domain/Geografia/ModelGeografia.js
 
 class ModelGeografia{
 	constructor(

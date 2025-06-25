@@ -12,7 +12,7 @@ const options = {
             description: 'Backend IUE TRL Project'
         }
     },
-    apis: ['./application/*.js'], 
+    apis: ['../Presentation/Geografia/*.js', '../Presentation/Organizacion/*.js'], 
 };
 
 const swaggerSpec = swaggerJSDoc(options);
