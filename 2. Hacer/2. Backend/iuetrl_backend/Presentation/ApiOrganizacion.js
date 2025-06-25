@@ -282,6 +282,45 @@ router.put('/deleteorganizacion/:id', async (req, res) => {
 
 });
 
+/**
+ * @swagger
+ * /activateorganizacion/{id}:
+ *   put:
+ *     tags:
+ *       - Organizacion
+ *     summary: Activate Organizacion by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the Organizacion
+ *     responses:
+ *       200:
+ *         description: Organizacion succesfully activated
+ *       404:
+ *         description: Organizacion not found
+ *       500:
+ *         description: Server error.
+ */
+router.put('/activateorganizacion/:id', async (req, res) => {
+    const infraestructura = new InfrastructureOrganizacion();
+    try {
+        const resultado = await infraestructura.activarNivelOrganizacion(req.params.id);
+        if (resultado) {
+            res.status(200).json({
+                mensaje: 'Organizacion activada correctamente.',
+                nivel: resultado
+            });
+        } else {
+            res.status(404).json({ mensaje: 'Organizacion no encontrada.' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 
 
 
