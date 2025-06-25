@@ -15,6 +15,7 @@ class InfrastructureInvestigacion {
 		}
 		this.db = this.client.db(dbName);
 		this.collection = this.db.collection(collectionName);
+		
 	}
 
 	async create(investigacion) {

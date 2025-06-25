@@ -17,6 +17,7 @@ const infraestructura = new InfrastructureInvestigacion();
  *         description: Lista de investigaciones activas
  */
 
+
 router.get('/', async (req, res) => {
 	try {
 		const investigaciones = await infraestructura.consultarInvestigaciones();
