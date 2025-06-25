@@ -1,3 +1,4 @@
+
 // Server.js
 
 const express = require("express");
@@ -9,14 +10,18 @@ const SwaggerSpecificationIUETRL = require("../Swagger/swaggerspecificationiuetr
 const ApiGeografia = require("../Presentation/ApiGeografia");
 const ApiParticipante = require("../Presentation/Participante/ApiParticipante");
 
+
 /*const fs = require('fs');
 const https = require('https');
 const { createProxyMiddleware } = require('http-proxy-middleware');
 */
 
-const SwaggerSpecificationIUETRL = require("../Swagger/swaggerspecificationiuetrl");
-const ApiGeografia = require("../Presentation/Geografia/ApiGeografia");
-const ApiOrganizacion = require("../Presentation/Organizacion/ApiOrganizacion");
+
+const SwaggerSpecificationIUETRL = require('../Swagger/swaggerspecificationiuetrl');
+const ApiGeografia = require('../Presentation/Geografia/ApiGeografia');
+const ApiOrganizacion = require('../Presentation/Organizacion/ApiOrganizacion');
+const ApiNivelTLR = require('../Presentation/Nivel/ApiNivelTLR'); 
+
 
 var app = express();
 
@@ -30,8 +35,9 @@ app.use(
   swaggerUi.setup(SwaggerSpecificationIUETRL)
 );
 
-app.use(ApiGeografia);
-app.use(ApiParticipante);
+
+app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR); 
+
 
 app.use(ApiOrganizacion);
 
