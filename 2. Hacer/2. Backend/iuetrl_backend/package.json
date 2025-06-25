@@ -14,9 +14,11 @@
     "cors": "^2.8.5",
     "db": "^6.0.3",
     "express": "^5.1.0",
+    "mongodb": "^6.17.0",
     "http-proxy-middleware": "^3.0.5",
     "mongo": "^0.1.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
-  }
+  },
+  "type": "commonjs"
 }
