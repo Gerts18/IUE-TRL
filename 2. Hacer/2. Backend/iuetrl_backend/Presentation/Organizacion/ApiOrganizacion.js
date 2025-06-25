@@ -1,5 +1,4 @@
 const express  = require('express');
-const { ModelOrganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
 const { InfrastructureOrganizacion } = require('../../Infrastructure/Organizacion/InfrastructureOrganizacion');
 
 var router = express.Router();
@@ -243,6 +242,7 @@ router.put('/deleteorganizacion/:id', async (req, res) => {
     }
 });
 
+
 /**
  * @swagger
  * /activateorganizacion/{id}:
@@ -283,3 +283,4 @@ router.put('/activateorganizacion/:id', async (req, res) => {
 });
 
 module.exports = router;
+

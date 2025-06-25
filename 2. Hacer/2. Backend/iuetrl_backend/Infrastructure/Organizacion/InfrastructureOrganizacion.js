@@ -180,6 +180,7 @@ class InfrastructureOrganizacion {
         }
         return resultado;
     }
+
 }
 
 module.exports = { InfrastructureOrganizacion };
