@@ -1,20 +1,18 @@
 
-// Domain/ModelGeografia.js
+// Domain/Organizacion/ModelOrganizacion.js
 
-class ModelGeografia{
+class ModelOrganizacion{
 	constructor(
 				_id, 
 				pais,
 				estado,
 				ciudad,
-				region,
-				activo){
+				region){
 		this._id = _id;
 		this.estado = estado;
 		this.ciudad = ciudad;
 		this.region = region;
-		this.activo	= activo;
 	}
 }
 
-module.exports = { ModelGeografia };
+module.exports = { ModelOrganizacion };

@@ -8,7 +8,7 @@ const infraestructura = new InfrastructureGeografia();
 // GET all geografías
 /**
  * @swagger
- * /getgeografia/:
+ * /getgeografia:
  *   get:
  *     tags:
  *       - Geografia
