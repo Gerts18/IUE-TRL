@@ -5,12 +5,12 @@ class ModelOrganizacion {
         _id,
         empresa,
         sede,
-        direccionSede,
+        direccionsede,
         area,
-        tipoEmpresa,
-        descripcionTipo,
+        tipoempresa,
+        descripciontipo,
         nit,
-        direccionMatriz,
+        direccionmatriz,
         ciudad,
         region,
         activo
@@ -18,12 +18,12 @@ class ModelOrganizacion {
         this._id = _id;
         this.empresa = empresa;
         this.sede = sede;
-        this.direccionSede = direccionSede;
+        this.direccionsede = direccionsede;
         this.area = area;
-        this.tipoEmpresa = tipoEmpresa;
-        this.descripcionTipo = descripcionTipo;
+        this.tipoempresa = tipoempresa;
+        this.descripciontipo = descripciontipo;
         this.nit = nit;
-        this.direccionMatriz = direccionMatriz;
+        this.direccionmatriz = direccionmatriz;
         this.ciudad = ciudad;
         this.region = region;
         this.activo = activo;
