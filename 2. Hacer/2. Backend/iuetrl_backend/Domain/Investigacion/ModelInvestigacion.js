@@ -13,7 +13,7 @@ class ModelInvestigacion {
 		tipoEtapa,
 		empresa,
 		detalleInvestigacion,
-		empresa,
+
         activo = true  
 	) {
 		this._id = _id;
@@ -28,7 +28,6 @@ class ModelInvestigacion {
 		this.detalleProyecto = detalleProyecto;
 		this.tipoProyecto = tipoProyecto;
         this.detalleInvestigacion = detalleInvestigacion;
-		this.empresa = empresa;
 		this.empresa = empresa;
 		this.activo = activo;
 	}
