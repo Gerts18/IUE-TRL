@@ -58,23 +58,34 @@ class InfrastructureOrganizacion {
         return results;
     }
 
-    async consultarOrganizacionNombreEmpresa(nombreempresa) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
-        let results = [];
+   async consultarOrganizacionNombreEmpresa(nombreempresa) {
+    const client = new MongoClient(uri);
+    const db = client.db(dbName);
+    const col = db.collection(collectionName);
+    let results = [];
 
-        try {
-            results = await col.find({ "empresa": nombreempresa, "activo": true }).toArray();
-            console.log('Documentos encontrados:', results.length);
-        } catch (err) {
-            console.error(err.message);
-        } finally {
-            await client.close();
-        }
+    const texto = nombreempresa.toLowerCase(); 
 
-        return results;
+    try {
+        results = await col.aggregate([
+            {
+                $match: {
+                    activo: true,
+                    empresa: { $regex: texto, $options: 'i' }  // Búsqueda parcial insensible a mayúsculas
+                }
+            }
+        ]).toArray();
+
+        console.log('Documentos encontrados:', results.length);
+    } catch (err) {
+        console.error("Error en consultarOrganizacionNombreEmpresa:", err.message);
+    } finally {
+        await client.close();
     }
+
+    return results;
+}
+
 
     async ingresarOrganizacion(cuerpo) {
         const client = new MongoClient(uri);
