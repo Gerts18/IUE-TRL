@@ -45,17 +45,16 @@ class InfrastructureOrganizacion {
         const client = new MongoClient(uri);
         const db = client.db(dbName);
         const col = db.collection(collectionName);
-        let results = [];
+        let result = null;
         try {
-            results = await col.find({ "_id": new ObjectId(id), "activo": true }).toArray();
-            console.log('Documentos encontrados:', results.length);
-            console.log(results);
+            result = await col.findOne({ "_id": new ObjectId(id), "activo": true });
+            console.log('Documento encontrado:', result);
         } catch (err) {
             console.error(err.message);
         } finally {
             await client.close();
         }
-        return results;
+        return result;
     }
 
    async consultarOrganizacionNombreEmpresa(nombreempresa) {
