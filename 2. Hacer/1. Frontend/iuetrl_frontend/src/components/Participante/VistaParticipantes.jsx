@@ -28,6 +28,11 @@ const VistaParticipante = ({
 
   const [mensaje, setMensaje] = useState(null);
   const [tipoMensaje, setTipoMensaje] = useState("success");
+  const [mostrarClave, setMostrarClave] = useState(false);
+
+  const toggleMostrarClave = () => {
+  setMostrarClave(!mostrarClave);
+};
 
   useEffect(() => {
     if (modo === "editar" && datosIniciales) {
@@ -36,7 +41,7 @@ const VistaParticipante = ({
         apellidos: datosIniciales.apellidos || "",
         identificacion: datosIniciales.identificacion || "",
         usuario: datosIniciales.usuario || "",
-        clave: "",
+        clave: datosIniciales.clave,
         correo: datosIniciales.correo || "",
         telefono: datosIniciales.telefono || "",
         tipousuario: datosIniciales.tipousuario || "",
@@ -111,12 +116,20 @@ const VistaParticipante = ({
         </div>
       )}
 
+          
+
       <div className="card shadow-sm">
         <div className="card-body">
           <h3 className="card-title text-center mb-4">
             {modo === "crear" ? "Crear Participante" : "Editar Participante"}
           </h3>
 
+          
+        {modo === "editar" && datosIniciales.clave !== formData.clave && (
+            <div className="alert alert-danger text-center "role="alert">
+              La contraseña ha cambiado respecto a la original.
+            </div>
+          )}
           <form onSubmit={handleSubmit}>
             <div className="row g-3">
               <div className="col-md-6">
@@ -132,20 +145,32 @@ const VistaParticipante = ({
                 />
               </div>
 
-              <div className="col-md-6">
+                 <div className="col-md-6">
                 <label htmlFor="clave" className="form-label">
                   {modo === "crear" ? "Clave" : "Nueva clave (opcional)"}
                 </label>
-                <input
-                  type="password"
-                  name="clave"
-                  id="clave"
-                  className="form-control"
-                  value={formData.clave}
-                  onChange={handleChange}
-                  required={modo === "crear"}
-                />
+
+                <div className="input-group">
+                  <input
+                    type={mostrarClave ? "text" : "password"}
+                    name="clave"
+                    id="clave"
+                    className="form-control"
+                    value={formData.clave}
+                    onChange={handleChange}
+                    required={modo === "crear"}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={toggleMostrarClave}
+                    tabIndex={-1}
+                  >
+<i className={`bi ${mostrarClave ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
+                  </button>
+                </div>
               </div>
+
 
               {[
                 ["nombres", "Nombres", true],
@@ -177,7 +202,9 @@ const VistaParticipante = ({
               <button type="submit" className="btn btn-primary px-4">
                 {modo === "crear" ? "Crear" : "Actualizar"}
               </button>
-              {modo === "editar" &&(
+              
+
+              {modo== "crear" && (
               <button
                 type="button"
                 className="btn btn-secondary px-4"
@@ -186,6 +213,7 @@ const VistaParticipante = ({
                 Volver
               </button>
               )}
+
             </div>
           </form>
         </div>

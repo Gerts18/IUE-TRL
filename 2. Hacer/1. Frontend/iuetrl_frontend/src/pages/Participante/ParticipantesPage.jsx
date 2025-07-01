@@ -7,6 +7,7 @@ const ParticipantesPage = () => {
   const [vista, setVista] = useState("mostrar");
 
   return (
+   
     <div className="container mt-4">
       <div className="text-center">
         {/* TÍTULO */}
