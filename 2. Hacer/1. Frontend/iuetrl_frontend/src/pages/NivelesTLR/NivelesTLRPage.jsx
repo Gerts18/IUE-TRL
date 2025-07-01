@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getNivelesTLR, deactivateNivelTLR, activateNivelTLR } from '../../services/NivelesTLR/nivelesTLRService';
 import CrearNivelModal from '../../components/NivelesTLR/CrearNivelModal';
+import EditarNivelModal from '../../components/NivelesTLR/EditarNivelModal';
 
 const NivelesTLRPage = () => {
     const [niveles, setNiveles] = useState([]);
@@ -8,6 +9,8 @@ const NivelesTLRPage = () => {
     const [error, setError] = useState(null);
     const [filtroActivos, setFiltroActivos] = useState('todos');
     const [showModal, setShowModal] = useState(false);
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [selectedNivel, setSelectedNivel] = useState(null);
 
     useEffect(() => {
         cargarNiveles();
@@ -53,6 +56,15 @@ const NivelesTLRPage = () => {
 
     const handleCreateSuccess = () => {
         cargarNiveles();
+    };
+
+    const handleEditSuccess = () => {
+        cargarNiveles();
+    };
+
+    const handleEdit = (nivel) => {
+        setSelectedNivel(nivel);
+        setShowEditModal(true);
     };
 
     const nivelesFiltrados = niveles.filter(nivel => {
@@ -161,6 +173,7 @@ const NivelesTLRPage = () => {
                                                             <button 
                                                                 className="btn btn-sm btn-outline-primary"
                                                                 title="Editar"
+                                                                onClick={() => handleEdit(nivel)}
                                                             >
                                                                 <i className="bi bi-pencil"></i>
                                                             </button>
@@ -196,6 +209,13 @@ const NivelesTLRPage = () => {
                         show={showModal}
                         onClose={() => setShowModal(false)}
                         onSuccess={handleCreateSuccess}
+                    />
+
+                    <EditarNivelModal
+                        show={showEditModal}
+                        onClose={() => setShowEditModal(false)}
+                        onSuccess={handleEditSuccess}
+                        nivel={selectedNivel}
                     />
                 </div>
             </div>
