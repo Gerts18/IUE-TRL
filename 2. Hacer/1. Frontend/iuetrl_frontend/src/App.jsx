@@ -5,6 +5,7 @@ import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
 import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
 import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
 import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
+import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
           <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
           <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+          <Route path="/niveles" element={<NivelesTLRPage />} />
         </Routes>
       </Router>
     </div>
