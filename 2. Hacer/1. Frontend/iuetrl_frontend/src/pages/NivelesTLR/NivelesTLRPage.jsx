@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { getNivelesTLR, deactivateNivelTLR, activateNivelTLR } from '../../services/NivelesTLR/nivelesTLRService';
+import CrearNivelModal from '../../components/NivelesTLR/CrearNivelModal';
 
 const NivelesTLRPage = () => {
     const [niveles, setNiveles] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [filtroActivos, setFiltroActivos] = useState('todos');
+    const [showModal, setShowModal] = useState(false);
 
     useEffect(() => {
         cargarNiveles();
@@ -49,6 +51,10 @@ const NivelesTLRPage = () => {
         }
     };
 
+    const handleCreateSuccess = () => {
+        cargarNiveles();
+    };
+
     const nivelesFiltrados = niveles.filter(nivel => {
         if (filtroActivos === 'activos') return nivel.activo;
         if (filtroActivos === 'inactivos') return !nivel.activo;
@@ -73,7 +79,10 @@ const NivelesTLRPage = () => {
                 <div className="col-12">
                     <div className="d-flex justify-content-between align-items-center mb-4">
                         <h1 className="h2">Niveles TLR</h1>
-                        <button className="btn btn-primary">
+                        <button 
+                            className="btn btn-primary"
+                            onClick={() => setShowModal(true)}
+                        >
                             <i className="bi bi-plus-circle me-2"></i>
                             Nuevo Nivel
                         </button>
@@ -182,6 +191,12 @@ const NivelesTLRPage = () => {
                             )}
                         </div>
                     </div>
+
+                    <CrearNivelModal
+                        show={showModal}
+                        onClose={() => setShowModal(false)}
+                        onSuccess={handleCreateSuccess}
+                    />
                 </div>
             </div>
         </div>
