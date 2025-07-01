@@ -196,7 +196,7 @@ router.put('/updategeografia/:id', async (req, res) => {
     const datos = req.body;
     try {
         const resultado = await infraestructura.modificarGeografia(id, datos);
-        if (resultado && resultado.value) {
+        if (resultado) {
             res.status(200).json({ mensaje: 'Geografía actualizada correctamente', geografia: resultado.value });
         } else {
             res.status(404).json({ mensaje: 'Geografía no encontrada' });
@@ -233,7 +233,7 @@ router.delete('/deletegeografia/:id', async (req, res) => {
     const { id } = req.params;
     try {
         const resultado = await infraestructura.eliminarGeografia(id);
-        if (resultado && resultado.value) {
+        if (resultado) {
             res.status(200).json({ mensaje: 'Geografía desactivada correctamente', geografia: resultado.value });
         } else {
             res.status(404).json({ mensaje: 'Geografía no encontrada' });

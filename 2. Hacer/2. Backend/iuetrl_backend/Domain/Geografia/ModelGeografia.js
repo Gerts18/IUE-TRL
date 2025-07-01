@@ -14,6 +14,7 @@ class ModelGeografia{
 		this.ciudad = ciudad;
 		this.region = region;
 		this.activo	= activo;
+		this.pais = pais;
 	}
 }
 
