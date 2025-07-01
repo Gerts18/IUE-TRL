@@ -1,14 +1,12 @@
-
 const express = require('express');
 const router = express.Router();
 const { InfrastructureInvestigacion } = require('../../Infrastructure/Investigacion/InfrastructureInvestigacion.js');
 
 const infraestructura = new InfrastructureInvestigacion();
 
-
 /**
  * @swagger
- * /api/investigacion:
+ * /:
  *   get:
  *     summary: Obtener todas las investigaciones activas
  *     tags: [Investigacion]
@@ -16,20 +14,19 @@ const infraestructura = new InfrastructureInvestigacion();
  *       200:
  *         description: Lista de investigaciones activas
  */
-
-
 router.get('/', async (req, res) => {
 	try {
-		const investigaciones = await infraestructura.consultarInvestigaciones();
+		const investigaciones = await infraestructura.getAll();
 		res.status(200).json(investigaciones);
 	} catch (err) {
+		console.error('Error al consultar investigaciones:', err);
 		res.status(500).json({ error: 'Error al consultar investigaciones' });
 	}
 });
 
 /**
  * @swagger
- * /api/investigacion/{id}:
+ * /{id}:
  *   get:
  *     summary: Obtener una investigación por ID
  *     tags: [Investigacion]
@@ -46,23 +43,24 @@ router.get('/', async (req, res) => {
  *       404:
  *         description: Investigación no encontrada
  */
-
 router.get('/:id', async (req, res) => {
 	const { id } = req.params;
 	try {
-		const investigacion = await infraestructura.consultarInvestigacionId(id);
-		if (investigacion.length === 0) {
+		const investigacion = await infraestructura.getById(id);
+		if (!investigacion) {
 			return res.status(404).json({ mensaje: 'Investigación no encontrada' });
 		}
-		res.status(200).json(investigacion[0]);
+		res.status(200).json(investigacion);
 	} catch (err) {
+		console.error('Error al consultar por ID:', err);
 		res.status(500).json({ error: 'Error al consultar por ID' });
 	}
 });
 
+
 /**
  * @swagger
- * /api/investigacion:
+ * /:
  *   post:
  *     summary: Crear una nueva investigación
  *     tags: [Investigacion]
@@ -73,19 +71,64 @@ router.get('/:id', async (req, res) => {
  *           schema:
  *             type: object
  *             required:
+ *               - _id
  *               - titulo
+ *               - inicio
+ *               - fin
  *               - descripcion
+ *               - proyecto
+ *               - detalleProyecto
+ *               - tipoProyecto
+ *               - nivel
+ *               - resultadoEsperado
+ *               - tipoEtapa
+ *               - empresa
+ *               - detalleInvestigacion
  *             properties:
+ *               _id:
+ *                 type: string
+ *                 example: INV001
  *               titulo:
  *                 type: string
+ *                 example: Estudio de soluciones basadas en la naturaleza
+ *               inicio:
+ *                 type: string
+ *                 format: date
+ *                 example: 2025-01-01
+ *               fin:
+ *                 type: string
+ *                 format: date
+ *                 example: 2025-06-30
  *               descripcion:
  *                 type: string
+ *                 example: Investigación sobre la implementación de soluciones basadas en la naturaleza en entornos urbanos.
  *               proyecto:
  *                 type: string
+ *                 example: SbN en campus universitarios
  *               detalleProyecto:
  *                 type: string
+ *                 example: Implementación de sensores y análisis de datos ambientales
  *               tipoProyecto:
  *                 type: string
+ *                 example: Científico
+ *               nivel:
+ *                 type: string
+ *                 example: Universitario
+ *               resultadoEsperado:
+ *                 type: string
+ *                 example: Mejora en la gestión ambiental del campus
+ *               tipoEtapa:
+ *                 type: string
+ *                 example: Exploratoria
+ *               empresa:
+ *                 type: string
+ *                 example: Pontificia Universidad Javeriana Cali
+ *               detalleInvestigacion:
+ *                 type: string
+ *                 example: Se utilizaron sensores de nivel de agua, turbidez y calidad del aire para evaluar el impacto de las SbN.
+ *               activo:
+ *                 type: boolean
+ *                 default: true
  *     responses:
  *       201:
  *         description: Investigación creada
@@ -102,100 +145,57 @@ router.post('/', async (req, res) => {
 	}
 
 	try {
-		const resultado = await infraestructura.ingresarInvestigacion(cuerpo);
-		res.status(201).json({ mensaje: 'Investigación creada', id: resultado.insertedId });
+		const insertedId = await infraestructura.create(cuerpo);
+		res.status(201).json({ mensaje: 'Investigación creada', id: insertedId });
 	} catch (err) {
+		console.error('Error al ingresar investigación:', err);
 		res.status(500).json({ error: 'Error al ingresar investigación' });
 	}
 });
 
-
 /**
  * @swagger
- * /api/investigacion/{id}:
+ * /{id}:
  *   put:
  *     summary: Actualizar una investigación por ID
  *     tags: [Investigacion]
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         description: ID de la investigación a actualizar
- *         schema:
- *           type: string
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               titulo:
- *                 type: string
- *               descripcion:
- *                 type: string
- *               proyecto:
- *                 type: string
- *               detalleProyecto:
- *                 type: string
- *               tipoProyecto:
- *                 type: string
- *     responses:
- *       200:
- *         description: Investigación actualizada
- *       404:
- *         description: Investigación no encontrada
  */
-
 router.put('/:id', async (req, res) => {
 	const { id } = req.params;
 	const cuerpo = req.body;
 
 	try {
-		const resultado = await infraestructura.modificarInvestigacion(id, cuerpo);
-		if (!resultado.value) {
-			return res.status(404).json({ mensaje: 'Investigación no encontrada o inactiva' });
+		const actualizado = await infraestructura.update(id, cuerpo);
+		if (!actualizado) {
+			return res.status(404).json({ mensaje: 'Investigación no encontrada o no actualizada' });
 		}
-		res.status(200).json({ mensaje: 'Investigación actualizada', data: resultado.value });
+		res.status(200).json({ mensaje: 'Investigación actualizada' });
 	} catch (err) {
+		console.error('Error al actualizar investigación:', err);
 		res.status(500).json({ error: 'Error al actualizar investigación' });
 	}
 });
 
 /**
  * @swagger
- * /api/investigacion/{id}:
+ * /{id}:
  *   delete:
  *     summary: Eliminar (lógicamente) una investigación
  *     tags: [Investigacion]
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         description: ID de la investigación a eliminar
- *         schema:
- *           type: string
- *     responses:
- *       200:
- *         description: Investigación eliminada
- *       404:
- *         description: Investigación no encontrada
  */
-
-
 router.delete('/:id', async (req, res) => {
 	const { id } = req.params;
 
 	try {
-		const resultado = await infraestructura.eliminarInvestigacion(id);
-		if (!resultado) {
+		const eliminada = await infraestructura.delete(id);
+		if (!eliminada) {
 			return res.status(404).json({ mensaje: 'Investigación no encontrada o ya eliminada' });
 		}
 		res.status(200).json({ mensaje: 'Investigación eliminada' });
 	} catch (err) {
+		console.error('Error al eliminar investigación:', err);
 		res.status(500).json({ error: 'Error al eliminar investigación' });
 	}
 });
-
 
 module.exports = router;

@@ -7,7 +7,6 @@ const swaggerUi = require("swagger-ui-express");
 const cors = require("cors");
 const SwaggerSpecificationIUETRL = require("../Swagger/swaggerspecificationiuetrl");
 
-
 /*const fs = require('fs');
 const https = require('https');
 const { createProxyMiddleware } = require('http-proxy-middleware');
