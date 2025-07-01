@@ -5,6 +5,11 @@ import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
 import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
 import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
 import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
+import GeografiaPage from "./pages/Geografia/GeografiaPage";
+import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
+import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
+import GeografiaBuscar from "./pages/Geografia/GeografiaBuscar";
+import GeografiaRegistrar from "./pages/Geografia/GeografiaRegistrar";
 
 function App() {
   return (
@@ -16,6 +21,11 @@ function App() {
           <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
           <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
           <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+          <Route path="/geografias" element={<GeografiaPage />} />
+          <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />
+          <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
+          <Route path="/geografia/busqueda-geografia" element={<GeografiaBuscar />} />
+          <Route path="/geografia/registrar-geografia" element={<GeografiaRegistrar />} />
         </Routes>
       </Router>
     </div>
