@@ -1,5 +1,9 @@
 import React from "react";
+
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import ParticipantesPage from "./pages/Participante/ParticipantesPage";
+import EditarParticipante from "./pages/Participante/EditarParticipante";
+import NuevoParticipante from "./pages/Participante/NuevoParticipante";
 import OrganizacionPage from "./pages/Organizacion/OrganizacionPage";
 import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
 import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
@@ -28,9 +32,13 @@ function App() {
           <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
           <Route path="/geografia/busqueda-geografia" element={<GeografiaBuscar />} />
           <Route path="/geografia/registrar-geografia" element={<GeografiaRegistrar />} />
+          <Route path="/participantes" element={<ParticipantesPage />} />
+          <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
+          <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
         </Routes>
       </Router>
     </div>
+
   );
 }
 
