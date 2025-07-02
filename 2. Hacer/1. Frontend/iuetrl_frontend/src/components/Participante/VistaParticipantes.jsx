@@ -7,7 +7,7 @@ const VistaParticipante = ({
   datosIniciales = {},
   onSubmitExitoso,
   onSubmitError,
-  redirectTo = "/",
+  redirectTo = "/participantes",
   delayRedirectMs = 1500,
 }) => {
   const navigate = useNavigate();

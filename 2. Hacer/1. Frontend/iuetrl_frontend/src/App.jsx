@@ -7,9 +7,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ParticipantesPage />} />
-        <Route path="/editar/:id" element={<EditarParticipante />} />
-        <Route path="/nuevo" element={<NuevoParticipante />} />
+        <Route path="/participantes" element={<ParticipantesPage />} />
+        <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
+        <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
 
       </Routes>
     </BrowserRouter>

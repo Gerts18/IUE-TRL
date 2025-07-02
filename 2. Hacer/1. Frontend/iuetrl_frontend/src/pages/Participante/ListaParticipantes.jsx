@@ -27,7 +27,7 @@ const ListaParticipantes = () => {
 
   /* ─────────────── Handlers de opciones ─────────────── */
   const handleEditar = (id) => {
-    navigate(`/editar/${id}`);
+    navigate(`/participantes/editar/${id}`);
      console.log('Editar participante', id);
   };
 
