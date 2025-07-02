@@ -13,7 +13,6 @@ class ModelInvestigacion {
 		tipoEtapa,
 		empresa,
 		detalleInvestigacion,
-
         activo = true  
 	) {
 		this._id = _id;

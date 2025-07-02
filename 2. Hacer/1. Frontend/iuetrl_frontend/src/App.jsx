@@ -1,18 +1,44 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ParticipantesPage from "./pages/Participante/ParticipantesPage";
 import EditarParticipante from "./pages/Participante/EditarParticipante";
 import NuevoParticipante from "./pages/Participante/NuevoParticipante";
+import OrganizacionPage from "./pages/Organizacion/OrganizacionPage";
+import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
+import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
+import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
+import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
+import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
+import GeografiaPage from "./pages/Geografia/GeografiaPage";
+import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
+import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
+import GeografiaBuscar from "./pages/Geografia/GeografiaBuscar";
+import GeografiaRegistrar from "./pages/Geografia/GeografiaRegistrar";
+
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/participantes" element={<ParticipantesPage />} />
-        <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
-        <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
+    <div className="App">
+      <Router>
+        <Routes>
+          <Route path="/organizaciones" element={<OrganizacionPage />} />
+          <Route path="/registrar-organizacion" element={<OrganizacionRegistrar />} />
+          <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
+          <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
+          <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+          <Route path="/niveles" element={<NivelesTLRPage />} />
+          <Route path="/geografias" element={<GeografiaPage />} />
+          <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />
+          <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
+          <Route path="/geografia/busqueda-geografia" element={<GeografiaBuscar />} />
+          <Route path="/geografia/registrar-geografia" element={<GeografiaRegistrar />} />
+          <Route path="/participantes" element={<ParticipantesPage />} />
+          <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
+          <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
+        </Routes>
+      </Router>
+    </div>
 
-      </Routes>
-    </BrowserRouter>
   );
 }
 

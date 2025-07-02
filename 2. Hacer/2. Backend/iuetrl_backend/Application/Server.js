@@ -10,12 +10,14 @@ const https = require('https');
 const { createProxyMiddleware } = require('http-proxy-middleware');
 */
 
+
 const ApiParticipante = require("../Presentation/Participante/ApiParticipante");
 const SwaggerSpecificationIUETRL = require("../Swagger/swaggerspecificationiuetrl");
 const ApiGeografia = require("../Presentation/Geografia/ApiGeografia");
 const ApiOrganizacion = require("../Presentation/Organizacion/ApiOrganizacion");
 const ApiInvestigacion = require("../Presentation/Investigacion/ApiInvestigacion");
 const ApiNivelTLR = require("../Presentation/Nivel/ApiNivelTLR");
+
 
 var app = express();
 
@@ -29,9 +31,9 @@ app.use(
   swaggerUi.setup(SwaggerSpecificationIUETRL)
 );
 
-app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR,ApiParticipante);
 
-app.use(ApiOrganizacion);
+app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR, ApiParticipante); 
+
 
 app.use(ApiInvestigacion);
 

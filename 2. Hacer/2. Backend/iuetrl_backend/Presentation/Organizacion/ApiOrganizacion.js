@@ -30,7 +30,7 @@ router.get('/getorganizacion', async(req, res)  => {
 
 /**
  * @swagger
- * /getorganizacion/{empresa}:
+ * /getorganizacion/empresa/{empresa}:
  *   get:
  *     tags:
  *       - Organizacion
@@ -48,7 +48,7 @@ router.get('/getorganizacion', async(req, res)  => {
  *       400:
  *         description: No records found for the specified company
  */
-router.get('/getorganizacion/:empresa', async(req, res) =>{
+router.get('/getorganizacion/empresa/:empresa', async(req, res) =>{
     const infraestructura = new InfrastructureOrganizacion();
     const empresa = req.params.empresa;
     try {
@@ -62,6 +62,41 @@ router.get('/getorganizacion/:empresa', async(req, res) =>{
         res.status(500).json({ error: err.message });
     }
 });
+
+/**
+ * @swagger
+ * /getorganizacion/{id}:
+ *   get:
+ *     tags:
+ *       - Organizacion
+ *     summary: Get organization by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Exact id of the organization
+ *     responses:
+ *       200:
+ *         description: List of organizations found with the given id
+ *       400:
+ *         description: No records found for the specified company
+ */
+router.get('/getorganizacion/:id', async (req, res) => {
+    const infraestructura = new InfrastructureOrganizacion();
+    const { id } = req.params;
+    try  {
+        const organizacion = await infraestructura.consultarOrganizacionId(id);
+        if (organizacion) {
+            res.status(200).json(organizacion);
+        } else {
+            res.status(404).json({ mensaje : 'No se encontro organizacion para el id otorgado' });
+        }
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+})
 
 /**
  * @swagger
