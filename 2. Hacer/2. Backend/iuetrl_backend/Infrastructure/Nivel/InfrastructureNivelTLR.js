@@ -31,6 +31,29 @@ class InfrastructureNivelTLR {
         return resultados;
     }
 
+    async consultarTodosLosNiveles() {
+        const client = new MongoClient(uri);
+        const db = client.db(dbName);
+        const col = db.collection(collectionName);
+        let resultados = [];
+        try {
+            const documentos = await col.find({}).toArray();
+            resultados = documentos.map(doc => new ModelNivelTLR(
+                doc._id,
+                doc.nivel,
+                doc.descripcion,
+                doc.tipoEntorno,
+                doc.tipoNivel,
+                doc.activo
+            ));
+        } catch (err) {
+            console.error("Error consultando todos los niveles:", err.message);
+        } finally {
+            await client.close();
+        }
+        return resultados;
+    }
+
     async consultarNivelPorId(id) {
         const client = new MongoClient(uri);
         const db = client.db(dbName);

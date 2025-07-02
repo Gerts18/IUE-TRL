@@ -5,6 +5,7 @@ import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
 import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
 import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
 import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
+import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
 import GeografiaPage from "./pages/Geografia/GeografiaPage";
 import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
 import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
@@ -21,6 +22,7 @@ function App() {
           <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
           <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
           <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+          <Route path="/niveles" element={<NivelesTLRPage />} />
           <Route path="/geografias" element={<GeografiaPage />} />
           <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />
           <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
