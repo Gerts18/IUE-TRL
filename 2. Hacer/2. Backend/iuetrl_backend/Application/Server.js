@@ -32,10 +32,10 @@ app.use(
 );
 
 
-app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR, ApiParticipante); 
+app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR, ApiParticipante,ApiInvestigacion); 
 
 
-app.use(ApiInvestigacion);
+
 
 const PORT = process.env.PORT || 8067;
 

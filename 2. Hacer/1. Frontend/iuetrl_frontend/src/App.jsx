@@ -15,7 +15,11 @@ import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
 import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
 import GeografiaBuscar from "./pages/Geografia/GeografiaBuscar";
 import GeografiaRegistrar from "./pages/Geografia/GeografiaRegistrar";
-
+import InvestigacionPage from "./pages/Investigacion/investigacionPage";
+import InvestigacionRegistrar from "./pages/Investigacion/investigacionRegistrar";
+import InvestigacionBuscar from "./pages/Investigacion/investigacionBuscar";
+import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
+import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
 function App() {
   return (
     <div className="App">
@@ -35,6 +39,11 @@ function App() {
           <Route path="/participantes" element={<ParticipantesPage />} />
           <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
           <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
+          <Route path="/investigacion" element={<InvestigacionPage />} />
+          <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
+          <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
+          <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
+          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} />
         </Routes>
       </Router>
     </div>
