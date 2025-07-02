@@ -16,13 +16,14 @@ class InfrastructureGeografia {
         const col = db.collection(collectionName);
         let resultados = [];
         try {
-            const documentos = await col.find({}).toArray();
+            const documentos = await col.find({"activo": true}).toArray();
             resultados = documentos.map(doc => new ModelGeografia(
                 doc._id,
                 doc.pais,
                 doc.estado,
                 doc.ciudad,
-                doc.region
+                doc.region,
+                doc.activo
             ));
         } catch (err) {
             console.error("Error consultando geografías:", err.message);
@@ -46,7 +47,8 @@ class InfrastructureGeografia {
                     doc.pais,
                     doc.estado,
                     doc.ciudad,
-                    doc.region
+                    doc.region,
+                    doc.activo
                 );
             }
         } catch (err) {
@@ -64,13 +66,14 @@ class InfrastructureGeografia {
         const col = db.collection(collectionName);
         let resultados = [];
         try {
-            const documentos = await col.find({ pais }).toArray();
+            const documentos = await col.find({ pais, "activo": true}).toArray();
             resultados = documentos.map(doc => new ModelGeografia(
                 doc._id,
                 doc.pais,
                 doc.estado,
                 doc.ciudad,
-                doc.region
+                doc.region,
+                doc.activo
             ));
         } catch (err) {
             console.error("Error consultando geografías por país:", err.message);
