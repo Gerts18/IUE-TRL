@@ -1,9 +1,8 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelInvestigacion } = require('../../Domain/Investigacion/ModelInvestigacion.js');
 const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = 'dbaIUETRL';
-const collectionName = 'Investigacion';
-
+const dbName = "dbaIUETRL";
+const collectionName = "Investigacion";
 
 class InfrastructureInvestigacion {
 	constructor() {
@@ -26,31 +25,61 @@ class InfrastructureInvestigacion {
 	}
 
 	async getById(id) {
-		await this.connect();
-		const data = await this.collection.findOne({ _id: new ObjectId(id) });
-		if (!data) return null;
-		return new ModelInvestigacion(
-			data._id,
-			data.titulo,
-			data.descripcion,
-			data.proyecto,
-			data.detalleProyecto,
-			data.tipoProyecto
-		);
+	await this.connect();
+
+	if (!/^[a-f\d]{24}$/i.test(id)) {
+		throw new Error('ID inválido: no es un ObjectId válido');
 	}
 
+	const data = await this.collection.findOne({
+		_id: new ObjectId(id),
+		activo: true
+	});
+
+	if (!data) return null;
+
+	return new ModelInvestigacion(
+		data._id, 
+		data.titulo,
+		data.inicio,
+		data.fin,		
+		data.descripcion,
+		data.proyecto,
+		data.detalleProyecto,
+		data.tipoProyecto,
+		data.nivel,
+		data.resultadoEsperado,
+		data.tipoEtapa,
+		data.empresa,
+		data.detalleInvestigacion,
+        data.activo = true  
+	);
+}
+
+
 	async getAll() {
-		await this.connect();
-		const result = await this.collection.find({}).toArray();
-		return result.map(doc => new ModelInvestigacion(
-			doc._id,
-			doc.titulo,
-			doc.descripcion,
-			doc.proyecto,
-			doc.detalleProyecto,
-			doc.tipoProyecto
-		));
-	}
+	await this.connect();
+
+	const result = await this.collection.find({ activo: true }).toArray();
+
+	return result.map(doc => new ModelInvestigacion(
+		doc._id, 
+		doc.titulo,
+		doc.inicio,
+		doc.fin,		
+		doc.descripcion,
+		doc.proyecto,
+		doc.detalleProyecto,
+		doc.tipoProyecto,
+		doc.nivel,
+		doc.resultadoEsperado,
+		doc.tipoEtapa,
+		doc.empresa,
+		doc.detalleInvestigacion,
+        doc.activo = true  
+	));
+}
+
 
 	async update(id, updatedFields) {
 		await this.connect();
@@ -63,12 +92,19 @@ class InfrastructureInvestigacion {
 
 	async delete(id) {
 	await this.connect();
+
+	console.log("🧨 Eliminando ID:", id);
+
 	const result = await this.collection.updateOne(
-		{ _id: new ObjectId(id) },
+		{ _id: new ObjectId(id), activo: { $ne: false } },
 		{ $set: { activo: false } }
 	);
-	return result.modifiedCount > 0;
+
+	console.log("🔍 Resultado:", result);
+
+	return result.matchedCount > 0; // O result.modifiedCount > 0 si solo cuenta cuando cambia, de lo contrario, si solo se marca como inactivo
 }
+
 
 }
 
