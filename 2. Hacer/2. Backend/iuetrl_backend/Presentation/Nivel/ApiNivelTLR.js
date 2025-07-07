@@ -244,6 +244,31 @@ router.put('/activateniveltlr/:id', async (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /getallniveltlr:
+ *   get:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Get all NivelTLR (active and inactive)
+ *     responses:
+ *       200:
+ *         description: All NivelTLR
+ */
+router.get('/getallniveltlr', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const niveles = await infraestructura.consultarTodosLosNiveles();
+        if (niveles.length > 0) {
+            res.status(200).json(niveles);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron niveles' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 
 
 module.exports = router;

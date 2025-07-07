@@ -6,27 +6,39 @@ const infraestructura = new InfrastructureInvestigacion();
 
 /**
  * @swagger
- * /:
+ * /investigacion:
  *   get:
  *     summary: Obtener todas las investigaciones activas
  *     tags: [Investigacion]
  *     responses:
  *       200:
- *         description: Lista de investigaciones activas
+ *         description: Lista de las investigaciones activas
  */
-router.get('/', async (req, res) => {
-	try {
-		const investigaciones = await infraestructura.getAll();
-		res.status(200).json(investigaciones);
-	} catch (err) {
-		console.error('Error al consultar investigaciones:', err);
-		res.status(500).json({ error: 'Error al consultar investigaciones' });
-	}
+router.get('/investigacion', async (req, res) => {
+    try {
+        console.log('Iniciando consulta de todas las investigaciones'); // Log de inicio
+        const investigaciones = await infraestructura.getAll();
+        
+        console.log(`Se encontraron ${investigaciones.length} investigaciones`); // Log de cantidad
+        res.status(200).json(investigaciones);
+    } catch (err) {
+        console.error('Error al consultar investigaciones:', {
+            error: err,
+            message: err.message,
+            stack: err.stack,
+            timestamp: new Date().toISOString() // Marca de tiempo del error
+        }); // Log detallado del error
+        
+        res.status(500).json({ 
+            error: 'Error al consultar investigaciones',
+            details: process.env.NODE_ENV === 'development' ? err.message : undefined
+        });
+    }
 });
 
 /**
  * @swagger
- * /{id}:
+ *  /investigacion/{id}:
  *   get:
  *     summary: Obtener una investigación por ID
  *     tags: [Investigacion]
@@ -43,7 +55,7 @@ router.get('/', async (req, res) => {
  *       404:
  *         description: Investigación no encontrada
  */
-router.get('/:id', async (req, res) => {
+router.get('/investigacion/:id', async (req, res) => {
 	const { id } = req.params;
 	try {
 		const investigacion = await infraestructura.getById(id);
@@ -52,16 +64,17 @@ router.get('/:id', async (req, res) => {
 		}
 		res.status(200).json(investigacion);
 	} catch (err) {
-		console.error('Error al consultar por ID:', err);
+		console.error('🛑 Error al consultar por ID:\n', err.stack || err);
 		res.status(500).json({ error: 'Error al consultar por ID' });
 	}
 });
 
 
+
 /**
  * @swagger
- * /:
- *   post:
+ *   /investigacion:
+ *  post:
  *     summary: Crear una nueva investigación
  *     tags: [Investigacion]
  *     requestBody:
@@ -85,9 +98,7 @@ router.get('/:id', async (req, res) => {
  *               - empresa
  *               - detalleInvestigacion
  *             properties:
- *               _id:
- *                 type: string
- *                 example: INV001
+ *              
  *               titulo:
  *                 type: string
  *                 example: Estudio de soluciones basadas en la naturaleza
@@ -137,7 +148,7 @@ router.get('/:id', async (req, res) => {
  */
 
 
-router.post('/', async (req, res) => {
+router.post('/investigacion', async (req, res) => {
 	const cuerpo = req.body;
 
 	if (!cuerpo.titulo || !cuerpo.descripcion) {
@@ -155,35 +166,140 @@ router.post('/', async (req, res) => {
 
 /**
  * @swagger
- * /{id}:
+ * /investigacion/{id}:
  *   put:
  *     summary: Actualizar una investigación por ID
+ *     description: Modifica los campos de una investigación existente. Solo se actualizan los campos enviados en el cuerpo.
  *     tags: [Investigacion]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID de la investigación a actualizar
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               titulo:
+ *                 type: string
+ *                 example: Estudio actualizado sobre soluciones naturales
+ *               descripcion:
+ *                 type: string
+ *                 example: Investigación enfocada en nuevos parámetros de sostenibilidad urbana
+ *               proyecto:
+ *                 type: string
+ *                 example: SbN en campus universitarios
+ *               detalleProyecto:
+ *                 type: string
+ *                 example: Nuevas mediciones con sensores más precisos
+ *               tipoProyecto:
+ *                 type: string
+ *                 example: Científico
+ *     responses:
+ *       200:
+ *         description: Investigación actualizada exitosamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 mensaje:
+ *                   type: string
+ *                   example: Investigación actualizada
+ *       404:
+ *         description: Investigación no encontrada o no actualizada
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 mensaje:
+ *                   type: string
+ *                   example: Investigación no encontrada o no actualizada
+ *       500:
+ *         description: Error interno del servidor
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Error al actualizar investigación
  */
-router.put('/:id', async (req, res) => {
-	const { id } = req.params;
-	const cuerpo = req.body;
 
-	try {
-		const actualizado = await infraestructura.update(id, cuerpo);
-		if (!actualizado) {
-			return res.status(404).json({ mensaje: 'Investigación no encontrada o no actualizada' });
-		}
-		res.status(200).json({ mensaje: 'Investigación actualizada' });
-	} catch (err) {
-		console.error('Error al actualizar investigación:', err);
-		res.status(500).json({ error: 'Error al actualizar investigación' });
-	}
+router.put('/investigacion/:id', async (req, res) => {
+  const { id } = req.params;
+  const cuerpo = req.body;
+  delete cuerpo._id;
+
+  try {
+    const actualizado = await infraestructura.update(id, cuerpo);
+    if (!actualizado) {
+      return res.status(404).json({ mensaje: 'Investigación no encontrada o no actualizada' });
+    }
+    res.status(200).json({ mensaje: 'Investigación actualizada' });
+  } catch (err) {
+    console.error('Error al actualizar investigación:', err);
+    res.status(500).json({ error: 'Error al actualizar investigación' });
+  }
 });
+
+
 
 /**
  * @swagger
- * /{id}:
+ * /investigacion/{id}:
  *   delete:
- *     summary: Eliminar (lógicamente) una investigación
+ *     summary: Eliminar (lógicamente) una investigación por ID
+ *     description: Marca la investigación como inactiva en lugar de eliminarla físicamente de la base de datos.
  *     tags: [Investigacion]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID de la investigación a eliminar
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Investigación eliminada correctamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 mensaje:
+ *                   type: string
+ *                   example: Investigación eliminada
+ *       404:
+ *         description: Investigación no encontrada o ya eliminada
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 mensaje:
+ *                   type: string
+ *                   example: Investigación no encontrada o ya eliminada
+ *       500:
+ *         description: Error interno del servidor al eliminar la investigación
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Error al eliminar investigación
  */
-router.delete('/:id', async (req, res) => {
+
+router.delete('/investigacion/:id', async (req, res) => {
 	const { id } = req.params;
 
 	try {

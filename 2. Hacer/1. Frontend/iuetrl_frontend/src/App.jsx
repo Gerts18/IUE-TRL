@@ -9,27 +9,24 @@ import Home from './components/Home';
 import ParticipantesPage from "./pages/Participante/ParticipantesPage";
 import EditarParticipante from "./pages/Participante/EditarParticipante";
 import NuevoParticipante from "./pages/Participante/NuevoParticipante";
-
 import OrganizacionPage from "./pages/Organizacion/OrganizacionPage";
 import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
 import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
 import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
 import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
-
 import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
-
 import GeografiaPage from "./pages/Geografia/GeografiaPage";
 import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
 import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
 import GeografiaBuscar from "./pages/Geografia/GeografiaBuscar";
 import GeografiaRegistrar from "./pages/Geografia/GeografiaRegistrar";
-
 import InvestigacionPage from "./pages/Investigacion/investigacionPage";
 import InvestigacionRegistrar from "./pages/Investigacion/investigacionRegistrar";
 import InvestigacionBuscar from "./pages/Investigacion/investigacionBuscar";
 import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
 import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
-
+import BuscarNombre from "./pages/Participante/BuscarNombre";
+import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
 
@@ -51,7 +48,7 @@ function App() {
     <div className="App">
       <Router>
         <Routes>
-		
+    
         <Route path="/" element={isAuthenticated ? <Home /> : <Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
@@ -75,7 +72,11 @@ function App() {
           <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
           <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
-          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} />
+
+          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
+          <Route path="/participantes/buscar" element={<BuscarNombre />} />
+          <Route path="/eliminar-participante/:id" element={<EliminarParticipantePage />} />
+
         </Routes>
       </Router>
     </div>

@@ -1,8 +1,12 @@
 // src/components/Participante/ListaParticipantes.jsx
+
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { getParticipantes } from "../../services/Participante/participanteService.js";
 import { useNavigate } from 'react-router-dom';
 import EliminarParticipante from './EliminarParticipante';
+import { FaEdit, FaTrash } from 'react-icons/fa';
+
+import axios from 'axios';
 
 
 const ListaParticipantes = () => {
@@ -10,12 +14,12 @@ const ListaParticipantes = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  /* ─────────────── Obtener datos ─────────────── */
   useEffect(() => {
     const obtenerParticipantes = async () => {
       try {
-        const res = await axios.get('http://localhost:8067/getParticipantes');
-        setParticipantes(res.data);
+        const data = await getParticipantes();
+        setParticipantes(data);
+
       } catch (err) {
         console.error('Error al obtener participantes:', err);
       } finally {
@@ -65,29 +69,62 @@ const ListaParticipantes = () => {
             role="status"
             style={{ width: '3rem', height: '3rem' }}
           >
+
             <span className="visually-hidden">Cargando...</span>
           </div>
         </div>
       ) : participantes.length === 0 ? (
-        <div className="alert alert-warning text-center">
+
+        <div className="alert alert-warning text-center mb-0">
+
           No hay participantes activos en el sistema.
         </div>
       ) : (
         <div className="table-responsive">
-          <table className="table table-hover table-bordered align-middle shadow-sm">
-            <thead className="table-dark text-center">
+
+          <table className="table table-hover border-top border-dark-subtle">
+            <thead className="bg-light">
               <tr>
-                <th>Nombre</th>
-                <th>Identificación</th>
-                <th>Correo</th>
-                <th>Teléfono</th>
-                <th>Institución</th>
-                <th>Especialidad</th>
-                <th>Opciones</th> {/* Nueva columna */}
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Nombre</th>
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Identificación</th>
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Correo</th>
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Teléfono</th>
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Institución</th>
+                <th className="fw-medium text-gray-700 border-end border-dark-subtle">Especialidad</th>
+                <th className="fw-medium text-gray-700 text-center" style={{ width: '120px' }}>Acciones</th>
+
               </tr>
             </thead>
             <tbody>
               {participantes.map((p) => (
+
+                <tr key={p._id} className="border-top border-dark-subtle">
+                  <td className="text-gray-700 border-end border-dark-subtle">
+                    {p.nombres} {p.apellidos}
+                  </td>
+                  <td className="text-gray-700 border-end border-dark-subtle">{p.identificacion}</td>
+                  <td className="text-gray-700 border-end border-dark-subtle">{p.correo}</td>
+                  <td className="text-gray-700 border-end border-dark-subtle">{p.telefono}</td>
+                  <td className="text-gray-700 border-end border-dark-subtle">{p.institucion}</td>
+                  <td className="text-gray-700 border-end border-dark-subtle">{p.especialidad}</td>
+                  <td>
+                    <div className="d-flex flex-column gap-2 align-items-center">
+                      <button
+                        className="btn btn-outline-primary btn-sm d-flex align-items-center justify-content-center w-100"
+                        onClick={() => handleEditar(p._id)}
+                      >
+                        <FaEdit className="me-1" size={12} />
+                        <span>Editar</span>
+                      </button>
+                      <button 
+                        className="btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center w-100"
+                        onClick={() => handleEliminar(p._id)}
+                      >
+                        <FaTrash className="me-1" size={12} />
+                        <span>Eliminar</span>
+                      </button>
+                    </div>
+=======
                 <tr key={p._id}>
                   <td>{p.nombres} {p.apellidos}</td>
                   <td>{p.identificacion}</td>
