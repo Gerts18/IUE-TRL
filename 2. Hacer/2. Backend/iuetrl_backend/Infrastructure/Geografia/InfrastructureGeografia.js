@@ -1,9 +1,9 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelGeografia } = require('../../Domain/Geografia/ModelGeografia');
 
-// Configuración de conexión
-const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = "dbaIUETRL";
+// Configuración de conexión usando variables de ambiente
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
 const collectionName = "Geografia";
 
 class InfrastructureGeografia {

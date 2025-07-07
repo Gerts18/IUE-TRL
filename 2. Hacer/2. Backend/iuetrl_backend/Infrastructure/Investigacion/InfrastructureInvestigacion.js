@@ -1,7 +1,7 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelInvestigacion } = require('../../Domain/Investigacion/ModelInvestigacion.js');
-const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = 'dbaIUETRL';
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
 const collectionName = 'Investigacion';
 
 
