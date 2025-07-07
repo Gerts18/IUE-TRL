@@ -97,7 +97,6 @@ const ListaParticipantes = () => {
             </thead>
             <tbody>
               {participantes.map((p) => (
-
                 <tr key={p._id} className="border-top border-dark-subtle">
                   <td className="text-gray-700 border-end border-dark-subtle">
                     {p.nombres} {p.apellidos}
@@ -124,31 +123,6 @@ const ListaParticipantes = () => {
                         <span>Eliminar</span>
                       </button>
                     </div>
-=======
-                <tr key={p._id}>
-                  <td>{p.nombres} {p.apellidos}</td>
-                  <td>{p.identificacion}</td>
-                  <td>{p.correo}</td>
-                  <td>{p.telefono}</td>
-                  <td>{p.institucion}</td>
-                  <td>{p.especialidad}</td>
-                  <td className="text-center">
-                    {/* Botón editar */}
-                    <button
-                      className="btn btn-sm btn-outline-primary me-2"
-                      title="Editar"
-                      onClick={() => handleEditar(p._id)}
-                    >
-                      <i className="bi bi-pencil-square"></i>
-                    </button>
-                    {/* Botón eliminar */}
-                    <button
-                      className="btn btn-sm btn-outline-danger"
-                      title="Eliminar"
-                      onClick={() => handleEliminar(p._id)}
-                    >
-                      <i className="bi bi-trash"></i>
-                    </button>
                   </td>
                 </tr>
               ))}

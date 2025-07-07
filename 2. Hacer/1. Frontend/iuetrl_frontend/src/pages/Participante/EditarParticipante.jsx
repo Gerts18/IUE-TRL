@@ -1,59 +1,121 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useState } from 'react';
+import { getParticipanteNombre } from "../../services/Participante/participanteService.js";
+import { useNavigate } from "react-router-dom";
+import { FaSearch, FaArrowLeft } from "react-icons/fa";
+import ParticipantesCard from "../../components/Participante/ParticipanteCard.jsx";
 
-import { getParticipanteId } from "../../services/Participante/participanteService.js";
+const BuscarNombre = () => {
+  const [nombre, setNombre] = useState('');
+  const [participantes, setParticipantes] = useState([]);
+  const [mensaje, setMensaje] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-import axios from "axios";
+  const handleBuscar = async (e) => {
+    e.preventDefault();
+    setMensaje(""); 
+    setIsLoading(true);
+    setParticipantes([]);
 
-import VistaParticipantes from "../../components/Participante/VistaParticipantes";
-
-const EditarParticipante = () => {
-  const { id } = useParams();
-  const [datos, setDatos] = useState(null);
-  const [cargando, setCargando] = useState(true);
-
-  useEffect(() => {
-    const cargarParticipante = async () => {
-      try {
-
-        const data = await getParticipanteId(id);
-        console.log("📦 Participante que viene de la API:", data);
-       
-        const participante = Array.isArray(data) ? data[0] : data;
-
-        const res = await axios.get(
-          `http://localhost:8067/getParticipante/${id}`
-        );
-        console.log("📦 Participante que viene de la API:", res.data);
-        // Si es un array, toma el primer elemento; si es objeto, úsalo directo
-        const participante = Array.isArray(res.data) ? res.data[0] : res.data;
-
-        setDatos(participante);
-      } catch (error) {
-        console.error("❌ Error al cargar participante:", error);
-      } finally {
-        setCargando(false);
+    try {
+      const data = await getParticipanteNombre(nombre.trim());
+      if (data.length === 0) {
+        setMensaje("No se encontró ningún participante con ese nombre.");
+      } else {
+        setParticipantes(data);
       }
-    };
-
-    if (id) cargarParticipante();
-  }, [id]);
-
-  const handleExito = (actualizado) => {
-    console.log("✅ Participante actualizado:", actualizado);
-   
+    } catch (error) {
+      console.error("Error al obtener participantes:", error);
+      setMensaje("Ocurrió un error al buscar el participante.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  if (cargando) return <p>Cargando participante...</p>;
-  if (!datos) return <p>No se encontró el participante.</p>;
-
   return (
-    <VistaParticipantes
-      modo="editar"
-      datosIniciales={datos}
-      onSubmitExitoso={handleExito}
-    />
+    <div className="min-vh-100 d-flex flex-column align-items-center py-4 bg-light">
+      <div className="w-100" style={{ maxWidth: '800px' }}>
+        
+        {/* Encabezado */}
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <h2 className="mb-0 fw-normal text-gray-800">Buscar participante</h2>
+          <button
+            className="btn btn-outline-secondary d-flex align-items-center"
+            onClick={() => navigate('/participantes')}
+          >
+            <FaArrowLeft className="me-1" /> Volver
+          </button>
+        </div>
+
+        {/* Formulario */}
+        <div className="bg-white rounded-3 shadow-sm p-4 mb-4">
+          <form onSubmit={handleBuscar}>
+            <div className="mb-3">
+              <label htmlFor="nombre" className="form-label fw-medium text-gray-700">
+                Nombre o coincidencias del participante
+              </label>
+              <div className="input-group">
+                <input
+                  type="text"
+                  className="form-control border-end-0"
+                  id="nombre"
+                  placeholder="Ingrese el nombre del participante"
+                  value={nombre}
+                  onChange={(e) => setNombre(e.target.value)}
+                  required
+                />
+                <button
+                  type="submit"
+                  className="btn btn-primary d-flex align-items-center"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  ) : (
+                    <FaSearch className="me-2" />
+                  )}
+                  Buscar
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        {/* Mensaje */}
+        {mensaje && (
+          <div className="alert alert-info rounded-3 shadow-sm mb-4 text-center">
+            {mensaje}
+          </div>
+        )}
+
+        {/* Resultados */}
+        <div className="bg-white rounded-3 shadow-sm p-4">
+          <h3 className="mb-3 fw-normal text-gray-800">Resultados de búsqueda</h3>
+
+          {participantes.length > 0 ? (
+            <div className="mt-3">
+              {participantes
+                .filter(p => p.activo === true)
+                .map(participante => (
+                  <div key={participante._id} className="mb-3">
+                    <ParticipantesCard participante={participante} />
+                  </div>
+              ))}
+            </div>
+          ) : (
+            !isLoading && nombre === "" && (
+              <div className="text-center py-5">
+                <div className="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                  <FaSearch size={40} className="text-muted" />
+                </div>
+                <p className="text-muted">Ingresa un nombre para comenzar la búsqueda</p>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+    </div>
   );
 };
 
-export default EditarParticipante;
+export default BuscarNombre;

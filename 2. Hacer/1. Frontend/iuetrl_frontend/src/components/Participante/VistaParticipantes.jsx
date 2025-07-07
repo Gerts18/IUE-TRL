@@ -1,11 +1,8 @@
-
 // src/components/Participante/VistaParticipante.jsx
 import React, { useState, useEffect } from "react";
 import { newParticipante, updateParticipante } from "../../services/Participante/participanteService.js";
 import { useNavigate } from "react-router-dom";
 import { FaUserTie, FaSave, FaArrowLeft } from "react-icons/fa";
-
-import axios from "axios";
 
 const VistaParticipante = ({
   modo = "crear",
@@ -17,6 +14,7 @@ const VistaParticipante = ({
 }) => {
   const navigate = useNavigate();
 
+  /* ---------- estado ---------- */
   const [formData, setFormData] = useState({
     nombres: "",
     apellidos: "",
@@ -37,6 +35,7 @@ const VistaParticipante = ({
 
   const toggleMostrarClave = () => setMostrarClave(!mostrarClave);
 
+  /* ---------- cargar datos iniciales (modo editar) ---------- */
   useEffect(() => {
     if (modo === "editar" && datosIniciales) {
       setFormData({
@@ -55,6 +54,7 @@ const VistaParticipante = ({
     }
   }, [modo, datosIniciales]);
 
+  /* ---------- helpers ---------- */
   const mostrarMensajeYRedirigir = (texto, tipo = "success") => {
     setMensaje(texto);
     setTipoMensaje(tipo);
@@ -80,47 +80,12 @@ const VistaParticipante = ({
         setFormData({
           nombres: "", apellidos: "", identificacion: "", usuario: "", clave: "",
           correo: "", telefono: "", tipousuario: "", institucion: "", especialidad: "", empresa: "",
-          
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      if (modo === "crear") {
-        const res = await axios.post("http://localhost:8067/newParticipante", formData);
-        onSubmitExitoso?.(res.data);
-        mostrarMensajeYRedirigir("Participante creado exitosamente");
-        setFormData({
-          nombres: "",
-          apellidos: "",
-          identificacion: "",
-          usuario: "",
-          clave: "",
-          correo: "",
-          telefono: "",
-          tipousuario: "",
-          institucion: "",
-          especialidad: "",
-          empresa: "",
         });
       } else {
         const datosAEnviar = { ...formData };
         if (!datosAEnviar.clave) delete datosAEnviar.clave;
-
         const data = await updateParticipante(datosIniciales._id, datosAEnviar);
         onSubmitExitoso?.(data);
-
-        const res = await axios.put(
-          `http://localhost:8067/updateParticipante/${datosIniciales._id}`,
-          datosAEnviar
-        );
-        onSubmitExitoso?.(res.data);
-
         mostrarMensajeYRedirigir("Participante actualizado correctamente");
       }
     } catch (error) {
@@ -186,34 +151,6 @@ const VistaParticipante = ({
                 <label htmlFor="usuario" className="form-label fw-medium text-gray-700">
                   Usuario
                 </label>
-
-  return (
-    <div className="container mt-4">
-      {mensaje && (
-        <div className={`alert alert-${tipoMensaje} text-center`} role="alert">
-          {mensaje}
-        </div>
-      )}
-
-          
-
-      <div className="card shadow-sm">
-        <div className="card-body">
-          <h3 className="card-title text-center mb-4">
-            {modo === "crear" ? "Crear Participante" : "Editar Participante"}
-          </h3>
-
-          
-        {modo === "editar" && datosIniciales.clave !== formData.clave && (
-            <div className="alert alert-danger text-center "role="alert">
-              La contraseña ha cambiado respecto a la original.
-            </div>
-          )}
-          <form onSubmit={handleSubmit}>
-            <div className="row g-3">
-              <div className="col-md-6">
-                <label htmlFor="usuario" className="form-label">Usuario</label>
-
                 <input
                   type="text"
                   name="usuario"
@@ -225,18 +162,11 @@ const VistaParticipante = ({
                 />
               </div>
 
-
               {/* clave */}
               <div className="col-md-6">
                 <label htmlFor="clave" className="form-label fw-medium text-gray-700">
                   {modo === "crear" ? "Clave" : "Nueva clave (opcional)"}
                 </label>
-
-                 <div className="col-md-6">
-                <label htmlFor="clave" className="form-label">
-                  {modo === "crear" ? "Clave" : "Nueva clave (opcional)"}
-                </label>
-
                 <div className="input-group">
                   <input
                     type={mostrarClave ? "text" : "password"}
@@ -253,9 +183,7 @@ const VistaParticipante = ({
                     onClick={toggleMostrarClave}
                     tabIndex={-1}
                   >
-
                     <i className={`bi ${mostrarClave ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
-
                   </button>
                 </div>
               </div>
@@ -266,21 +194,6 @@ const VistaParticipante = ({
                   <label htmlFor={name} className="form-label fw-medium text-gray-700">
                     {label}
                   </label>
-
-              {[
-                ["nombres", "Nombres", true],
-                ["apellidos", "Apellidos", true],
-                ["identificacion", "Identificación", true],
-                ["correo", "Correo electrónico", true],
-                ["telefono", "Teléfono", false],
-                ["tipousuario", "Tipo de usuario", false],
-                ["institucion", "Institución", false],
-                ["especialidad", "Especialidad", false],
-                ["empresa", "Empresa", false],
-              ].map(([name, label, requerido]) => (
-                <div className="col-md-6" key={name}>
-                  <label htmlFor={name} className="form-label">{label}</label>
-
                   <input
                     type="text"
                     name={name}
@@ -307,23 +220,6 @@ const VistaParticipante = ({
                 <FaSave className="me-2" />
                 {modo === "crear" ? "Registrar" : "Actualizar"}
               </button>
-
-            <div className="mt-4 text-center d-flex justify-content-center gap-3">
-              <button type="submit" className="btn btn-primary px-4">
-                {modo === "crear" ? "Crear" : "Actualizar"}
-              </button>
-              
-
-              {modo== "crear" && (
-              <button
-                type="button"
-                className="btn btn-secondary px-4"
-                onClick={() => navigate(redirectTo)}
-              >
-                Volver
-              </button>
-              )}
-
             </div>
           </form>
         </div>

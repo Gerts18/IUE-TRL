@@ -7,8 +7,6 @@ const collectionName = 'Investigacion';
 const { conectarMongo } = require("../Database/MongoBroker");
 
 
-const collectionName = "Investigacion";
-
 class InfrastructureInvestigacion {
 	constructor() {
 		this.db = null;
