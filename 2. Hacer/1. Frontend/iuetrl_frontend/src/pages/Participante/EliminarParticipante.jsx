@@ -1,3 +1,4 @@
+
 // src/pages/Participante/EliminarParticipantePage.jsx
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -79,3 +80,4 @@ const EliminarParticipantePage = () => {
 };
 
 export default EliminarParticipantePage;
+

@@ -6,6 +6,9 @@ import { useNavigate } from 'react-router-dom';
 import EliminarParticipante from './EliminarParticipante';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
+import axios from 'axios';
+
+
 const ListaParticipantes = () => {
   const [participantes, setParticipantes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -16,6 +19,7 @@ const ListaParticipantes = () => {
       try {
         const data = await getParticipantes();
         setParticipantes(data);
+
       } catch (err) {
         console.error('Error al obtener participantes:', err);
       } finally {
@@ -25,30 +29,59 @@ const ListaParticipantes = () => {
     obtenerParticipantes();
   }, []);
 
+  /* ─────────────── Handlers de opciones ─────────────── */
   const handleEditar = (id) => {
     navigate(`/participantes/editar/${id}`);
+     console.log('Editar participante', id);
   };
 
-  const handleEliminar = async (id) => {
-  navigate(`/eliminar-participante/${id}`);
-  };
+ const handleEliminar = async (id) => {
+  // 1. Confirmación nativa del navegador
+  const confirmar = window.confirm("¿Estás seguro de que deseas eliminar este participante?");
 
+  if (!confirmar) return; // Si cancela, salir
+
+  // 2. Llamar a la función que desactiva (activo = false)
+  const resultado = await EliminarParticipante(id);
+
+  // 3. Mostrar alerta de resultado
+  if (resultado.success) {
+    window.alert("✅ Participante eliminado correctamente");
+     window.location.reload();
+  } else {
+    window.alert("❌ Ocurrió un error al eliminar el participante");
+  }
+};
+ 
   return (
-    <div className="border rounded-3 border-dark-subtle shadow-sm p-3 bg-white">
-      <h3 className="mb-3 fw-normal text-gray-800">Lista de Participantes</h3>
+    <div className="container mt-5">
+      <h2 className="mb-4 fw-semibold text-center">
+        📋 Lista de Participantes Activos
+      </h2>
 
       {loading ? (
-        <div className="d-flex justify-content-center py-5">
-          <div className="spinner-border text-primary" role="status">
+        <div
+          className="d-flex justify-content-center align-items-center"
+          style={{ minHeight: '150px' }}
+        >
+          <div
+            className="spinner-border text-primary"
+            role="status"
+            style={{ width: '3rem', height: '3rem' }}
+          >
+
             <span className="visually-hidden">Cargando...</span>
           </div>
         </div>
       ) : participantes.length === 0 ? (
+
         <div className="alert alert-warning text-center mb-0">
+
           No hay participantes activos en el sistema.
         </div>
       ) : (
         <div className="table-responsive">
+
           <table className="table table-hover border-top border-dark-subtle">
             <thead className="bg-light">
               <tr>
@@ -59,10 +92,12 @@ const ListaParticipantes = () => {
                 <th className="fw-medium text-gray-700 border-end border-dark-subtle">Institución</th>
                 <th className="fw-medium text-gray-700 border-end border-dark-subtle">Especialidad</th>
                 <th className="fw-medium text-gray-700 text-center" style={{ width: '120px' }}>Acciones</th>
+
               </tr>
             </thead>
             <tbody>
               {participantes.map((p) => (
+
                 <tr key={p._id} className="border-top border-dark-subtle">
                   <td className="text-gray-700 border-end border-dark-subtle">
                     {p.nombres} {p.apellidos}
@@ -89,6 +124,31 @@ const ListaParticipantes = () => {
                         <span>Eliminar</span>
                       </button>
                     </div>
+=======
+                <tr key={p._id}>
+                  <td>{p.nombres} {p.apellidos}</td>
+                  <td>{p.identificacion}</td>
+                  <td>{p.correo}</td>
+                  <td>{p.telefono}</td>
+                  <td>{p.institucion}</td>
+                  <td>{p.especialidad}</td>
+                  <td className="text-center">
+                    {/* Botón editar */}
+                    <button
+                      className="btn btn-sm btn-outline-primary me-2"
+                      title="Editar"
+                      onClick={() => handleEditar(p._id)}
+                    >
+                      <i className="bi bi-pencil-square"></i>
+                    </button>
+                    {/* Botón eliminar */}
+                    <button
+                      className="btn btn-sm btn-outline-danger"
+                      title="Eliminar"
+                      onClick={() => handleEliminar(p._id)}
+                    >
+                      <i className="bi bi-trash"></i>
+                    </button>
                   </td>
                 </tr>
               ))}

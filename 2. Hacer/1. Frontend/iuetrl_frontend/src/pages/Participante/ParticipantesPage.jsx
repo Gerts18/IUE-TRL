@@ -1,3 +1,4 @@
+
 // src/pages/Participante/ParticipantesPage.jsx
 
 import { useNavigate } from "react-router-dom";
@@ -39,6 +40,7 @@ const ParticipantesPage = () => {
         {/* Lista de participantes */}
         <div className="bg-white rounded-3 shadow-sm p-3">
           <ListaParticipantes />
+
         </div>
       </div>
     </div>
