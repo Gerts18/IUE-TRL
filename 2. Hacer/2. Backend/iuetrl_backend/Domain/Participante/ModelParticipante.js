@@ -5,7 +5,7 @@ class ModelParticipante {
 		_id,
 		nombres,
 		apellidos,
-		identificacion,
+		identificacion,				
 		usuario,
 		clave,
 		correo,
@@ -19,12 +19,12 @@ class ModelParticipante {
 		this._id = _id;
 		this.nombres = nombres;
 		this.apellidos = apellidos;
-		this.identificacion = identificacion;
+		this.identificacion = identificacion;				
 		this.usuario = usuario;
 		this.clave = clave;
 		this.correo = correo;
 		this.telefono = telefono;
-		this.tipousuario = tipousuario ;
+		this.tipousuario = tipousuario;
 		this.institucion = institucion;
 		this.especialidad = especialidad;
 		this.empresa = empresa;

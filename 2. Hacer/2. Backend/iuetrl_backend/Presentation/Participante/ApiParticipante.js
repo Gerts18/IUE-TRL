@@ -1,58 +1,13 @@
 const express = require("express");
-const {
-  ModelParticipante,
-} = require("../../Domain/Participante/ModelParticipante");
-const infra = require("../../Infrastructure/Participante/InfrastructureParticipante");
+const { ObjectId } = require("mongodb");
+const { InfrastructureParticipante } = require("../../Infrastructure/Participante/InfrastructureParticipante");
+const infra = new InfrastructureParticipante();
 
 const router = express.Router();
+function esObjectIdValido(id) {
+  return ObjectId.isValid(id);
+}
 
-/**
- * @swagger
- * /getParticipante:
- *   get:
- *     tags:
- *       - Participante
- *     summary: Get a sample participant (static example)
- *     responses:
- *       200:
- *         description: Example ModelParticipante
- */
-router.get("/getParticipante", async (req, res) => {
-  const _id = "1";
-  const nombres = "Laura";
-  const apellidos = "Gómez";
-  const identificacion = "123456789";
-  const usuario = "laura.gomez";
-  const clave = "claveSegura123";
-  const correo = "laura.gomez@email.com";
-  const telefono = "3214567890";
-  const tipousuario = "Investigador";
-  const institucion = "Universidad Nacional";
-  const especialidad = "Biotecnología";
-  const empresa = null;
-  const activo = true;
-
-  try {
-    const modelParticipante = new ModelParticipante(
-      _id,
-      nombres,
-      apellidos,
-      identificacion,
-      usuario,
-      clave,
-      correo,
-      telefono,
-      tipousuario,
-      institucion,
-      especialidad,
-      empresa,
-      activo
-    );
-    res.status(200).json(modelParticipante);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
 /**
  * @swagger
@@ -64,10 +19,17 @@ router.get("/getParticipante", async (req, res) => {
  *     responses:
  *       200:
  *         description: A list of participants
+ *       500:
+ *         description: Server error
  */
 router.get("/getParticipantes", async (req, res) => {
-  const data = await infra.consultarParticipante();
-  res.json(data);
+  try {
+    const data = await infra.consultarParticipante();
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /getParticipantes:", error.message);
+    res.status(500).json({ error: "Error del servidor al obtener participantes" });
+  }
 });
 
 /**
@@ -87,10 +49,23 @@ router.get("/getParticipantes", async (req, res) => {
  *     responses:
  *       200:
  *         description: A single participant
+ *       400:
+ *         description: Invalid ID supplied
+ *       500:
+ *         description: Server error
  */
 router.get("/getParticipante/:id", async (req, res) => {
-  const data = await infra.consultarParticipanteId(req.params.id);
-  res.json(data);
+  const { id } = req.params;
+  if (!esObjectIdValido(id)) {
+    return res.status(400).json({ error: "ID inválido" });
+  }
+  try {
+    const data = await infra.consultarParticipanteId(id);
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /getParticipante/:id:", error.message);
+    res.status(500).json({ error: "Error al obtener participante por ID" });
+  }
 });
 
 /**
@@ -110,10 +85,18 @@ router.get("/getParticipante/:id", async (req, res) => {
  *     responses:
  *       200:
  *         description: A single participant
+ *       500:
+ *         description: Server error
  */
 router.get("/getParticipante/nombre/:nombre", async (req, res) => {
-  const data = await infra.consultarParticipanteNombre(req.params.nombre);
-  res.json(data);
+  const texto = req.params.nombre.toLowerCase();
+  try {
+    const data = await infra.consultarParticipanteNombre(texto);
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /getParticipante/nombre/:nombre:", error.message);
+    res.status(500).json({ error: "Error al obtener participante por nombre" });
+  }
 });
 
 /**
@@ -131,42 +114,18 @@ router.get("/getParticipante/nombre/:nombre", async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               nombres:
- *                 type: string
- *                 example: Juan
- *               apellidos:
- *                 type: string
- *                 example: Pérez
- *               identificacion:
- *                 type: string
- *                 example: 123456789
- *               usuario:
- *                 type: string
- *                 example: juan.perez
- *               clave:
- *                 type: string
- *                 example: securePassword123
- *               correo:
- *                 type: string
- *                 example: juan@gmail.com
- *               telefono:
- *                 type: string
- *                 example: 5551234567
- *               tipousuario:
- *                 type: string
- *                 example: Consultant
- *               institucion:
- *                 type: string
- *                 example: National University
- *               especialidad:
- *                 type: string
- *                 example: Biotechnology
- *               empresa:
- *                 type: string
- *                 example: OpenAI
- *               activo:
- *                 type: boolean
- *                 example: true
+ *               nombres:        { type: string, example: Juan }
+ *               apellidos:      { type: string, example: Pérez }
+ *               identificacion: { type: string, example: "123456789" }
+ *               usuario:        { type: string, example: juan.perez }
+ *               clave:          { type: string, example: securePassword123 }
+ *               correo:         { type: string, example: juan@gmail.com }
+ *               telefono:       { type: string, example: 5551234567 }
+ *               tipousuario:    { type: string, example: Consultant }
+ *               institucion:    { type: string, example: National University }
+ *               especialidad:   { type: string, example: Biotechnology }
+ *               empresa:        { type: string, example: OpenAI }
+ *               activo:         { type: boolean, example: true }
  *     responses:
  *       200:
  *         description: Participant successfully inserted
@@ -174,8 +133,13 @@ router.get("/getParticipante/nombre/:nombre", async (req, res) => {
  *         description: Server error while inserting the participant
  */
 router.post("/newParticipante", async (req, res) => {
-  const data = await infra.insertarParticipante(req.body);
-  res.json(data);
+  try {
+    const data = await infra.insertarParticipante(req.body);
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /newParticipante:", error.message);
+    res.status(500).json({ error: "Error al insertar participante" });
+  }
 });
 
 /**
@@ -185,12 +149,11 @@ router.post("/newParticipante", async (req, res) => {
  *     tags:
  *       - Participante
  *     summary: Update a participant by ID
- *     description: Updates an existing participant using their ID
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
- *         description: The MongoDB ObjectId of the participant
+ *         description: MongoDB ObjectId of the participant
  *         schema:
  *           type: string
  *     requestBody:
@@ -200,51 +163,38 @@ router.post("/newParticipante", async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               nombres:
- *                 type: string
- *                 example: Juan
- *               apellidos:
- *                 type: string
- *                 example: Pérez
- *               identificacion:
- *                 type: string
- *                 example: 123456789
- *               usuario:
- *                 type: string
- *                 example: juan.perez
- *               clave:
- *                 type: string
- *                 example: securePassword123
- *               correo:
- *                 type: string
- *                 example: juan@example.com
- *               telefono:
- *                 type: string
- *                 example: 1234567890
- *               tipousuario:
- *                 type: string
- *                 example: Consultant
- *               institucion:
- *                 type: string
- *                 example: Technological Institute
- *               especialidad:
- *                 type: string
- *                 example: Computer Systems
- *               empresa:
- *                 type: string
- *                 example: OpenAI
- *               activo:
- *                 type: boolean
- *                 example: true
+ *               nombres:        { type: string, example: Juan }
+ *               apellidos:      { type: string, example: Pérez }
+ *               identificacion: { type: string, example: "123456789" }
+ *               usuario:        { type: string, example: juan.perez }
+ *               clave:          { type: string, example: securePassword123 }
+ *               correo:         { type: string, example: juan@example.com }
+ *               telefono:       { type: string, example: 1234567890 }
+ *               tipousuario:    { type: string, example: Consultant }
+ *               institucion:    { type: string, example: Technological Institute }
+ *               especialidad:   { type: string, example: Computer Systems }
+ *               empresa:        { type: string, example: OpenAI }
+ *               activo:         { type: boolean, example: true }
  *     responses:
  *       200:
  *         description: Participant successfully updated
+ *       400:
+ *         description: Invalid ID supplied
  *       500:
  *         description: Server error while updating the participant
  */
 router.put("/updateParticipante/:id", async (req, res) => {
-  const data = await infra.actualizarParticipante(req.params.id, req.body);
-  res.json(data);
+  const { id } = req.params;
+  if (!esObjectIdValido(id)) {
+    return res.status(400).json({ error: "ID inválido" });
+  }
+  try {
+    const data = await infra.actualizarParticipante(id, req.body);
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /updateParticipante/:id:", error.message);
+    res.status(500).json({ error: "Error al actualizar participante" });
+  }
 });
 
 /**
@@ -259,20 +209,31 @@ router.put("/updateParticipante/:id", async (req, res) => {
  *       - in: path
  *         name: id
  *         required: true
- *         description: The MongoDB ObjectId of the participant
+ *         description: MongoDB ObjectId of the participant
  *         schema:
  *           type: string
  *     responses:
  *       200:
  *         description: Participant logically deleted
+ *       400:
+ *         description: Invalid ID supplied
  *       404:
  *         description: Participant not found
  *       500:
  *         description: Server error
  */
 router.put("/deleteParticipante/:id", async (req, res) => {
-  const data = await infra.eliminarParticipante(req.params.id);
-  res.json(data);
+  const { id } = req.params;
+  if (!esObjectIdValido(id)) {
+    return res.status(400).json({ error: "ID inválido" });
+  }
+  try {
+    const data = await infra.eliminarParticipante(id);
+    res.json(data);
+  } catch (error) {
+    console.error("Error en /deleteParticipante/:id:", error.message);
+    res.status(500).json({ error: "Error al eliminar participante" });
+  }
 });
 
 module.exports = router;

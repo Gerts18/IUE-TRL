@@ -1,9 +1,11 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelGeografia } = require('../../Domain/Geografia/ModelGeografia');
+const { conectarMongo } = require("../Database/MongoBroker");
 
-// Configuración de conexión usando variables de ambiente
+
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB_NAME;
+
 const collectionName = "Geografia";
 
 class InfrastructureGeografia {
@@ -11,9 +13,8 @@ class InfrastructureGeografia {
 
     // Listar todas las geografías
     async consultarGeografias() {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+         const db = await conectarMongo();
+         const col = db.collection(collectionName);
         let resultados = [];
         try {
             const documentos = await col.find({"activo": true}).toArray();
@@ -27,16 +28,13 @@ class InfrastructureGeografia {
             ));
         } catch (err) {
             console.error("Error consultando geografías:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultados;
     }
 
     // Obtener una geografía por ID
     async consultarGeografiaId(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
         let resultado = null;
         try {
@@ -53,16 +51,13 @@ class InfrastructureGeografia {
             }
         } catch (err) {
             console.error("Error consultando geografía por ID:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 
     // Buscar geografías por país
     async consultarGeografiaPorPais(pais) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
         let resultados = [];
         try {
@@ -77,17 +72,14 @@ class InfrastructureGeografia {
             ));
         } catch (err) {
             console.error("Error consultando geografías por país:", err.message);
-        } finally {
-            await client.close();
         }
         return resultados;
     }
 
     // Insertar una nueva geografía
     async ingresarGeografia(cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+         const db = await conectarMongo();
+         const col = db.collection(collectionName);
         let result = null;
         try {
             result = await col.insertOne({
@@ -100,17 +92,14 @@ class InfrastructureGeografia {
             console.log('Geografía insertada con ID:', result.insertedId);
         } catch (err) {
             console.error("Error ingresando geografía:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return result;
     }
 
     // Modificar una geografía existente
     async modificarGeografia(id, cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+         const db = await conectarMongo();
+         const col = db.collection(collectionName);
 
         const camposActualizables = ['pais', 'estado', 'ciudad', 'region', 'activo'];
         const datosActualizar = {};
@@ -131,17 +120,14 @@ class InfrastructureGeografia {
             console.log('Geografía actualizada:', resultado.value);
         } catch (err) {
             console.error("Error modificando geografía:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 
     // Eliminar una geografía (borrado lógico)
     async eliminarGeografia(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+        const db = await conectarMongo();
+       const col = db.collection(collectionName);
         let resultado = null;
         try {
             resultado = await col.findOneAndUpdate(
@@ -152,9 +138,7 @@ class InfrastructureGeografia {
             console.log('Geografía desactivada:', resultado.value);
         } catch (err) {
             console.error("Error desactivando geografía:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 }
