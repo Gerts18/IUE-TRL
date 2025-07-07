@@ -27,7 +27,17 @@ var app = express();
 
 app.use(express.json());
 app.use(cookieParser()); 
-app.use(cors());
+
+app.use(cors({
+  origin: [
+    'https://localhost:5173',
+    'https://127.0.0.1:5173',
+    'https://localhost:3000' // por si cambias el puerto
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie', 'X-Requested-With']
+}));
 
 app.use(bodyParser.json());
 

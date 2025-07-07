@@ -2,7 +2,7 @@
 import axios from 'axios';
 import CryptoJS from 'crypto-js';
 
-const API_BASE_URL = 'http://localhost:8067';
+const API_BASE_URL = 'https://localhost:8067';
 
 import SecurityModel from '../../models/Security/securityModel'
 

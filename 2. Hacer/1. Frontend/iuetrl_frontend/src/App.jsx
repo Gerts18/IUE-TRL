@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-import Register from './components/security/Register';
-import Login from './components/security/Login';
+import Register from './components/Security/Register';
+import Login from './components/Security/Login';
 import Home from './components/Home';
 
 import ParticipantesPage from "./pages/Participante/ParticipantesPage";
