@@ -2,7 +2,10 @@ const { MongoClient, ObjectId } = require('mongodb');
 const { ModelGeografia } = require('../../Domain/Geografia/ModelGeografia');
 const { conectarMongo } = require("../Database/MongoBroker");
 
-// Configuración de conexión
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
+
 const collectionName = "Geografia";
 
 class InfrastructureGeografia {

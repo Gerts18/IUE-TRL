@@ -2,6 +2,10 @@ const { MongoClient, ObjectId } = require('mongodb');
 const { ModelNivelTLR } = require('../../Domain/Nivel/ModelNivelTLR');
 const { conectarMongo } = require("../Database/MongoBroker");
 
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
+
 const collectionName = "TRL";
 
 class InfrastructureNivelTLR {

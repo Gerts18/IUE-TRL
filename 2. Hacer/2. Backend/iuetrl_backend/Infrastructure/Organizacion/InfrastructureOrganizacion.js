@@ -2,6 +2,10 @@ const { MongoClient, ObjectId } = require('mongodb');
 const { ModelOrganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
 const { conectarMongo } = require("../Database/MongoBroker");
 
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
+
 const collectionName = "Organizacion";
 
 class InfrastructureOrganizacion {

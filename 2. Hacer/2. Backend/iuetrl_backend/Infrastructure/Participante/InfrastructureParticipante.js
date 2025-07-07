@@ -1,6 +1,12 @@
 const { MongoClient, ObjectId } = require("mongodb");
+
+//conexcion con db
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
+
 const { ModelParticipante } = require("../../Domain/Participante/ModelParticipante");
 const { conectarMongo } = require("../Database/MongoBroker");
+
 const collectionName = "Participante";
 
 
