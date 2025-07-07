@@ -1,6 +1,11 @@
-import React from "react";
 
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+import Register from './components/security/Register';
+import Login from './components/security/Login';
+import Home from './components/Home';
+
 import ParticipantesPage from "./pages/Participante/ParticipantesPage";
 import EditarParticipante from "./pages/Participante/EditarParticipante";
 import NuevoParticipante from "./pages/Participante/NuevoParticipante";
@@ -20,11 +25,35 @@ import InvestigacionRegistrar from "./pages/Investigacion/investigacionRegistrar
 import InvestigacionBuscar from "./pages/Investigacion/investigacionBuscar";
 import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
 import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
+import BuscarNombre from "./pages/Participante/BuscarNombre";
+import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+
+/*  
+	useEffect(() => {
+    const checkAuthStatus = async () => {
+      const user = await checkAuthentication();
+      setIsAuthenticated(user ? true : false);
+    };
+    checkAuthStatus();
+  }, []);
+
+  if (isAuthenticated === null) {
+    return <div>Cargando...</div>;
+  }	
+*/
+
   return (
     <div className="App">
       <Router>
         <Routes>
+    
+        <Route path="/" element={isAuthenticated ? <Home /> : <Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/home" element={<Home />} />
+		
           <Route path="/organizaciones" element={<OrganizacionPage />} />
           <Route path="/registrar-organizacion" element={<OrganizacionRegistrar />} />
           <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
@@ -43,7 +72,11 @@ function App() {
           <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
           <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
-          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} />
+
+          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
+          <Route path="/participantes/buscar" element={<BuscarNombre />} />
+          <Route path="/eliminar-participante/:id" element={<EliminarParticipantePage />} />
+
         </Routes>
       </Router>
     </div>

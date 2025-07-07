@@ -1,17 +1,15 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelNivelTLR } = require('../../Domain/Nivel/ModelNivelTLR');
+const { conectarMongo } = require("../Database/MongoBroker");
 
-const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = "dbaIUETRL";
 const collectionName = "TRL";
 
 class InfrastructureNivelTLR {
     constructor() {}
 
     async consultarNiveles() {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
         let resultados = [];
         try {
             const documentos = await col.find({ "activo": true }).toArray();
@@ -25,16 +23,13 @@ class InfrastructureNivelTLR {
             ));
         } catch (err) {
             console.error("Error consultando niveles:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultados;
     }
 
     async consultarTodosLosNiveles() {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
         let resultados = [];
         try {
             const documentos = await col.find({}).toArray();
@@ -48,15 +43,12 @@ class InfrastructureNivelTLR {
             ));
         } catch (err) {
             console.error("Error consultando todos los niveles:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultados;
     }
 
     async consultarNivelPorId(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
         let resultado = null;
         try {
@@ -73,16 +65,13 @@ class InfrastructureNivelTLR {
             }
         } catch (err) {
             console.error("Error consultando nivel por id:", err.message);
-        } finally {
-            await client.close();
         }
         return resultado;
     }
 
     async ingresarNivelTLR(cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
         let resultado = null;
         try {
             resultado = await col.insertOne({
@@ -94,15 +83,12 @@ class InfrastructureNivelTLR {
             });
         } catch (err) {
             console.error("Error insertando nivel:", err.message);
-        } finally {
-            await client.close();
         }
         return resultado;
     }
 
     async modificarNivelTLR(id, cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
 
         const camposActualizables = [
@@ -124,16 +110,13 @@ class InfrastructureNivelTLR {
             );
         } catch (err) {
             console.error("Error modificando nivel:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 
     async eliminarNivelTLR(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
 
         let resultado = null;
         try {
@@ -144,16 +127,13 @@ class InfrastructureNivelTLR {
             );
         } catch (err) {
             console.error("Error eliminando nivel:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 
     async activarNivelTLR(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
 
         let resultado = null;
         try {
@@ -164,8 +144,6 @@ class InfrastructureNivelTLR {
             );
         } catch (err) {
             console.error("Error activando nivel:", err.message);
-        } finally {
-            await client.close();
         }
         return resultado;
     }

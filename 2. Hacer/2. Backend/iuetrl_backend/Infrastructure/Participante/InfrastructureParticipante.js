@@ -1,34 +1,30 @@
 const { MongoClient, ObjectId } = require("mongodb");
 const { ModelParticipante } = require("../../Domain/Participante/ModelParticipante");
-
-const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = "dbaIUETRL";
+const { conectarMongo } = require("../Database/MongoBroker");
 const collectionName = "Participante";
+
 
 class InfrastructureParticipante {
   constructor() {}
 
   async consultarParticipante() {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
+    
+    const db = await conectarMongo();
     const col = db.collection(collectionName);
     let results = [];
 
     try {
       results = await col.find({ activo: true }).toArray();
-      console.log("Participante encontrados:", results.length);
+      console.log("Participantes encontrados:", results.length);
     } catch (error) {
       console.error(error);
-    } finally {
-      await client.close();
-    }
+    } 
 
     return results;
   }
 
   async consultarParticipanteId(id) {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
+      const db = await conectarMongo();
     const col = db.collection(collectionName);
     let results = [];
 
@@ -37,16 +33,14 @@ class InfrastructureParticipante {
       console.log("Documentos encontrados:", results.length);
     } catch (error) {
       console.error(error);
-    } finally {
-      await client.close();
-    }
+    } 
+
 
     return results;
   }
 async consultarParticipanteNombre(nombre) {
-  const client = new MongoClient(uri);
-  const db = client.db(dbName);
-  const col = db.collection(collectionName);
+    const db = await conectarMongo();
+    const col = db.collection(collectionName);
   let results = [];
 
   const texto = nombre.toLowerCase(); // convierte el nombre buscado a minúsculas
@@ -75,16 +69,12 @@ async consultarParticipanteNombre(nombre) {
     console.log("Documentos encontrados:", results.length);
   } catch (error) {
     console.error("Error en consultarParticipanteNombre:", error.message);
-  } finally {
-    await client.close();
-  }
-
+  }  
   return results;
 }
 
   async insertarParticipante(newParticipante) {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
+     const db = await conectarMongo();
     const col = db.collection(collectionName);
     let results = [];
 
@@ -105,16 +95,12 @@ async consultarParticipanteNombre(nombre) {
       });
     } catch (error) {
       console.error("Error al insertar participante:", error.message);
-    } finally {
-      await client.close();
-    }
-
+    } 
     return results;
   }
 
   async actualizarParticipante(id, actualizarParticipante) {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
+     const db = await conectarMongo();
     const col = db.collection(collectionName);
     let results = [];
 
@@ -140,16 +126,12 @@ async consultarParticipanteNombre(nombre) {
       );
     } catch (error) {
       console.error(error);
-    } finally {
-      await client.close();
-    }
-
+    } 
     return results;
   }
 
   async eliminarParticipante(id) {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
+      const db = await conectarMongo();
     const col = db.collection(collectionName);
     let results = [];
 
@@ -164,10 +146,7 @@ async consultarParticipanteNombre(nombre) {
       );
     } catch (error) {
       console.error(error);
-    } finally {
-      await client.close();
-    }
-
+    } 
     return results;
   }
 }
