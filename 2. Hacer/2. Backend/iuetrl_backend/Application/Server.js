@@ -5,10 +5,10 @@ const bodyParser = require("body-parser");
 const swaggerUi = require("swagger-ui-express");
 const cors = require("cors");
 
-/*const fs = require('fs');
+const fs = require('fs');
 const https = require('https');
-const { createProxyMiddleware } = require('http-proxy-middleware');
-*/
+/* const { createProxyMiddleware } = require('http-proxy-middleware'); */
+
 
 
 const ApiParticipante = require("../Presentation/Participante/ApiParticipante");
@@ -35,21 +35,20 @@ app.use(
 app.use(ApiGeografia, ApiOrganizacion, ApiNivelTLR, ApiParticipante,ApiInvestigacion); 
 
 
-
+const credentials = {
+  key: fs.readFileSync('../Presentation/Certs/localhost-key.pem'),
+  cert: fs.readFileSync('../Presentation/Certs/localhost.pem'),
+};
 
 const PORT = process.env.PORT || 8067;
 
-app.listen(PORT, () => {
+// Crear servidor HTTPS
+https.createServer(credentials, app).listen(PORT, () => {
   console.log(``);
-  console.log(
-    `----------------------------------------------------------------------------------------------------------------------`
-  );
+  console.log(`----------------------------------------------------------------------------------------------------------------------`);
   console.log(``);
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Swagger docs available at http://localhost:${PORT}/api-doc`);
+  console.log(`Servidor corriendo en https://localhost:${PORT}`);
+  console.log(`Swagger docs: https://localhost:${PORT}/api-doc`);
   console.log(``);
-  console.log(
-    `----------------------------------------------------------------------------------------------------------------------`
-  );
-  console.log(``);
+  console.log(`----------------------------------------------------------------------------------------------------------------------`);
 });
