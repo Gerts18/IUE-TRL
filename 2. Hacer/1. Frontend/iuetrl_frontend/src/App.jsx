@@ -1,35 +1,86 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+import Register from './components/security/Register';
+import Login from './components/security/Login';
+import Home from './components/Home';
+
+import ParticipantesPage from "./pages/Participante/ParticipantesPage";
+import EditarParticipante from "./pages/Participante/EditarParticipante";
+import NuevoParticipante from "./pages/Participante/NuevoParticipante";
+
+import OrganizacionPage from "./pages/Organizacion/OrganizacionPage";
+import OrganizacionEditar from './pages/Organizacion/OrganizacionEditar';
+import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
+import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
+import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
+
+import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
+
+import GeografiaPage from "./pages/Geografia/GeografiaPage";
+import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
+import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
+import GeografiaBuscar from "./pages/Geografia/GeografiaBuscar";
+import GeografiaRegistrar from "./pages/Geografia/GeografiaRegistrar";
+
+import InvestigacionPage from "./pages/Investigacion/investigacionPage";
+import InvestigacionRegistrar from "./pages/Investigacion/investigacionRegistrar";
+import InvestigacionBuscar from "./pages/Investigacion/investigacionBuscar";
+import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
+import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+
+/*  
+	useEffect(() => {
+    const checkAuthStatus = async () => {
+      const user = await checkAuthentication();
+      setIsAuthenticated(user ? true : false);
+    };
+    checkAuthStatus();
+  }, []);
+
+  if (isAuthenticated === null) {
+    return <div>Cargando...</div>;
+  }	
+*/
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <Router>
+        <Routes>
+		
+        <Route path="/" element={isAuthenticated ? <Home /> : <Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/home" element={<Home />} />
+		
+          <Route path="/organizaciones" element={<OrganizacionPage />} />
+          <Route path="/registrar-organizacion" element={<OrganizacionRegistrar />} />
+          <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
+          <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
+          <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+          <Route path="/niveles" element={<NivelesTLRPage />} />
+          <Route path="/geografias" element={<GeografiaPage />} />
+          <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />
+          <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
+          <Route path="/geografia/busqueda-geografia" element={<GeografiaBuscar />} />
+          <Route path="/geografia/registrar-geografia" element={<GeografiaRegistrar />} />
+          <Route path="/participantes" element={<ParticipantesPage />} />
+          <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
+          <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
+          <Route path="/investigacion" element={<InvestigacionPage />} />
+          <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
+          <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
+          <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
+          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} />
+        </Routes>
+      </Router>
+    </div>
+
+  );
 }
 
-export default App
+export default App;
