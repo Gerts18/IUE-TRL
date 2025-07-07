@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { getParticipanteId } from "../../services/Participante/participanteService.js";
+
 
 const BuscarId = () => {
   const [id, setId] = useState('');
@@ -12,8 +13,8 @@ const BuscarId = () => {
     setParticipante(null);
 
     try {
-      const res = await axios.get(`http://localhost:8067/getParticipante/${id}`);
-      setParticipante(res.data[0]); 
+            const data = await getParticipanteId(id);
+      setParticipante(data[0]); 
     } catch (err) {
       console.error("Error al obtener participante:", err);
     } finally {

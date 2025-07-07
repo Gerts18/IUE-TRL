@@ -1,16 +1,14 @@
 const { MongoClient, ObjectId } = require('mongodb');
 const { ModelOrganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
+const { conectarMongo } = require("../Database/MongoBroker");
 
-const uri = "mongodb+srv://dbaUsername:dbaPassword@cluster0.egdsted.mongodb.net/dbaIUETRL?retryWrites=true&w=majority&appName=Cluster0";
-const dbName = "dbaIUETRL";
 const collectionName = "Organizacion";
 
 class InfrastructureOrganizacion {
     constructor () {}
 
     async consultarOrganizaciones() {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
         let resultados = [];
 
@@ -34,33 +32,27 @@ class InfrastructureOrganizacion {
             ));
         } catch (err) {
             console.error("Error consultando organizaciones:", err.message);
-        } finally {
-            await client.close();
         }
 
         return resultados;
     }
 
     async consultarOrganizacionId(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
-        const col = db.collection(collectionName);
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
         let result = null;
         try {
             result = await col.findOne({ "_id": new ObjectId(id), "activo": true });
             console.log('Documento encontrado:', result);
         } catch (err) {
             console.error(err.message);
-        } finally {
-            await client.close();
         }
         return result;
     }
 
    async consultarOrganizacionNombreEmpresa(nombreempresa) {
-    const client = new MongoClient(uri);
-    const db = client.db(dbName);
-    const col = db.collection(collectionName);
+     const db = await conectarMongo();
+     const col = db.collection(collectionName);
     let results = [];
 
     const texto = nombreempresa.toLowerCase(); 
@@ -78,8 +70,6 @@ class InfrastructureOrganizacion {
         console.log('Documentos encontrados:', results.length);
     } catch (err) {
         console.error("Error en consultarOrganizacionNombreEmpresa:", err.message);
-    } finally {
-        await client.close();
     }
 
     return results;
@@ -87,8 +77,7 @@ class InfrastructureOrganizacion {
 
 
     async ingresarOrganizacion(cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+        const db = await conectarMongo();
         const col = db.collection(collectionName);
         let results = [];
         try {
@@ -108,15 +97,12 @@ class InfrastructureOrganizacion {
             console.log('Documento insertado con ID:', results.insertedId);
         } catch (err) {
             console.error(err.message);
-        } finally {
-            await client.close();
         }
         return results;
     }
 
     async modificarOrganizacion(id, cuerpo) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+       const db = await conectarMongo();
         const col = db.collection(collectionName);
 
         const camposActualizables = [
@@ -141,16 +127,12 @@ class InfrastructureOrganizacion {
             console.log("Resultado de actualización:", resultado);  
         } catch (err) {
             console.error("Error al modificar la organizacion: ", err.message);
-        } finally {
-            await client.close();
-        }
-
+        } 
         return resultado;
     }
 
     async eliminarOrganizacion(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+       const db = await conectarMongo();
         const col = db.collection(collectionName);
 
         let resultado = null;
@@ -164,18 +146,13 @@ class InfrastructureOrganizacion {
             console.log("Organización desactivada (borrado lógico):", resultado);
         } catch (err) {
             console.error("Error al desactivar la organización:", err.message);
-        } finally {
-            await client.close();
         }
-
         return resultado;
     }
 
     async activarNivelOrganizacion(id) {
-        const client = new MongoClient(uri);
-        const db = client.db(dbName);
+       const db = await conectarMongo();
         const col = db.collection(collectionName);
-
         let resultado = null;
         try {
             resultado = await col.findOneAndUpdate(
@@ -185,9 +162,7 @@ class InfrastructureOrganizacion {
             );
         } catch (err) {
             console.error("Error activando nivel:", err.message);
-        } finally {
-            await client.close();
-        }
+        } 
         return resultado;
     }
 

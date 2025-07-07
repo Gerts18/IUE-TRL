@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import { getParticipanteId } from "../../services/Participante/participanteService.js";
 import VistaParticipantes from "../../components/Participante/VistaParticipantes";
 
 const EditarParticipante = () => {
@@ -11,12 +11,10 @@ const EditarParticipante = () => {
   useEffect(() => {
     const cargarParticipante = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:8067/getParticipante/${id}`
-        );
-        console.log("📦 Participante que viene de la API:", res.data);
-        // Si es un array, toma el primer elemento; si es objeto, úsalo directo
-        const participante = Array.isArray(res.data) ? res.data[0] : res.data;
+        const data = await getParticipanteId(id);
+        console.log("📦 Participante que viene de la API:", data);
+       
+        const participante = Array.isArray(data) ? data[0] : data;
         setDatos(participante);
       } catch (error) {
         console.error("❌ Error al cargar participante:", error);

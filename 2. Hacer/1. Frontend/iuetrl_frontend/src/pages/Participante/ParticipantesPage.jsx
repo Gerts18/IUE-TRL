@@ -1,47 +1,44 @@
-import React, { useState } from "react";
-import BuscarNombre from "./BuscarNombre";
-import NuevoParticipante from "./NuevoParticipante";
-import ListaParticipantes from "./ListaParticipantes";
+// src/pages/Participante/ParticipantesPage.jsx
+
+import { useNavigate } from "react-router-dom";
+import ListaParticipantes from "../../pages/Participante/ListaParticipantes";
 
 const ParticipantesPage = () => {
-  const [vista, setVista] = useState("mostrar");
+  const navigate = useNavigate();
+
+  const irARegistrar = () => {
+    navigate("/participantes/nuevo");
+  };
+
+  const irABusqueda = () => {
+    navigate("/participantes/buscar");
+  };
 
   return (
-   
-    <div className="container mt-4">
-      <div className="text-center">
-        {/* TÍTULO */}
-        <h1 className="fw-bold mb-4">Gestión de Participantes</h1>
+    <div className="min-vh-100 d-flex flex-column align-items-center py-4 bg-light">
+      <div className="w-100" style={{ maxWidth: "1200px" }}>
+        {/* Título */}
+        <h2 className="text-center mb-3 fw-bold">Gestión de Participantes</h2>
 
-        {/* BOTONES */}
-        <div className="d-flex justify-content-center flex-wrap gap-2 mb-4">
+        {/* Botones de acciones */}
+        <div className="d-flex flex-wrap justify-content-center gap-3 mb-4">
           <button
-            className={`btn ${vista === "mostrar" ? "btn-primary" : "btn-outline-primary"}`}
-            onClick={() => setVista("mostrar")}
+            onClick={irARegistrar}
+            className="btn btn-success px-4 py-2 fw-medium"
           >
-            Participantes
+            Agregar nuevo participante
           </button>
           <button
-            className={`btn ${vista === "buscar" ? "btn-primary" : "btn-outline-primary"}`}
-            onClick={() => setVista("buscar")}
+            onClick={irABusqueda}
+            className="btn btn-outline-primary px-4 py-2 fw-medium"
           >
-            Buscar Participante
-          </button>
-          <button
-            className={`btn ${vista === "nuevo" ? "btn-success" : "btn-outline-success"}`}
-            onClick={() => setVista("nuevo")}
-          >
-            Agregar Participante
+            Buscar participante por nombre
           </button>
         </div>
 
-        <hr className="w-50 mx-auto" />
-
-        {/* VISTAS DINÁMICAS */}
-        <div className="mt-4">
-          {vista === "mostrar" && <ListaParticipantes />}
-          {vista === "buscar" && <BuscarNombre />}
-          {vista === "nuevo" && <NuevoParticipante />}
+        {/* Lista de participantes */}
+        <div className="bg-white rounded-3 shadow-sm p-3">
+          <ListaParticipantes />
         </div>
       </div>
     </div>

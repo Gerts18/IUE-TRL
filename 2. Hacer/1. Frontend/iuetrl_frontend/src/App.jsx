@@ -20,6 +20,8 @@ import InvestigacionRegistrar from "./pages/Investigacion/investigacionRegistrar
 import InvestigacionBuscar from "./pages/Investigacion/investigacionBuscar";
 import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
 import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
+import BuscarNombre from "./pages/Participante/BuscarNombre";
+import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
 function App() {
   return (
     <div className="App">
@@ -43,7 +45,9 @@ function App() {
           <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
           <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
-          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} />
+          <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
+          <Route path="/participantes/buscar" element={<BuscarNombre />} />
+          <Route path="/eliminar-participante/:id" element={<EliminarParticipantePage />} />
         </Routes>
       </Router>
     </div>

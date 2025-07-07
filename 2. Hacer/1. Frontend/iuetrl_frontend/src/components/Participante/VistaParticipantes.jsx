@@ -1,6 +1,8 @@
+// src/components/Participante/VistaParticipante.jsx
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { newParticipante, updateParticipante } from "../../services/Participante/participanteService.js";
 import { useNavigate } from "react-router-dom";
+import { FaUserTie, FaSave, FaArrowLeft } from "react-icons/fa";
 
 const VistaParticipante = ({
   modo = "crear",
@@ -12,6 +14,7 @@ const VistaParticipante = ({
 }) => {
   const navigate = useNavigate();
 
+  /* ---------- estado ---------- */
   const [formData, setFormData] = useState({
     nombres: "",
     apellidos: "",
@@ -30,10 +33,9 @@ const VistaParticipante = ({
   const [tipoMensaje, setTipoMensaje] = useState("success");
   const [mostrarClave, setMostrarClave] = useState(false);
 
-  const toggleMostrarClave = () => {
-  setMostrarClave(!mostrarClave);
-};
+  const toggleMostrarClave = () => setMostrarClave(!mostrarClave);
 
+  /* ---------- cargar datos iniciales (modo editar) ---------- */
   useEffect(() => {
     if (modo === "editar" && datosIniciales) {
       setFormData({
@@ -52,6 +54,7 @@ const VistaParticipante = ({
     }
   }, [modo, datosIniciales]);
 
+  /* ---------- helpers ---------- */
   const mostrarMensajeYRedirigir = (texto, tipo = "success") => {
     setMensaje(texto);
     setTipoMensaje(tipo);
@@ -63,42 +66,26 @@ const VistaParticipante = ({
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  /* ---------- enviar ---------- */
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       if (modo === "crear") {
-        const res = await axios.post("http://localhost:8067/newParticipante", formData);
-        onSubmitExitoso?.(res.data);
+        const data = await newParticipante(formData);
+        onSubmitExitoso?.(data);
         mostrarMensajeYRedirigir("Participante creado exitosamente");
         setFormData({
-          nombres: "",
-          apellidos: "",
-          identificacion: "",
-          usuario: "",
-          clave: "",
-          correo: "",
-          telefono: "",
-          tipousuario: "",
-          institucion: "",
-          especialidad: "",
-          empresa: "",
+          nombres: "", apellidos: "", identificacion: "", usuario: "", clave: "",
+          correo: "", telefono: "", tipousuario: "", institucion: "", especialidad: "", empresa: "",
         });
       } else {
         const datosAEnviar = { ...formData };
         if (!datosAEnviar.clave) delete datosAEnviar.clave;
-
-        const res = await axios.put(
-          `http://localhost:8067/updateParticipante/${datosIniciales._id}`,
-          datosAEnviar
-        );
-        onSubmitExitoso?.(res.data);
+        const data = await updateParticipante(datosIniciales._id, datosAEnviar);
+        onSubmitExitoso?.(data);
         mostrarMensajeYRedirigir("Participante actualizado correctamente");
       }
     } catch (error) {
@@ -108,32 +95,62 @@ const VistaParticipante = ({
     }
   };
 
+  /* ---------- campos del formulario ---------- */
+  const campos = [
+    ["nombres", "Nombres", true],
+    ["apellidos", "Apellidos", true],
+    ["identificacion", "Identificación", true],
+    ["correo", "Correo electrónico", true],
+    ["telefono", "Teléfono", false],
+    ["tipousuario", "Tipo de usuario", false],
+    ["institucion", "Institución", false],
+    ["especialidad", "Especialidad", false],
+    ["empresa", "Empresa", false],
+  ];
+
+  /* ---------- UI ---------- */
   return (
-    <div className="container mt-4">
-      {mensaje && (
-        <div className={`alert alert-${tipoMensaje} text-center`} role="alert">
-          {mensaje}
-        </div>
-      )}
+    <div className="min-vh-100 d-flex flex-column align-items-center py-4 bg-light">
+      <div className="w-100" style={{ maxWidth: "800px" }}>
+        <div className="bg-white rounded-3 shadow-sm p-4 mb-4">
+          {/* encabezado */}
+          <div className="d-flex align-items-center mb-4">
+            <div className="bg-primary text-white p-3 rounded-circle me-3">
+              <FaUserTie size={24} />
+            </div>
+            <div>
+              <h3 className="mb-0 fw-normal text-gray-800">
+                {modo === "crear" ? "Registrar Participante" : "Editar Participante"}
+              </h3>
+              <p className="text-muted mb-0">
+                {modo === "crear"
+                  ? "Completa todos los campos requeridos"
+                  : "Actualiza los datos del participante"}
+              </p>
+            </div>
+          </div>
 
-          
+          {/* alertas */}
+          {mensaje && (
+            <div className={`alert alert-${tipoMensaje} rounded-3 mb-4 text-center`}>
+              {mensaje}
+            </div>
+          )}
 
-      <div className="card shadow-sm">
-        <div className="card-body">
-          <h3 className="card-title text-center mb-4">
-            {modo === "crear" ? "Crear Participante" : "Editar Participante"}
-          </h3>
-
-          
-        {modo === "editar" && datosIniciales.clave !== formData.clave && (
-            <div className="alert alert-danger text-center "role="alert">
+          {modo === "editar" && datosIniciales.clave !== formData.clave && (
+            <div className="alert alert-danger rounded-3 mb-4 text-center">
               La contraseña ha cambiado respecto a la original.
             </div>
           )}
+
+          {/* formulario */}
           <form onSubmit={handleSubmit}>
             <div className="row g-3">
+              {/* usuario */}
               <div className="col-md-6">
-                <label htmlFor="usuario" className="form-label">Usuario</label>
+                <label htmlFor="usuario" className="form-label fw-medium text-gray-700">
+                  Usuario
+                </label>
                 <input
                   type="text"
                   name="usuario"
@@ -145,11 +162,11 @@ const VistaParticipante = ({
                 />
               </div>
 
-                 <div className="col-md-6">
-                <label htmlFor="clave" className="form-label">
+              {/* clave */}
+              <div className="col-md-6">
+                <label htmlFor="clave" className="form-label fw-medium text-gray-700">
                   {modo === "crear" ? "Clave" : "Nueva clave (opcional)"}
                 </label>
-
                 <div className="input-group">
                   <input
                     type={mostrarClave ? "text" : "password"}
@@ -166,25 +183,17 @@ const VistaParticipante = ({
                     onClick={toggleMostrarClave}
                     tabIndex={-1}
                   >
-<i className={`bi ${mostrarClave ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
+                    <i className={`bi ${mostrarClave ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
                   </button>
                 </div>
               </div>
 
-
-              {[
-                ["nombres", "Nombres", true],
-                ["apellidos", "Apellidos", true],
-                ["identificacion", "Identificación", true],
-                ["correo", "Correo electrónico", true],
-                ["telefono", "Teléfono", false],
-                ["tipousuario", "Tipo de usuario", false],
-                ["institucion", "Institución", false],
-                ["especialidad", "Especialidad", false],
-                ["empresa", "Empresa", false],
-              ].map(([name, label, requerido]) => (
+              {/* resto de campos */}
+              {campos.map(([name, label, requerido]) => (
                 <div className="col-md-6" key={name}>
-                  <label htmlFor={name} className="form-label">{label}</label>
+                  <label htmlFor={name} className="form-label fw-medium text-gray-700">
+                    {label}
+                  </label>
                   <input
                     type="text"
                     name={name}
@@ -198,22 +207,19 @@ const VistaParticipante = ({
               ))}
             </div>
 
-            <div className="mt-4 text-center d-flex justify-content-center gap-3">
-              <button type="submit" className="btn btn-primary px-4">
-                {modo === "crear" ? "Crear" : "Actualizar"}
-              </button>
-              
-
-              {modo== "crear" && (
+            {/* acciones */}
+            <div className="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
               <button
                 type="button"
-                className="btn btn-secondary px-4"
+                className="btn btn-outline-secondary d-flex align-items-center"
                 onClick={() => navigate(redirectTo)}
               >
-                Volver
+                <FaArrowLeft className="me-2" /> Volver
               </button>
-              )}
-
+              <button type="submit" className="btn btn-primary d-flex align-items-center">
+                <FaSave className="me-2" />
+                {modo === "crear" ? "Registrar" : "Actualizar"}
+              </button>
             </div>
           </form>
         </div>
