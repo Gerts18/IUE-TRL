@@ -1,7 +1,7 @@
 {
   "name": "IUETRL Desktop",
   "short_name": "IUETRL",
-  "start_url": "/organizaciones",
+  "start_url": "/",
   "description": "Software de gestion y trazabilidad de proyectos usando TRL",
   "theme_color": "#ffffff",
   "display": "standalone",
