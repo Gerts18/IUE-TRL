@@ -30,6 +30,41 @@ router.get('/getniveltlr', async (req, res) => {
 
 /**
  * @swagger
+ * /getniveltlr/total:
+ *   get:
+ *     tags:
+ *       - NivelTLR
+ *     summary: Obtener el total de niveles TLR activos
+ *     description: Retorna el número total de niveles TLR activos en el sistema.
+ *     responses:
+ *       200:
+ *         description: Total de niveles TLR activos
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: integer
+ *               example: 7
+ *       404:
+ *         description: No se encontraron niveles TLR
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get('/getniveltlr/total', async (req, res) => {
+    const infraestructura = new InfrastructureNivelTLR();
+    try {
+        const totalNiveles = await infraestructura.consultarTotalNiveles();
+        if (totalNiveles != null) {
+            res.status(200).json(totalNiveles);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron niveles TLR' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
  * /getniveltlr/{id}:
  *   get:
  *     tags:

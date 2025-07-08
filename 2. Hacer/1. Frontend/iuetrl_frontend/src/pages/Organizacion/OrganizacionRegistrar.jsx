@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Layout from "../../components/Layout";
 import OrganizacionFormulario from "../../components/Organizacion/OrganizacionFormulario";
 import { postOrganizacion } from "../../services/Organizacion/organizacionservice";
 import { useNavigate } from "react-router-dom";
@@ -18,10 +19,12 @@ const OrganizacionRegistrar = () => {
   };
 
   return (
-    <div className="container mt-4">
-      <h2>Registrar Nueva Organización</h2>
-      <OrganizacionFormulario onSubmit={handleSubmit} mensaje={mensaje} />
-    </div>
+    <Layout title="-IUETRL-">
+      <div className="container mt-4">
+        <h2>Registrar Nueva Organización</h2>
+        <OrganizacionFormulario onSubmit={handleSubmit} mensaje={mensaje} />
+      </div>
+    </Layout>
   );
 };
 

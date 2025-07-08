@@ -30,6 +30,40 @@ router.get('/getgeografia', async (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /getgeografia/total:
+ *   get:
+ *     tags:
+ *       - Geografia
+ *     summary: Obtener el total de geografías activas
+ *     description: Retorna el número total de geografías activas en el sistema.
+ *     responses:
+ *       200:
+ *         description: Total de geografías activas
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: integer
+ *               example: 12
+ *       404:
+ *         description: No se encontraron geografías
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get('/getgeografia/total', async (req, res) => {
+    try {
+        const total = await infraestructura.consultarTotalGeografias();
+        if (total != null) {
+            res.status(200).json(total);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron geografías' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // GET Geografia by ID
 /**
  * @swagger

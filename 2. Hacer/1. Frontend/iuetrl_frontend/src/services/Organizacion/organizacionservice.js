@@ -5,6 +5,11 @@ export const getOrganizaciones = async () => {
   return response.data;  
 };
 
+export const getOrganizacionesTotal = async () => {
+    const response = await axios.get('/getorganizacion/total');
+    return response.data;
+}
+
 export const getOrganizacionEmpresa = async (empresa) => {
     const response = await axios.get(`/getorganizacion/empresa/${empresa}`);
     return response.data;

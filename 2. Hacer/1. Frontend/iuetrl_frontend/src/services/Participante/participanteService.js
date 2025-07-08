@@ -5,6 +5,11 @@ export const getParticipantes = async () => {
   return response.data;  
 };
 
+export const getParticipantesTotal = async () => {
+    const response = await axios.get('/getParticipantes/total');
+    return response.data;
+}
+
 export const getParticipanteNombre = async (nombre) => {
     const response = await axios.get(`/getParticipante/nombre/${nombre}`);
     return response.data;

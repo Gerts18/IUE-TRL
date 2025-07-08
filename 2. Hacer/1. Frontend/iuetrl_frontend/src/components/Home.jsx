@@ -1,37 +1,264 @@
-
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import Layout from './Layout';
 import { useNavigate } from 'react-router-dom';
+import { getOrganizacionesTotal } from '../services/Organizacion/organizacionservice';
+import { getNivelesTotal } from '../services/NivelesTLR/nivelesTLRService';
+import { getGeografiasTotal } from '../services/Geografia/geografiaService';
+import { getInvestigacionTotal } from '../services/Investigacion/investigacionService';
+import { getParticipantesTotal } from '../services/Participante/participanteService';
 import '../App.css';
-
-import { Tab, Nav, Container, Row, Col } from 'react-bootstrap';
-import { BrowserRouter as Router, Route, Link, Routes } from 'react-router-dom';
-
-const Tab1 = () => <div>Pestaña 1: Información de la primera pestaña</div>;
-const Tab2 = () => <div>Pestaña 2: Información de la segunda pestaña</div>;
-const Tab3 = () => <div>Pestaña 3: Información de la tercera pestaña</div>;
 
 const Home = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [totals, setTotals] = useState({
+    organizaciones: 0,
+    participantes: 0,
+    geografia: 0,
+    investigacion: 0,
+    niveles: 0
+  });
+
+  const navigateTo = (path) => {
+    navigate(path);
+  };
+
+  const fetchTotals = async () => {
+    try {
+      setLoading(true);
+
+      const [
+        orgTotal, 
+        partTotal, 
+        geoTotal, 
+        invTotal, 
+        nivTotal
+      ] = await Promise.all([
+        getOrganizacionesTotal(),
+        getParticipantesTotal(),
+        getGeografiasTotal(),
+        getInvestigacionTotal(),
+        getNivelesTotal()
+      ]);
+
+      setTotals({
+        organizaciones: orgTotal,
+        participantes: partTotal,
+        geografia: geoTotal,
+        investigacion: invTotal,
+        niveles: nivTotal,
+      });
+
+    } catch (error) {
+      console.error('Error obteniendo datos:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTotals();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     navigate('/login');
   };
 
-  return (
-    <div>
-      <h2>Bienvenido a la página principal</h2>
-	  
-		<p></p>
-		
-	  <h2>TRL</h2>
+  const handleOrganizacion = () => {
+    navigate('/organizaciones');
+  };
 
-      <p></p>
-	  
-      <button type="button" onClick={handleLogout} className="register-button">
-        Cierra Sesion aquí
-      </button>	 
-    </div>
+  const handleParticipante = () => {
+    navigate('/participantes');
+  };
+
+  const handleGeografia = () => {
+    navigate('/geografias');
+  };
+
+  const handleInvestigacion = () => {
+    navigate('/investigacion');
+  };
+
+  const handleNiveles = () => {
+    navigate('/niveles');
+  };
+
+  const handleReportes = () => {
+    navigate('/reportes');
+  };
+
+  return (
+
+        <Layout title="Panel de Administración TRL - Inicio">
+        <h2 className='text-center mb-4'>Administración de la Investigación.</h2>
+
+        {loading ? (
+          <div className="loading-container">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Cargando...</span>
+            </div>
+            <p className="mt-2">Cargando datos...</p>
+          </div>
+        ) : (
+          <div className='row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4'>
+            {/* Tarjeta para Organizaciones */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-primary text-white'>
+                  <h5 className='card-title'><i className='fas fa-users'></i> Organizaciones</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.organizaciones}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleOrganizacion} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                    type='button'
+                    onClick={() => navigateTo('/registrar-organizacion')}
+                    className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta para Participantes */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-success text-white'>
+                  <h5 className='card-title'><i className='fas fa-user-friends'></i> Participantes</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.participantes}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleParticipante} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                    type='button'
+                    onClick={() => navigateTo('/participantes/nuevo')}
+                    className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta para Geografía */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-info text-white'>
+                  <h5 className='card-title'><i className='fas fa-globe-americas'></i> Geografía</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.geografia}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleGeografia} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                    type='button'
+                    onClick={() => navigateTo('/geografia/registrar-geografia')}
+                    className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta para Investigación */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-warning text-dark'>
+                  <h5 className='card-title'><i className='fas fa-flask'></i> Investigación</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.investigacion}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleInvestigacion} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                    type='button'
+                    onClick={() => navigateTo('/registrar-investigacion')}
+                    className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta para Niveles TLR */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-danger text-white'>
+                  <h5 className='card-title'><i className='fas fa-chart-line'></i> Niveles TLR</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.niveles}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleNiveles} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta para Reportes */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-secondary text-white'>
+                  <h5 className='card-title'><i className='fas fa-chart-bar'></i> Reportes</h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>📊</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleReportes} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-boxes'></i> Inventario
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </Layout>  
   );
 };
 

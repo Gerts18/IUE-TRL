@@ -59,23 +59,27 @@ function App() {
           <Route path="/editar-organizacion/:id" element={<OrganizacionEditar />} />
           <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
           <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
+
           <Route path="/niveles" element={<NivelesTLRPage />} />
+
           <Route path="/geografias" element={<GeografiaPage />} />
           <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />
           <Route path="/geografia/eliminar/:id" element={<GeografiaBorrado />} />
           <Route path="/geografia/busqueda-geografia" element={<GeografiaBuscar />} />
           <Route path="/geografia/registrar-geografia" element={<GeografiaRegistrar />} />
+
           <Route path="/participantes" element={<ParticipantesPage />} />
           <Route path="/participantes/editar/:id" element={<EditarParticipante />} />
           <Route path="/participantes/nuevo" element={<NuevoParticipante />} />
+          <Route path="/participantes/buscar" element={<BuscarNombre />} />
+          <Route path="/eliminar-participante/:id" element={<EliminarParticipantePage />} />
+
           <Route path="/investigacion" element={<InvestigacionPage />} />
           <Route path="/eliminar-investigacion/:id" element={<InvestigacionBorrar />} />
           <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
-
           <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
-          <Route path="/participantes/buscar" element={<BuscarNombre />} />
-          <Route path="/eliminar-participante/:id" element={<EliminarParticipantePage />} />
+
 
         </Routes>
       </Router>

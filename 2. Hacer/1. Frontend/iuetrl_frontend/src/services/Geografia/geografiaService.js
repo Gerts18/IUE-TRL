@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Configure base URL with the correct port where your backend is running
-const API_BASE_URL = 'http://localhost:8067';
+const API_BASE_URL = 'https://localhost:8067';
 
 // GET all geografías
 export const getGeografias = async () => {
@@ -17,6 +17,12 @@ export const getGeografias = async () => {
         throw error;
     }
 };
+
+export const getGeografiasTotal = async () => {
+        const response = await axios.get(`${API_BASE_URL}/getgeografia/total`);
+        return response.data;
+}
+
 
 // GET Geografia by ID
 export const getGeografiaById = async (id) => {

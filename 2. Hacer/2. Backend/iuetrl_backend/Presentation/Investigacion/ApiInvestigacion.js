@@ -38,6 +38,40 @@ router.get('/investigacion', async (req, res) => {
 
 /**
  * @swagger
+ * /investigacion/total:
+ *   get:
+ *     tags:
+ *       - Investigacion
+ *     summary: Obtener el total de investigaciones activas
+ *     description: Retorna el número total de investigaciones activas en el sistema.
+ *     responses:
+ *       200:
+ *         description: Total de investigaciones activas
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: integer
+ *               example: 10
+ *       404:
+ *         description: No se encontraron investigaciones
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get('/investigacion/total', async (req, res) => {
+    try {
+        const total = await infraestructura.consultarTotalInvestigaciones();
+        if (total != null) {
+            res.status(200).json(total);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron investigaciones' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+/**
+ * @swagger
  *  /investigacion/{id}:
  *   get:
  *     summary: Obtener una investigación por ID

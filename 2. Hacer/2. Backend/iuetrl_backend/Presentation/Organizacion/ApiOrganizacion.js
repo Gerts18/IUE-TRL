@@ -30,6 +30,42 @@ router.get('/getorganizacion', async(req, res)  => {
 
 /**
  * @swagger
+ * /getorganizacion/total:
+ *   get:
+ *     tags:
+ *       - Organizacion
+ *     summary: Obtener el total de organizaciones activas
+ *     description: Retorna el número total de organizaciones activas en el sistema.
+ *     responses:
+ *       200:
+ *         description: Total de organizaciones activas
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: integer
+ *               example: 5
+ *       404:
+ *         description: No se encontraron organizaciones
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get('/getorganizacion/total', async (req, res) => {
+    const infraestructura = new InfrastructureOrganizacion(); 
+    try {
+        const totalOrganizaciones = await infraestructura.consultarTotalOrganizaciones();
+        if (totalOrganizaciones != null) {
+            res.status(200).json(totalOrganizaciones);
+        } else {
+            res.status(404).json({ mensaje: 'No se encontraron organizaciones' });
+        }
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
+/**
+ * @swagger
  * /getorganizacion/empresa/{empresa}:
  *   get:
  *     tags:

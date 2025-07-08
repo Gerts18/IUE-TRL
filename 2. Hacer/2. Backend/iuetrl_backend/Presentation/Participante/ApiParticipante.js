@@ -34,6 +34,40 @@ router.get("/getParticipantes", async (req, res) => {
 
 /**
  * @swagger
+ * /getParticipantes/total:
+ *   get:
+ *     tags:
+ *       - Participante
+ *     summary: Obtener el total de participantes activos
+ *     description: Retorna el número total de participantes activos en el sistema.
+ *     responses:
+ *       200:
+ *         description: Total de participantes activos
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: integer
+ *               example: 15
+ *       404:
+ *         description: No se encontraron participantes
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get("/getParticipantes/total", async (req, res) => {
+  try {
+    const total = await infra.consultarTotalParticipantes();
+    if (total != null) {
+      res.status(200).json(total);
+    } else {
+      res.status(404).json({ mensaje: 'No se encontraron participantes' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * @swagger
  * /getParticipante/{id}:
  *   get:
  *     tags:

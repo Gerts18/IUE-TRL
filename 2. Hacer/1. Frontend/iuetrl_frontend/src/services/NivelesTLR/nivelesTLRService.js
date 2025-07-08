@@ -10,6 +10,11 @@ export const getNivelesTLR = async () => {
   }
 };
 
+export const  getNivelesTotal = async () => {
+  const response = await axios.get('/getniveltlr/total');
+  return response.data;
+}
+
 export const getNivelTLRById = async (id) => {
     const response = await axios.get(`/getniveltlr/${id}`);
     return response.data;

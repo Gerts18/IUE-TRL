@@ -41,6 +41,19 @@ class InfrastructureOrganizacion {
         return resultados;
     }
 
+    async consultarTotalOrganizaciones() {
+            const db = await conectarMongo();
+            const col = db.collection(collectionName);
+            let total = 0;
+            try {
+                total = await col.countDocuments({ "activo": true });
+                console.log('Total de organizaciones activas:', total);
+            } catch (err) {
+                console.error("Error consultando total de organizaciones:", err.message);
+            }
+            return total;
+        }
+
     async consultarOrganizacionId(id) {
        const db = await conectarMongo();
        const col = db.collection(collectionName);

@@ -29,6 +29,19 @@ class InfrastructureParticipante {
     return results;
   }
 
+  async consultarTotalParticipantes() {
+            const db = await conectarMongo();
+            const col = db.collection(collectionName);
+            let total = 0;
+            try {
+                total = await col.countDocuments({ "activo": true });
+                console.log('Total de participantes activos:', total);
+            } catch (err) {
+                console.error("Error consultando total de participantes:", err.message);
+            }
+            return total;
+        }
+
   async consultarParticipanteId(id) {
       const db = await conectarMongo();
     const col = db.collection(collectionName);

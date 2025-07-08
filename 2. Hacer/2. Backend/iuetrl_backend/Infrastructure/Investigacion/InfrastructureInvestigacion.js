@@ -26,6 +26,19 @@ class InfrastructureInvestigacion {
 		return result.insertedId;
 	}
 
+	 async consultarTotalInvestigaciones() {
+				const db = await conectarMongo();
+				const col = db.collection(collectionName);
+				let total = 0;
+				try {
+					total = await col.countDocuments({ "activo": true });
+					console.log('Total de investigaciones activas:', total);
+				} catch (err) {
+					console.error("Error consultando total de investigaciones:", err.message);
+				}
+				return total;
+	}
+
 	async getById(id) {
 		await this.connect();
 

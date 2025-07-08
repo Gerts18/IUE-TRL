@@ -32,6 +32,19 @@ class InfrastructureGeografia {
         return resultados;
     }
 
+    async consultarTotalGeografias() {
+            const db = await conectarMongo();
+            const col = db.collection(collectionName);
+            let total = 0;
+            try {
+                total = await col.countDocuments({ "activo": true });
+                console.log('Total de geografias activas:', total);
+            } catch (err) {
+                console.error("Error consultando total de geografias:", err.message);
+            }
+            return total;
+        }
+
     // Obtener una geografía por ID
     async consultarGeografiaId(id) {
         const db = await conectarMongo();

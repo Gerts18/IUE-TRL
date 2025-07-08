@@ -10,6 +10,11 @@ export const getInvestigacion = async () => {
   }
 };
 
+export const getInvestigacionTotal = async () => {
+  const response = await axios.get('/investigacion/total');
+  return response.data;
+}
+
 export const getInvestigacionbyId = async (id) => {
     const response = await axios.get(`/investigacion/${id}`);
     return response.data;

@@ -31,6 +31,19 @@ class InfrastructureNivelTLR {
         return resultados;
     }
 
+     async consultarTotalNiveles() {
+        const db = await conectarMongo();
+        const col = db.collection(collectionName);
+        let total = 0;
+        try {
+            total = await col.countDocuments({ "activo": true });
+            console.log('Total de niveles activos:', total);
+        } catch (err) {
+            console.error("Error consultando total de niveles:", err.message);
+        }
+        return total;
+    }
+
     async consultarTodosLosNiveles() {
        const db = await conectarMongo();
        const col = db.collection(collectionName);
