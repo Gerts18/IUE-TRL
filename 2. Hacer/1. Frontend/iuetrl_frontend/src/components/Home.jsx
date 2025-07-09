@@ -82,7 +82,7 @@ const Home = () => {
   };
 
   const handleNiveles = () => {
-    navigate('/niveles');
+    navigate('/niveles-tlr');
   };
 
   const handleReportes = () => {

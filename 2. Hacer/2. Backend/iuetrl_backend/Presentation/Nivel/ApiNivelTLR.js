@@ -86,13 +86,17 @@ router.get('/getniveltlr/total', async (req, res) => {
 router.get('/getniveltlr/:id', async (req, res) => {
     const infraestructura = new InfrastructureNivelTLR();
     try {
+        console.log('API: Searching for nivel TLR with ID:', req.params.id);
         const nivel = await infraestructura.consultarNivelPorId(req.params.id);
+        console.log('API: Found nivel TLR:', nivel);
         if (nivel) {
             res.status(200).json(nivel);
         } else {
+            console.log('API: Nivel not found');
             res.status(404).json({ mensaje: 'Nivel no encontrado' });
         }
     } catch (err) {
+        console.error('API: Error finding nivel TLR:', err);
         res.status(500).json({ error: err.message });
     }
 });
