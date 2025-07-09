@@ -16,26 +16,57 @@ export const  getNivelesTotal = async () => {
 }
 
 export const getNivelTLRById = async (id) => {
-    const response = await axios.get(`/getniveltlr/${id}`);
-    return response.data;
+    try {
+        console.log('Requesting nivel TLR with ID:', id);
+        const response = await axios.get(`/getniveltlr/${id}`);
+        console.log('Response from server:', response);
+        return response.data;
+    } catch (error) {
+        console.error('Error in getNivelTLRById:', error);
+        if (error.response) {
+            console.error('Response data:', error.response.data);
+            console.error('Response status:', error.response.status);
+        }
+        throw error;
+    }
 };
 
 export const postNivelTLR = async (data) => {
-    const response = await axios.post('/postniveltlr', data);
-    return response.data;
+    try {
+        const response = await axios.post('/postniveltlr', data);
+        return response.data;
+    } catch (error) {
+        console.error('Error in postNivelTLR:', error);
+        throw error;
+    }
 };
 
 export const updateNivelTLR = async (id, data) => {
-    const response = await axios.put(`/updateniveltlr/${id}`, data);
-    return response.data;
+    try {
+        const response = await axios.put(`/updateniveltlr/${id}`, data);
+        return response.data;
+    } catch (error) {
+        console.error('Error in updateNivelTLR:', error);
+        throw error;
+    }
 };
 
 export const deactivateNivelTLR = async (id) => {
-    const response = await axios.put(`/deactivateniveltlr/${id}`);
-    return response.data;  
+    try {
+        const response = await axios.put(`/deactivateniveltlr/${id}`);
+        return response.data;
+    } catch (error) {
+        console.error('Error in deactivateNivelTLR:', error);
+        throw error;
+    }
 };
 
 export const activateNivelTLR = async (id) => {
-    const response = await axios.put(`/activateniveltlr/${id}`);
-    return response.data;  
+    try {
+        const response = await axios.put(`/activateniveltlr/${id}`);
+        return response.data;
+    } catch (error) {
+        console.error('Error in activateNivelTLR:', error);
+        throw error;
+    }
 };

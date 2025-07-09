@@ -82,7 +82,7 @@ const Home = () => {
   };
 
   const handleNiveles = () => {
-    navigate('/niveles');
+    navigate('/niveles-tlr');
   };
 
   const handleReportes = () => {
@@ -90,12 +90,12 @@ const Home = () => {
   };
 
   return (
-
-        <Layout title="Panel de Administración TRL - Inicio">
+    <Layout title="Panel de Administración TRL - Inicio">
+      <div className="container-fluid py-4">
         <h2 className='text-center mb-4'>Administración de la Investigación.</h2>
 
         {loading ? (
-          <div className="loading-container">
+          <div className="loading-container text-center">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Cargando...</span>
             </div>
@@ -258,7 +258,8 @@ const Home = () => {
             </div>
           </div>
         )}
-      </Layout>  
+      </div>
+    </Layout>  
   );
 };
 
