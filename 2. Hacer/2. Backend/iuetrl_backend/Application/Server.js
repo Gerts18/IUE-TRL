@@ -12,6 +12,7 @@ const cors = require("cors");
 
 const fs = require('fs');
 const https = require('https');
+const path = require('path');
 /* const { createProxyMiddleware } = require('http-proxy-middleware'); */
 
 const SwaggerSpecificationIUETRL = require("../Swagger/swaggerspecificationiuetrl");
@@ -50,8 +51,8 @@ app.use(
 app.use(ApiGeografia, ApiOrganizacion, ApiInvestigacion, ApiNivelTLR, ApiParticipante, ApiSecurity); 
 
 const credentials = {
-  key: fs.readFileSync('../Presentation/Certs/localhost-key.pem'),
-  cert: fs.readFileSync('../Presentation/Certs/localhost.pem'),
+  key: fs.readFileSync(path.join(__dirname, '../Presentation/Certs/localhost-key.pem')),
+  cert: fs.readFileSync(path.join(__dirname, '../Presentation/Certs/localhost.pem')),
 };
 
 const PORT = process.env.PORT || 8067;
