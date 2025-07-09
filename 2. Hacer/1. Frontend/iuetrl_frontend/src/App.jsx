@@ -27,6 +27,7 @@ import InvestigacionEditar from "./pages/Investigacion/investigacionEditar";
 import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
 import BuscarNombre from "./pages/Participante/BuscarNombre";
 import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
+import HomePage from './pages/Landing/LandingPage';
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
 
@@ -49,9 +50,8 @@ function App() {
       <Router>
         <Routes>
     
-        <Route path="/" element={isAuthenticated ? <Home /> : <Login />} />
+        <Route path="/login" element={isAuthenticated ? <Home /> : <Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
         <Route path="/home" element={<Home />} />
 		
           <Route path="/organizaciones" element={<OrganizacionPage />} />
@@ -80,7 +80,7 @@ function App() {
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
           <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
 
-
+          <Route path="/" element={<HomePage />} />
         </Routes>
       </Router>
     </div>
