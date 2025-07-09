@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -15,6 +14,10 @@ import OrganizacionRegistrar from "./pages/Organizacion/OrganizacionRegistrar";
 import OrganizacionBorrado from "./pages/Organizacion/OrganizacionBorrado";
 import OrganizacionBuscar from "./pages/Organizacion/OrganizacionBuscar";
 import NivelesTLRPage from "./pages/NivelesTLR/NivelesTLRPage";
+import NivelTLRRegistrar from "./pages/NivelesTLR/NivelTLRRegistrar";
+import NivelTLREditar from "./pages/NivelesTLR/NivelTLREditar";
+import NivelTLRBorrado from "./pages/NivelesTLR/NivelTLRBorrado";
+import NivelTLRBuscar from "./pages/NivelesTLR/NivelTLRBuscar";
 import GeografiaPage from "./pages/Geografia/GeografiaPage";
 import GeografiaEditar from "./pages/Geografia/GeografiaEditar";
 import GeografiaBorrado from "./pages/Geografia/GeografiaBorrado";
@@ -28,6 +31,7 @@ import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
 import BuscarNombre from "./pages/Participante/BuscarNombre";
 import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
 import HomePage from './pages/Landing/LandingPage';
+
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
 
@@ -60,7 +64,11 @@ function App() {
           <Route path="/eliminar-organizacion/:id" element={<OrganizacionBorrado />} />
           <Route path="/busqueda-organizacion" element={<OrganizacionBuscar/>} />
 
-          <Route path="/niveles" element={<NivelesTLRPage />} />
+          <Route path="/niveles-tlr" element={<NivelesTLRPage />} />
+          <Route path="/registrar-nivel-tlr" element={<NivelTLRRegistrar />} />
+          <Route path="/editar-nivel-tlr/:id" element={<NivelTLREditar />} />
+          <Route path="/eliminar-nivel-tlr/:id" element={<NivelTLRBorrado />} />
+          <Route path="/busqueda-nivel-tlr" element={<NivelTLRBuscar />} />
 
           <Route path="/geografias" element={<GeografiaPage />} />
           <Route path="/geografia/editar/:id" element={<GeografiaEditar />} />

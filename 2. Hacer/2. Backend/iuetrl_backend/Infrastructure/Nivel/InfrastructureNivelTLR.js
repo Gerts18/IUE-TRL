@@ -69,7 +69,8 @@ class InfrastructureNivelTLR {
         const col = db.collection(collectionName);
         let resultado = null;
         try {
-            const doc = await col.findOne({ _id: new ObjectId(id), "activo": true });
+            // Remove the activo filter to allow finding any level by ID
+            const doc = await col.findOne({ _id: new ObjectId(id) });
             if (doc) {
                 resultado = new ModelNivelTLR(
                     doc._id,
@@ -80,6 +81,7 @@ class InfrastructureNivelTLR {
                     doc.activo
                 );
             }
+            console.log('Found nivel TLR:', resultado);
         } catch (err) {
             console.error("Error consultando nivel por id:", err.message);
         }
