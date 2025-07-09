@@ -1,5 +1,7 @@
 const express = require('express');
 const { InfrastructureNivelTLR } = require('../../Infrastructure/Nivel/InfrastructureNivelTLR');
+const { NivelTLRRequestDTO } = require('./DTOs/NivelTLRRequestDTO');
+const { NivelTLRResponseDTO } = require('./DTOs/NivelTLRResponseDTO');
 
 const router = express.Router();
 
@@ -19,7 +21,8 @@ router.get('/getniveltlr', async (req, res) => {
     try {
         const niveles = await infraestructura.consultarNiveles();
         if (niveles.length > 0) {
-            res.status(200).json(niveles);
+            const responseDTO = NivelTLRResponseDTO.fromModelArray(niveles);
+            res.status(200).json(responseDTO);
         } else {
             res.status(404).json({ mensaje: 'No se encontraron niveles' });
         }
@@ -86,11 +89,25 @@ router.get('/getniveltlr/total', async (req, res) => {
 router.get('/getniveltlr/:id', async (req, res) => {
     const infraestructura = new InfrastructureNivelTLR();
     try {
-        console.log('API: Searching for nivel TLR with ID:', req.params.id);
-        const nivel = await infraestructura.consultarNivelPorId(req.params.id);
+        const id = req.params.id;
+        console.log('API: Searching for nivel TLR with ID:', id);
+        console.log('API: ID type:', typeof id);
+        console.log('API: ID length:', id ? id.length : 'undefined');
+        
+        // Validar que el ID existe y tiene el formato correcto
+        if (!id) {
+            return res.status(400).json({ mensaje: 'ID es requerido' });
+        }
+        
+        if (id.length !== 24) {
+            return res.status(400).json({ mensaje: 'ID debe tener 24 caracteres' });
+        }
+        
+        const nivel = await infraestructura.consultarNivelPorId(id);
         console.log('API: Found nivel TLR:', nivel);
         if (nivel) {
-            res.status(200).json(nivel);
+            const responseDTO = NivelTLRResponseDTO.fromModel(nivel);
+            res.status(200).json(responseDTO);
         } else {
             console.log('API: Nivel not found');
             res.status(404).json({ mensaje: 'Nivel no encontrado' });
@@ -137,7 +154,19 @@ router.get('/getniveltlr/:id', async (req, res) => {
 router.post('/postniveltlr', async (req, res) => {
     const infraestructura = new InfrastructureNivelTLR();
     try {
-        const resultado = await infraestructura.ingresarNivelTLR(req.body);
+        const requestDTO = new NivelTLRRequestDTO(req.body);
+        const validation = requestDTO.validate();
+        
+        if (!validation.isValid) {
+            return res.status(400).json({ 
+                mensaje: 'Datos inválidos', 
+                errores: validation.errors 
+            });
+        }
+        
+        const modelData = requestDTO.toModel();
+        const resultado = await infraestructura.ingresarNivelTLR(modelData);
+        
         if (resultado && resultado.insertedId) {
             res.status(201).json({
                 mensaje: 'NivelTLR registrado exitosamente',
@@ -191,7 +220,19 @@ router.post('/postniveltlr', async (req, res) => {
 router.put('/updateniveltlr/:id', async (req, res) => {
     const infraestructura = new InfrastructureNivelTLR();
     try {
-        const resultado = await infraestructura.modificarNivelTLR(req.params.id, req.body);
+        const requestDTO = new NivelTLRRequestDTO(req.body);
+        const validation = requestDTO.validate();
+        
+        if (!validation.isValid) {
+            return res.status(400).json({ 
+                mensaje: 'Datos inválidos', 
+                errores: validation.errors 
+            });
+        }
+        
+        const modelData = requestDTO.toModel();
+        const resultado = await infraestructura.modificarNivelTLR(req.params.id, modelData);
+        
         if (resultado) {
             res.status(200).json({
                 mensaje: 'NivelTLR actualizado correctamente.',
@@ -299,7 +340,8 @@ router.get('/getallniveltlr', async (req, res) => {
     try {
         const niveles = await infraestructura.consultarTodosLosNiveles();
         if (niveles.length > 0) {
-            res.status(200).json(niveles);
+            const responseDTO = NivelTLRResponseDTO.fromModelArray(niveles);
+            res.status(200).json(responseDTO);
         } else {
             res.status(404).json({ mensaje: 'No se encontraron niveles' });
         }
