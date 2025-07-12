@@ -17,7 +17,14 @@ const Layout = ({ children, title = "Panel de Administración TRL" }) => {
     <>
       <nav className='navbar navbar-expand-lg navbar-dark bg-dark'>
         <div className='container-fluid'>
-          <span className='navbar-brand'>{title}</span>
+          <span className='navbar-brand d-flex align-items-center'>
+            <img
+              src="/apple-touch-icon.png"
+              alt="Logo empresa"
+              style={{ height: '40px', marginRight: '12px' }}
+            />
+            {title}
+          </span>
           <div className='d-flex ms-auto'>
             <button 
               type='button' 

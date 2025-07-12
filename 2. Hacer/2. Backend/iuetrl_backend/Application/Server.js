@@ -23,6 +23,7 @@ const ApiInvestigacion = require('../Presentation/Investigacion/ApiInvestigacion
 const ApiNivelTLR = require('../Presentation/Nivel/ApiNivelTLR'); 
 const ApiParticipante = require("../Presentation/Participante/ApiParticipante");
 const ApiSecurity = require("../Presentation/Security/ApiSecurity");
+const ApiTrazabilidad = require("../Presentation/Trazabilidad/ApiTrazabilidad");
 
 var app = express();
 
@@ -48,7 +49,7 @@ app.use(
   swaggerUi.setup(SwaggerSpecificationIUETRL)
 );
 
-app.use(ApiGeografia, ApiOrganizacion, ApiInvestigacion, ApiNivelTLR, ApiParticipante, ApiSecurity); 
+app.use(ApiGeografia, ApiOrganizacion, ApiInvestigacion, ApiNivelTLR, ApiParticipante, ApiSecurity, ApiTrazabilidad); 
 
 const credentials = {
   key: fs.readFileSync(path.join(__dirname, '../Presentation/Certs/localhost-key.pem')),
