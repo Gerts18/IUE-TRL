@@ -8,7 +8,7 @@ export const getOrganizaciones = async () => {
 export const getOrganizacionesTotal = async () => {
     const response = await axios.get('/getorganizacion/total');
     return response.data;
-}
+};
 
 export const getOrganizacionEmpresa = async (empresa) => {
     const response = await axios.get(`/getorganizacion/empresa/${empresa}`);
@@ -18,7 +18,7 @@ export const getOrganizacionEmpresa = async (empresa) => {
 export const getOrganizacionId = async (id) => {
     const response = await axios.get(`/getorganizacion/${id}`);
     return response.data;
-}
+};
 
 export const postOrganizacion = async (data) => {
     const response = await axios.post('/postorganizacion', data);

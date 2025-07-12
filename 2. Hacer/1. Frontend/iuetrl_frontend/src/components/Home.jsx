@@ -6,6 +6,7 @@ import { getNivelesTotal } from '../services/NivelesTLR/nivelesTLRService';
 import { getGeografiasTotal } from '../services/Geografia/geografiaService';
 import { getInvestigacionTotal } from '../services/Investigacion/investigacionService';
 import { getParticipantesTotal } from '../services/Participante/participanteService';
+import { getTrazabilidadesTotal } from '../services/Trazabilidad/trazabilidadService';
 import '../App.css';
 
 const Home = () => {
@@ -16,7 +17,8 @@ const Home = () => {
     participantes: 0,
     geografia: 0,
     investigacion: 0,
-    niveles: 0
+    niveles: 0, 
+    trazabilidades: 0
   });
 
   const navigateTo = (path) => {
@@ -32,13 +34,15 @@ const Home = () => {
         partTotal, 
         geoTotal, 
         invTotal, 
-        nivTotal
+        nivTotal,
+        traTotal
       ] = await Promise.all([
         getOrganizacionesTotal(),
         getParticipantesTotal(),
         getGeografiasTotal(),
         getInvestigacionTotal(),
-        getNivelesTotal()
+        getNivelesTotal(),
+        getTrazabilidadesTotal()
       ]);
 
       setTotals({
@@ -47,6 +51,7 @@ const Home = () => {
         geografia: geoTotal,
         investigacion: invTotal,
         niveles: nivTotal,
+        trazabilidades: traTotal,
       });
 
     } catch (error) {
@@ -89,9 +94,13 @@ const Home = () => {
     navigate('/reportes');
   };
 
+  const handleTrazabilidad = () => {
+    navigate('/trazabilidad');
+  };
+
   return (
-    <Layout title="Panel de Administración TRL - Inicio">
-      <div className="container-fluid py-4">
+    <Layout title="Panel de Administración TRL - Inicio"> 
+      <div className="container-fluid ">
         <h2 className='text-center mb-4'>Administración de la Investigación.</h2>
 
         {loading ? (
@@ -103,6 +112,36 @@ const Home = () => {
           </div>
         ) : (
           <div className='row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4'>
+            {/* Tarjeta para Trazabilidad */}
+            <div className='col'>
+              <div className='dashboard-card card text-center shadow h-100'>
+                <div className='card-header bg-dark text-white'>
+                  <h5 className='card-title'>
+                    <i className='fas fa-route'></i> Trazabilidad
+                  </h5>
+                </div>
+                <div className='card-body'>
+                  <p className='display-6'>{totals.trazabilidades}</p>
+                  <div className='d-flex flex-wrap justify-content-center'>
+                    <button 
+                      type='button' 
+                      onClick={handleTrazabilidad} 
+                      className='btn btn-sm btn-primary action-btn'
+                    >
+                      <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                      type='button'
+                      onClick={() => navigateTo('/registrar-trazabilidad')}
+                      className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Tarjeta para Organizaciones */}
             <div className='col'>
               <div className='dashboard-card card text-center shadow h-100'>
@@ -230,6 +269,13 @@ const Home = () => {
                       className='btn btn-sm btn-primary action-btn'
                     >
                       <i className='fas fa-list'></i> Listar
+                    </button>
+                    <button
+                    type='button'
+                    onClick={() => navigateTo('/registrar-nivel-tlr')}
+                    className='btn btn-sm btn-success action-btn'
+                    >
+                      <i className='fas fa-plus'></i> Agregar
                     </button>
                   </div>
                 </div>

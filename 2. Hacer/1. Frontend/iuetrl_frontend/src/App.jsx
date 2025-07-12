@@ -31,6 +31,9 @@ import InvestigacionBorrar from "./pages/Investigacion/investigacionBorrar";
 import BuscarNombre from "./pages/Participante/BuscarNombre";
 import EliminarParticipantePage from "./pages/Participante/EliminarParticipante";
 import HomePage from './pages/Landing/LandingPage';
+import TrazabilidadPage from './pages/Trazabilidad/TrazabilidadPage';
+import TrazabilidadEditar from './pages/Trazabilidad/TrazabilidadEditar';
+import TrazabilidadRegistrar from './pages/Trazabilidad/TrazabilidadRegistrar';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
@@ -87,6 +90,11 @@ function App() {
           <Route path="/editar-investigacion/:id" element={<InvestigacionEditar />} />
           <Route path="/registrar-investigacion" element={<InvestigacionRegistrar />} />
           <Route path="/busqueda-investigacion" element={<InvestigacionBuscar />} /> 
+
+          <Route path="/trazabilidad" element={<TrazabilidadPage />} />
+          <Route path="/editar-trazabilidad/:id" element={< TrazabilidadEditar />}></Route>
+          <Route path="/registrar-trazabilidad" element={< TrazabilidadRegistrar/>}></Route>
+
 
           <Route path="/" element={<HomePage />} />
         </Routes>

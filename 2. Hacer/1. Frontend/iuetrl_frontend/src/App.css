@@ -1,12 +1,11 @@
-/* Mantener tus estilos originales de #root */
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
   text-align: center;
 }
 
-/* Navbar que se extiende fuera del contenedor root y llega hasta arriba */
+
 .navbar {
   position: relative;
   left: 50%;
@@ -21,14 +20,14 @@
   font-weight: 500;
 }
 
-/* Contenedor principal que se ajusta al padding del root y compensa el navbar */
+
 .main-container {
   margin: 0 -2rem 0 -2rem;
   padding: 2rem;
   width: calc(100% + 4rem);
 }
 
-/* Estilos para las cards - eliminando conflictos con tu CSS */
+
 .dashboard-card {
   transition: transform 0.3s, box-shadow 0.3s;
   border: 1px solid #dee2e6;
@@ -41,7 +40,7 @@
   box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 
-/* Asegurar que el header y body ocupen todo el ancho */
+
 .dashboard-card .card-header {
   width: 100%;
   padding: 1rem;
@@ -63,14 +62,14 @@
   font-size: 1.1rem;
 }
 
-/* Estilos para los botones */
+
 .action-btn {
   margin: 2px;
   font-size: 0.8rem;
   padding: 0.5rem 1rem;
 }
 
-/* Estilos para los números de display */
+
 .display-6 {
   font-size: 2.5rem;
   font-weight: 600;
@@ -78,7 +77,7 @@
   color: #333;
 }
 
-/* Spinner de carga */
+
 .loading-container {
   display: flex;
   flex-direction: column;
@@ -87,7 +86,7 @@
   min-height: 200px;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .navbar {
     margin-top: -1rem;
@@ -118,7 +117,7 @@
   }
 }
 
-/* Mantener tus estilos originales de logos */
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -134,7 +133,7 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-/* Mantener tu estilo original de card hover - pero específico para evitar conflictos */
+
 .card:not(.dashboard-card) {
   transition: transform 0.3s;
   padding: 2em;
