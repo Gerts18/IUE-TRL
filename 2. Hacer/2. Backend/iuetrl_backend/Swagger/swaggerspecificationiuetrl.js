@@ -1,6 +1,4 @@
-
-// swaggerspecificationiuetrl.js
-
+const path = require('path');
 const swaggerJSDoc = require('swagger-jsdoc');
 
 const options = {
@@ -12,9 +10,14 @@ const options = {
             description: 'Backend IUE TRL Project'
         }
     },
-    apis: ['../Presentation/Geografia/*.js', '../Presentation/Organizacion/*.js'], 
+
+   apis: [
+        path.join(__dirname, '../Presentation/**/*.js'),
+        path.join(__dirname, '../Presentation/*.js')
+    ], 
 };
 
 const swaggerSpec = swaggerJSDoc(options);
+
 
 module.exports = swaggerSpec;

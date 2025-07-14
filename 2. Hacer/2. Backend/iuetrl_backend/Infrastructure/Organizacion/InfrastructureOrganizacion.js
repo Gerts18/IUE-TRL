@@ -1,0 +1,188 @@
+const { MongoClient, ObjectId } = require('mongodb');
+const { ModelOrganizacion } = require('../../Domain/Organizacion/ModelOrganizacion');
+const { conectarMongo } = require("../Database/MongoBroker");
+
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB_NAME;
+
+const collectionName = "Organizacion";
+
+class InfrastructureOrganizacion {
+    constructor () {}
+
+    async consultarOrganizaciones() {
+        const db = await conectarMongo();
+        const col = db.collection(collectionName);
+        let resultados = [];
+
+        try {
+            const documentos = await col.find({ "activo": true }).toArray();
+            console.log('Documentos encontrados:', documentos.length);
+
+            resultados = documentos.map(doc => new ModelOrganizacion(
+                doc._id,
+                doc.empresa,
+                doc.sede,
+                doc.direccionsede,
+                doc.area,
+                doc.tipoempresa,
+                doc.descripciontipo,
+                doc.nit,
+                doc.direccionmatriz,
+                doc.ciudad,
+                doc.region,
+                doc.activo
+            ));
+        } catch (err) {
+            console.error("Error consultando organizaciones:", err.message);
+        }
+
+        return resultados;
+    }
+
+    async consultarTotalOrganizaciones() {
+            const db = await conectarMongo();
+            const col = db.collection(collectionName);
+            let total = 0;
+            try {
+                total = await col.countDocuments({ "activo": true });
+                console.log('Total de organizaciones activas:', total);
+            } catch (err) {
+                console.error("Error consultando total de organizaciones:", err.message);
+            }
+            return total;
+        }
+
+    async consultarOrganizacionId(id) {
+       const db = await conectarMongo();
+       const col = db.collection(collectionName);
+        let result = null;
+        try {
+            result = await col.findOne({ "_id": new ObjectId(id), "activo": true });
+            console.log('Documento encontrado:', result);
+        } catch (err) {
+            console.error(err.message);
+        }
+        return result;
+    }
+
+   async consultarOrganizacionNombreEmpresa(nombreempresa) {
+     const db = await conectarMongo();
+     const col = db.collection(collectionName);
+    let results = [];
+
+    const texto = nombreempresa.toLowerCase(); 
+
+    try {
+        results = await col.aggregate([
+            {
+                $match: {
+                    activo: true,
+                    empresa: { $regex: texto, $options: 'i' }  // Búsqueda parcial insensible a mayúsculas
+                }
+            }
+        ]).toArray();
+
+        console.log('Documentos encontrados:', results.length);
+    } catch (err) {
+        console.error("Error en consultarOrganizacionNombreEmpresa:", err.message);
+    }
+
+    return results;
+}
+
+
+    async ingresarOrganizacion(cuerpo) {
+        const db = await conectarMongo();
+        const col = db.collection(collectionName);
+        let results = [];
+        try {
+            results = await col.insertOne({
+                "empresa": cuerpo.empresa,
+                "sede": cuerpo.sede,
+                "direccionsede": cuerpo.direccionsede,
+                "area": cuerpo.area,
+                "tipoempresa": cuerpo.tipoempresa,
+                "descripciontipo": cuerpo.descripciontipo,
+                "nit": cuerpo.nit,
+                "direccionmatriz": cuerpo.direccionmatriz,
+                "ciudad": cuerpo.ciudad,
+                "region": cuerpo.region,
+                "activo": true
+            });
+            console.log('Documento insertado con ID:', results.insertedId);
+        } catch (err) {
+            console.error(err.message);
+        }
+        return results;
+    }
+
+    async modificarOrganizacion(id, cuerpo) {
+       const db = await conectarMongo();
+        const col = db.collection(collectionName);
+
+        const camposActualizables = [
+            "empresa", "sede", "direccionsede", "area", "tipoempresa",
+            "descripciontipo", "nit", "direccionmatriz", "ciudad", "region"
+        ];
+
+        const datosActualizar = {};
+        for (let campo of camposActualizables) {
+            if (cuerpo[campo] !== undefined && cuerpo[campo] !== "") {
+                datosActualizar[campo] = cuerpo[campo];
+            }
+        }
+
+        let resultado = null;
+        try {
+            resultado = await col.findOneAndUpdate(
+                { _id: new ObjectId(id), "activo": true },
+                { $set: datosActualizar },
+                { returnDocument: "after" }
+            );
+            console.log("Resultado de actualización:", resultado);  
+        } catch (err) {
+            console.error("Error al modificar la organizacion: ", err.message);
+        } 
+        return resultado;
+    }
+
+    async eliminarOrganizacion(id) {
+       const db = await conectarMongo();
+        const col = db.collection(collectionName);
+
+        let resultado = null;
+
+        try {
+            resultado = await col.findOneAndUpdate(
+                { _id: new ObjectId(id), "activo": true },
+                { $set: { "activo": false } },
+                { returnDocument: "after" }
+            );
+            console.log("Organización desactivada (borrado lógico):", resultado);
+        } catch (err) {
+            console.error("Error al desactivar la organización:", err.message);
+        }
+        return resultado;
+    }
+
+    async activarNivelOrganizacion(id) {
+       const db = await conectarMongo();
+        const col = db.collection(collectionName);
+        let resultado = null;
+        try {
+            resultado = await col.findOneAndUpdate(
+                { _id: new ObjectId(id), "activo": false },
+                { $set: { "activo": true } },
+                { returnDocument: "after" }
+            );
+        } catch (err) {
+            console.error("Error activando nivel:", err.message);
+        } 
+        return resultado;
+    }
+
+}
+
+module.exports = { InfrastructureOrganizacion };
