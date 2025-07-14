@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { loginUser, checkAuthentication } from "../../services/Security/securityService";
+import { loginUser, checkAuthorization } from "../../services/Security/securityService";
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
@@ -13,7 +13,8 @@ const Login = () => {
 
   useEffect(() => {
     const checkUser = async () => {
-      const user = await checkAuthentication();
+      const token = localStorage.getItem('token');
+      const user = await checkAuthorization(token);
       if (user) {
         navigate('/home'); 
       }
@@ -28,7 +29,8 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const user = await loginUser(formData.usuario, formData.clave);
+      const user = await loginUser(formData.identificacion, formData.clave); 
+      localStorage.setItem('token', user.token);
       navigate('/home'); 
     } catch (error) {
       alert(error.message);
@@ -54,18 +56,18 @@ const Login = () => {
               <div className="card-body p-3 p-md-4">
                 <form onSubmit={handleSubmit}>
                   <div className="mb-3">
-                    <label htmlFor="usuario" className="form-label fw-bold">Usuario</label>
+                    <label htmlFor="identificacion" className="form-label fw-bold">Identificacion</label>
                     <div className="input-group">
                       <span className="input-group-text bg-light">
                         <i className="fas fa-user text-primary"></i>
                       </span>
                       <input 
                         type="text" 
-                        id="usuario"
-                        name="usuario" 
+                        id="identificacion"
+                        name="identificacion" 
                         className="form-control"
-                        placeholder="Ingrese su usuario" 
-                        value={formData.usuario}
+                        placeholder="Ingrese su identificacion" 
+                        value={formData.identificacion}
                         onChange={handleChange} 
                         required 
                       />

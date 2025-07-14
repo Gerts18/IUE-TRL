@@ -1,8 +1,28 @@
-import React from 'react';
+//import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { checkAuthorization } from "../services/Security/securityService";
 
 const Layout = ({ children, title = "Panel de Administración TRL" }) => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+      //console.log(token);
+      if (token == null) {
+        navigate('/login');
+      }
+      else{
+        const user = await checkAuthorization(token);
+        if (user != null) {
+          navigate('/home'); 
+        }        
+      }
+    };
+    checkUser();
+  }, [navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');

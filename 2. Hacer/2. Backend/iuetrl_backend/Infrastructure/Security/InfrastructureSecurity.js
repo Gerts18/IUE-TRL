@@ -66,14 +66,14 @@ class InfrastructureSecurity {
         const col = db.collection(collectionName);
 		let results = [];
 		try {
-			const claveCifrada = crypto.AES.encrypt(cuerpo.clave, cuerpo.clave).toString();	
+			//const claveCifrada = crypto.AES.encrypt(cuerpo.clave, cuerpo.clave).toString();	
 			
-			const results = await col.findOne({ "usuario": cuerpo.usuario });
+			const results = await col.findOne({ "identificacion": cuerpo.identificacion });
 
 			console.log(results);
 
 			if (!results) {
-				return { msg: 'Usuario no encontrado' };
+				return { msg: 'Identificacion no encontrada' };
 			}
 			
 			console.log(results.clave);
@@ -82,17 +82,21 @@ class InfrastructureSecurity {
 			
 			const bytes = crypto.AES.decrypt(results.clave, cuerpo.clave);
 			
-			const decryptedPassword = bytes.toString(crypto.enc.Utf8);	
+			const claveDecifrada = bytes.toString(crypto.enc.Utf8);	
 
-			if (decryptedPassword !== cuerpo.clave) {
+			if (claveDecifrada !== cuerpo.clave) {
 				return { msg: 'Clave incorrecta' };
 			}	
 
+			/*
 			const payload = {
 				usuario: {
 					identificacion: results.identificacion
 				}
 			};
+			*/
+			
+			const payload = { identificacion: results.identificacion };
 			
 			const token = jwt.sign(payload, jwt_secret, { expiresIn: '1h' });
 

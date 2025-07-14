@@ -20,9 +20,11 @@ export const registerUser = async (userData) => {
   
   //const encryptedPassword = encryptPassword(clave); 
   
+  /*
 	const securityInstancia = new SecurityModel(
 		nombres, apellidos, identificacion, usuario, clave, correo, telefono, tipousuario, institucion, especialidad, empresa, activo
-	); 	  
+	);
+  */ 	  
 
   try {
     const response = await axios.post(`${API_BASE_URL}/postregister`, {
@@ -30,30 +32,35 @@ export const registerUser = async (userData) => {
     });
     return response.data;
   } catch (error) {
-    throw new Error('Error al registrar usuario');
+    console.error('Error al registrar usuario:', error);
+    throw error;    
   }
 };
 
-export const loginUser = async (usuario, clave) => {
+export const loginUser = async (identificacion, clave) => {
   console.log('loginUser component loaded');
   //const encryptedPassword = encryptPassword(clave); 
-
   try {
-    const response = await axios.post(`${API_BASE_URL}/postlogin`, { usuario, clave });
-    return response.data;
+    const response = await axios.post(`${API_BASE_URL}/postlogin`, { identificacion, clave });
+    console.error(response);
+    return response.data.respuestasecurity;
   } catch (error) {
-    throw new Error('Error al autenticar usuario');
+    console.error('Error al autenticar usuario:', error);
+    throw error;
   }
 };
 
-export const checkAuthentication = async () => {
-  console.log('checkAuthentication component loaded');
+export const checkAuthorization = async (token) => {
+  console.log('checkAuthorization component loaded');
   try {
-    const response = await axios.get(`${API_BASE_URL}/user`);
+    //console.log(token);
+    const response = await axios.post(`${API_BASE_URL}/postauthorization`, { token });
+    //console.log(response.data.identificacion);
     return response.data;
   } catch (error) {
-    return null; 
+    console.error('Error al autorizar usuario:', error);
+    throw error;
   }
 };
 
-export default { encryptPassword, registerUser, loginUser, checkAuthentication };
+export default { encryptPassword, registerUser, loginUser, checkAuthorization };

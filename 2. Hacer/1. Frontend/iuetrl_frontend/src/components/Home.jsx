@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Layout from './Layout';
 import { useNavigate } from 'react-router-dom';
+
+import { checkAuthorization } from "../services/Security/securityService";
+
 import { getOrganizacionesTotal } from '../services/Organizacion/organizacionservice';
 import { getNivelesTotal } from '../services/NivelesTLR/nivelesTLRService';
 import { getGeografiasTotal } from '../services/Geografia/geografiaService';
@@ -20,6 +23,23 @@ const Home = () => {
     niveles: 0, 
     trazabilidades: 0
   });
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+      //console.log(token);
+      if (token == null) {
+        navigate('/login');
+      }
+      else{
+        const user = await checkAuthorization(token);
+        if (user != null) {
+          navigate('/home'); 
+        }        
+      }
+    };
+    checkUser();
+  }, [navigate]);
 
   const navigateTo = (path) => {
     navigate(path);
@@ -64,11 +84,6 @@ const Home = () => {
   useEffect(() => {
     fetchTotals();
   }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    navigate('/login');
-  };
 
   const handleOrganizacion = () => {
     navigate('/organizaciones');

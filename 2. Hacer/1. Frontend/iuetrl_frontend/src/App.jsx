@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+//import React, { useState, useEffect } from 'react';
+//import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+//import { checkAuthorization } from "./services/Security/securityService";
 
 import Register from './components/Security/Register';
 import Login from './components/Security/Login';
@@ -37,28 +39,38 @@ import TrazabilidadRegistrar from './pages/Trazabilidad/TrazabilidadRegistrar';
 import Reportes from './pages/Reportes/Reportes';
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(null);
+  console.log('App component loaded');
+  //const [ isAuthenticated ] = useState(null);
 
-/*  
-	useEffect(() => {
-    const checkAuthStatus = async () => {
-      const user = await checkAuthentication();
-      setIsAuthenticated(user ? true : false);
+  /*
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = localStorage.getItem('token');
+      console.log(token);
+      const user = await checkAuthorization(token);
+      if (user) {
+        navigate('/home'); 
+      }
     };
-    checkAuthStatus();
-  }, []);
+    checkUser();
+  }, [navigate]);
+*/
 
+  /*
   if (isAuthenticated === null) {
     return <div>Cargando...</div>;
-  }	
-*/
+  }
+  */
 
   return (
     <div className="App">
       <Router>
         <Routes>
     
-        <Route path="/login" element={isAuthenticated ? <Home /> : <Login />} />
+        {/*<Route path="/login" element={isAuthenticated ? <Home /> : <Login />} />*/}
+        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/home" element={<Home />} />
 		

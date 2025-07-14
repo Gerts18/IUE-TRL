@@ -7,6 +7,8 @@ const jwt = require('jsonwebtoken');
 
 require('dotenv').config();
 
+const jwt_secret = "TRLIUE_jwt_secret"
+
 const security = new InfrastructureSecurity();
 
 // POST Register
@@ -96,12 +98,12 @@ router.post('/postregister', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               usuario:
+ *               identificacion:
  *                 type: string
  *               clave:
  *                 type: string
  *             example:
- *               usuario: "Usuario"
+ *               identificacion: "Identificacion"
  *               clave: "Clave"
  *     responses:
  *       201:
@@ -123,47 +125,6 @@ router.post('/postlogin', async (req, res) => {
     }	
 });
 
-const authMiddleware = (req, res, next) => {
-  const token = req.headers['authorization'] || req.cookies.token;
-  if (!token) {
-    return res.status(401).json({ msg: 'No autorizado' });
-  }
-
-  try {
-    const decoded = jwt.verify(token, "TRLIUE_jwt_secret");
-    req.user = decoded.user;
-    next();
-  } catch (err) {
-    res.status(401).json({ msg: 'Token no válido' });
-  }
-};
-
-
-// Get User
-/**
- * @swagger
- * /getuser/:
- *   get:
- *     tags:
- *       - Security
- *     summary: User
- *     parameters:
- *       - name: token
- *         in: query
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       201:
- *         description: User successfully
- *       500:
- *         description: Server error
- */
-router.get('/getuser', authMiddleware, async (req, res) => {
-	console.log(req.user);
-  res.json({ msg: 'Usuario autenticado', user: req.user });
-});
-
 // POST Authorization
 /**
  * @swagger
@@ -179,10 +140,10 @@ router.get('/getuser', authMiddleware, async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               authorization:
+ *               token:
  *                 type: string
  *             example:
- *               authorization: "Authorization"
+ *               token: "token"
  *     responses:
  *       201:
  *         description: Authorization successfully
@@ -190,14 +151,16 @@ router.get('/getuser', authMiddleware, async (req, res) => {
  *         description: Server error
  */
 router.post('/postauthorization', async (req, res) => {
-	const token = req.headers['authorization'] || req.cookies.token;
+	//const token = req.headers['token'] || req.cookies.token;
+	const token = req.body.token;
+	console.log(token);
 	if (!token) 
 		return res.status(403).json({ message: 'Acceso denegado' });
 
-	jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+	jwt.verify(token, jwt_secret, (err, decoded) => {
 		if (err) return res.status(401).json({ message: 'Token no válido' });
-
-		res.json({ message: 'Autenticado', usuario: decoded.usuario });
+		console.log(decoded.identificacion);
+		res.json({ message: 'Autenticado', identificacion: decoded.identificacion });
 	});
 });
 
