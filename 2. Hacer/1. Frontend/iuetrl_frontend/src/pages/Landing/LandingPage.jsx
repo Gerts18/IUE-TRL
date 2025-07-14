@@ -1,5 +1,5 @@
 import React from 'react';
-import Navbar from '../../components/Landing/Navbar';
+import Navbar from '../../components/Landing/NavBar';
 import Footer from '../../components/Landing/Footer';
 import '../../styles/homepage.css';
 import { FaClipboardList, FaEye, FaEdit } from 'react-icons/fa';
