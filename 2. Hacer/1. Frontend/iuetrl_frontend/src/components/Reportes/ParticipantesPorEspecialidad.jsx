@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { getParticipantes } from "../../services/Participante/ParticipanteService";
+import { getParticipantes } from "../../services/Participante/participanteService";
 
 const ParticipantesPorEspecialidad = () => {
   const [data, setData] = useState([]);
