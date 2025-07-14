@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer,CartesianGrid,Cell,Legend,LabelList,} from "recharts";
-import { getParticipantes } from "../../services/Participante/ParticipanteService";
+import { getParticipantes } from "../../services/Participante/participanteService";
 
 const colores = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#3b82f6"];
 

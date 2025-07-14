@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import { getParticipantes } from "../../services/Participante/ParticipanteService";
+import { getParticipantes } from "../../services/Participante/participanteService";
 
 const colores = ["#6366f1", "#10b981", "#f59e0b", "#ef4444"];
 
