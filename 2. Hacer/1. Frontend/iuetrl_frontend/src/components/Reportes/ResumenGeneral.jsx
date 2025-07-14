@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { getInvestigacion } from "../../services/Investigacion/investigacionService";
 import { getOrganizaciones } from "../../services/Organizacion/organizacionservice";
-import { getParticipantes } from "../../services/Participante/ParticipanteService";
+import { getParticipantes } from "../../services/Participante/participanteService";
 
 const ResumenGeneral = () => {
   const [conteos, setConteos] = useState({
